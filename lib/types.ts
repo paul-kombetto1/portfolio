@@ -5,6 +5,8 @@ export interface Media {
   alt: string;
   caption?: string;
   label: string;
+  /** "contain" shows the whole image (posters, visuals) instead of cropping it. */
+  fit?: "cover" | "contain";
 }
 
 export interface Cta {

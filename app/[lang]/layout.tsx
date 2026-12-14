@@ -26,6 +26,14 @@ export async function generateMetadata({
       title: dict.meta.title,
       description: dict.meta.description,
       locale: params.lang === "fr" ? "fr_FR" : "en_US",
+      images: [
+        {
+          url: "https://paul-kombetto1.github.io/portfolio/media/main/paul-portrait-close.jpg",
+          width: 760,
+          height: 950,
+          alt: "Paul KOMBETTO",
+        },
+      ],
       type: "website",
     },
   };
