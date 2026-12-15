@@ -8,7 +8,7 @@ import { SectionLabel } from "@/components/home2/SectionLabel";
 /** Process diagram drawn from real project steps (used when there is no photo). */
 function FlowVisual({ steps, index }: { steps: string[]; index: string }) {
   return (
-    <div className="relative flex h-full flex-col justify-center overflow-hidden px-6 py-8 sm:px-8">
+    <div className="relative flex h-full flex-col justify-center overflow-hidden px-6 pb-6 pt-14 sm:px-8">
       <span
         aria-hidden="true"
         className="pointer-events-none absolute -right-4 -top-10 select-none font-display text-[9rem] font-extrabold leading-none text-white/[0.035]"
@@ -45,7 +45,7 @@ function Card({ item, lang, i }: { item: ProjectCard; lang: Lang; i: number }) {
       data-reveal-delay={String((i % 2) * 0.1)}
       className="glass group relative flex flex-col overflow-hidden rounded-3xl transition-[transform,border-color] duration-500 hover:-translate-y-1 hover:border-white/20"
     >
-      <div className="relative aspect-[16/10] overflow-hidden border-b border-white/[0.07] bg-gradient-to-br from-white/[0.03] to-transparent">
+      <div className={`relative ${item.media?.src ? "aspect-[16/10]" : "sm:aspect-[16/10]"} overflow-hidden border-b border-white/[0.07] bg-gradient-to-br from-white/[0.03] to-transparent`}>
         {item.media?.src ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img

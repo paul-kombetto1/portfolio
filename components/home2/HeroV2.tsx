@@ -32,15 +32,15 @@ export function HeroV2({ hero, profile, lang }: { hero: HomeContent["hero"]; pro
 
       <div className="relative mx-auto flex w-full max-w-content flex-1 flex-col justify-end px-6 pb-10 pt-28 sm:px-8 lg:justify-center lg:px-12 lg:pb-16">
         <div className="max-w-3xl">
-          <p data-reveal className="font-mono text-[11px] uppercase tracking-[0.22em] text-ink-400">
+          <p data-reveal className="hidden font-mono text-[11px] uppercase tracking-[0.22em] text-ink-400 sm:block">
             <span className="text-signal">{"//"}</span> {hero.eyebrow} <span className="text-signal">•</span> {profile.location}
           </p>
 
           <h1 className="mt-5 font-display font-extrabold leading-[0.86] tracking-[-0.045em] text-ink-900">
-            <span data-split className="block text-[17vw] sm:text-[13vw] lg:text-[7.4rem] xl:text-[8rem]">
+            <span data-split className="block text-[14.5vw] sm:text-[13vw] lg:text-[7.4rem] xl:text-[8rem]">
               {first}
             </span>
-            <span data-split data-reveal-delay="0.12" className="block text-[17vw] text-ink-400 sm:text-[13vw] lg:text-[7.4rem] xl:text-[8rem]">
+            <span data-split data-reveal-delay="0.12" className="block text-[14.5vw] text-ink-400 sm:text-[13vw] lg:text-[7.4rem] xl:text-[8rem]">
               {rest.join(" ")}
             </span>
           </h1>
@@ -76,7 +76,7 @@ export function HeroV2({ hero, profile, lang }: { hero: HomeContent["hero"]; pro
       <div className="relative mx-auto flex w-full max-w-content items-center justify-between border-t border-white/[0.07] px-6 py-4 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-400 sm:px-8 lg:px-12">
         <LocalTime city={city} />
         <span className="hidden sm:inline">{hero.signature}</span>
-        <span className="inline-flex items-center gap-3">
+        <span className="hidden items-center gap-3 sm:inline-flex">
           {hero.scrollCue}
           <span className="relative h-px w-10 overflow-hidden bg-white/15">
             <span className="absolute inset-y-0 left-0 w-1/2 animate-[marquee_1.6s_linear_infinite] bg-signal" />

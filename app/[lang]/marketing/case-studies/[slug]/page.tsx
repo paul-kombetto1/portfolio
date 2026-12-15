@@ -1,13 +1,11 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import type { Lang } from "@/lib/types";
 import { getDictionary, isLang, LANGS } from "@/lib/content";
 import { withLang } from "@/lib/navigation";
-import { Section } from "@/components/ui/Section";
-import { DetailHeader } from "@/components/ui/DetailHeader";
-import { GalleryGrid } from "@/components/ui/GalleryGrid";
-import { ArchitectureSteps } from "@/components/ui/ArchitectureSteps";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import content_fr from "@/content/fr";
+import { SectionLabel } from "@/components/home2/SectionLabel";
+import { FlowSteps, GallerySection, PageHero, Pill, hasMediaSrc } from "@/components/pages/Blocks";
 
 export function generateStaticParams() {
   return LANGS.flatMap((lang) => content_fr.marketing.caseStudies.map((cs) => ({ lang, slug: cs.slug })));
@@ -21,7 +19,18 @@ export function generateMetadata({ params }: { params: { lang: string; slug: str
   return { title: `${cs.title} · ${dict.profile.name}`, description: cs.tagline };
 }
 
-const LABELS: Record<string, { context: string; challenge: string; approach: string; work: string; lesson: string; back: string; gallery: string }> = {
+const LABELS: Record<
+  Lang,
+  {
+    context: string;
+    challenge: string;
+    approach: string;
+    work: string;
+    lesson: string;
+    back: string;
+    gallery: string;
+  }
+> = {
   fr: {
     context: "Contexte",
     challenge: "Défi",
@@ -44,62 +53,92 @@ const LABELS: Record<string, { context: string; challenge: string; approach: str
 
 export default function CaseStudyDetailPage({ params }: { params: { lang: string; slug: string } }) {
   if (!isLang(params.lang)) notFound();
-  const dict = getDictionary(params.lang);
+  const lang = params.lang;
+  const dict = getDictionary(lang);
   const cs = dict.marketing.caseStudies.find((c) => c.slug === params.slug);
   if (!cs) notFound();
-  const t = LABELS[params.lang];
+  const t = LABELS[lang];
+  const hasGallery = cs.gallery.some(hasMediaSrc);
 
   return (
     <>
-      <DetailHeader
-        backHref={withLang(params.lang, "/marketing")}
+      <PageHero
+        scene="4"
+        accent="marketing"
+        backHref={withLang(lang, "/marketing")}
         backLabel={t.back}
-        tag={cs.tagline}
+        eyebrow={cs.tagline}
         title={cs.title}
         media={cs.coverMedia}
-        variant="marketing"
       />
 
-      <Section className="border-t border-ink-200/70">
-        <div className="grid gap-10 sm:grid-cols-2">
-          <div>
-            <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-green-600">{t.context}</h3>
-            <p className="mt-3 text-[15px] leading-relaxed text-ink-600">{cs.context}</p>
+      <section data-scene="2" className="relative border-t border-white/[0.07] py-20 sm:py-28">
+        <div className="mx-auto max-w-content px-6 sm:px-8 lg:px-12">
+          <div className="grid gap-6 md:grid-cols-2">
+            <article data-reveal className="glass rounded-3xl p-6 sm:p-8">
+              <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-400">
+                <span className="text-signal">01</span>
+                <span>·</span>
+                <span>{t.context}</span>
+              </p>
+              <p className="mt-4 text-[15px] leading-relaxed text-ink-500 sm:text-base">{cs.context}</p>
+            </article>
+
+            <article data-reveal data-reveal-delay="0.08" className="glass rounded-3xl p-6 sm:p-8">
+              <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-400">
+                <span className="text-signal">02</span>
+                <span>·</span>
+                <span>{t.challenge}</span>
+              </p>
+              <p className="mt-4 text-[15px] leading-relaxed text-ink-500 sm:text-base">{cs.challenge}</p>
+            </article>
           </div>
-          <div>
-            <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-green-600">{t.challenge}</h3>
-            <p className="mt-3 text-[15px] leading-relaxed text-ink-600">{cs.challenge}</p>
+        </div>
+      </section>
+
+      <section data-scene="4" className="relative border-t border-white/[0.07] py-20 sm:py-28">
+        <div className="mx-auto max-w-content px-6 sm:px-8 lg:px-12">
+          <SectionLabel index="01" label={t.approach} />
+          <div className="mt-10">
+            <FlowSteps steps={cs.approachSteps} accent="marketing" />
           </div>
         </div>
-      </Section>
+      </section>
 
-      <Section className="border-t border-white/10 bg-blue-700">
-        <SectionHeading title={t.approach} />
-        <div className="mt-8">
-          <ArchitectureSteps steps={cs.approachSteps} />
+      <section data-scene="2" className="relative border-t border-white/[0.07] py-20 sm:py-28">
+        <div className="mx-auto max-w-content px-6 sm:px-8 lg:px-12">
+          <SectionLabel index="02" label={t.work} />
+          <ul data-reveal className="mt-8 flex flex-wrap gap-2.5">
+            {cs.workDone.map((item) => (
+              <li key={item}>
+                <Pill label={item} />
+              </li>
+            ))}
+          </ul>
+
+          <blockquote
+            data-reveal
+            data-reveal-delay="0.1"
+            className="glass mt-10 rounded-3xl border-l-2 border-signal/70 p-7 sm:p-10"
+          >
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-signal">{t.lesson}</p>
+            <p className="mt-4 max-w-3xl font-display text-xl font-medium italic leading-snug text-ink-900 sm:text-2xl">
+              {cs.lesson}
+            </p>
+          </blockquote>
         </div>
-      </Section>
+      </section>
 
-      <Section className="border-t border-ink-200/70">
-        <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-green-600">{t.work}</h3>
-        <ul className="mt-4 flex flex-wrap gap-2">
-          {cs.workDone.map((item) => (
-            <li key={item} className="rounded-full border border-ink-200 px-3.5 py-1.5 text-sm text-ink-700">
-              {item}
-            </li>
-          ))}
-        </ul>
-        <p className="mt-10 max-w-prose border-l-2 border-green-600 pl-4 font-display text-lg italic text-ink-800">
-          {cs.lesson}
-        </p>
-      </Section>
-
-      <Section className="border-t border-white/10 bg-blue-700">
-        <SectionHeading title={t.gallery} />
-        <div className="mt-8">
-          <GalleryGrid items={cs.gallery} variant="marketing" />
-        </div>
-      </Section>
+      {hasGallery && (
+        <section data-scene="4" className="relative border-t border-white/[0.07] py-20 sm:py-28">
+          <div className="mx-auto max-w-content px-6 sm:px-8 lg:px-12">
+            <SectionLabel index="03" label={t.gallery} />
+            <div className="mt-10">
+              <GallerySection items={cs.gallery} />
+            </div>
+          </div>
+        </section>
+      )}
     </>
   );
 }
