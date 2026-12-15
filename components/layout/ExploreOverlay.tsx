@@ -24,11 +24,13 @@ export function ExploreOverlay({
   onClose,
   lang,
   nav,
+  sections = [],
 }: {
   open: boolean;
   onClose: () => void;
   lang: Lang;
   nav: Navigation;
+  sections?: { id: string; label: string }[];
 }) {
   const reduceMotion = useReducedMotion();
 
@@ -36,7 +38,7 @@ export function ExploreOverlay({
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-black text-white"
+          className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-paper/95 text-white backdrop-blur-xl"
           initial={reduceMotion ? undefined : { clipPath: "circle(0% at calc(100% - 2.5rem) 2.5rem)" }}
           animate={reduceMotion ? undefined : { clipPath: "circle(150% at calc(100% - 2.5rem) 2.5rem)" }}
           exit={reduceMotion ? undefined : { clipPath: "circle(0% at calc(100% - 2.5rem) 2.5rem)" }}
@@ -66,6 +68,22 @@ export function ExploreOverlay({
                 {nav.exploreTitle}
               </h2>
               <p className="mt-3 text-white/60">{nav.exploreIntro}</p>
+
+              {sections.length > 0 && (
+                <ul className="mt-8 flex flex-wrap gap-2">
+                  {sections.map((s) => (
+                    <li key={s.id}>
+                      <Link
+                        href={withLang(lang, `/#${s.id}`)}
+                        onClick={onClose}
+                        className="inline-flex rounded-full border border-white/15 px-4 py-2 text-sm text-white/75 transition-colors hover:border-signal/60 hover:text-white"
+                      >
+                        {s.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
 
               <ul className="mt-10 divide-y divide-white/10 border-t border-white/10">
                 {nav.exploreLinks.map((link, i) => (

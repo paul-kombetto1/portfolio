@@ -1,56 +1,52 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
-  content: [
-    "./app/**/*.{ts,tsx}",
-    "./components/**/*.{ts,tsx}",
-    "./content/**/*.{ts,tsx}",
-  ],
+  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./content/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        // Dark scale: text-ink-900 (headings) resolves near-white, text-ink-600
-        // (body copy) resolves light-gray, border-ink-200 (dividers) resolves a
-        // low-contrast dark gray — tuned for the black/blue canvas.
+        // Dark scale: ink-900 = headings (near white), ink-600 = body, ink-200 = hairlines.
         ink: {
-          DEFAULT: "#F6F7F8",
-          50: "#0E1116",
-          100: "#181B20",
-          200: "#262A31",
-          300: "#3C424B",
-          400: "#8791A0",
-          500: "#A6AEB8",
-          600: "#C2C8D0",
-          700: "#DADEE3",
-          800: "#ECEEF0",
-          900: "#F6F7F8",
+          DEFAULT: "#EEF1F4",
+          50: "#0B0D12",
+          100: "#12151C",
+          200: "#232833",
+          300: "#363D4A",
+          400: "#7D8696",
+          500: "#9AA3B2",
+          600: "#B9C0CB",
+          700: "#D5DAE1",
+          800: "#E6E9EE",
+          900: "#F4F6F8",
         },
-        paper: "#000000",
+        paper: "#06070A",
+        // Signal palette: cyan (IoT signal) → electric blue, one warm accent for leadership.
+        signal: { DEFAULT: "#3DD9C5", soft: "#9BEDE2" },
         blue: {
-          DEFAULT: "#037EF3",
-          50: "#E6F2FE",
-          100: "#CCE4FD",
-          400: "#2E97F5",
-          500: "#037EF3",
-          600: "#0264C2",
-          700: "#024D96",
-          800: "#013A73",
+          DEFAULT: "#4C7DFF",
+          50: "#EEF3FF",
+          100: "#DCE6FF",
+          400: "#7A9EFF",
+          500: "#4C7DFF",
+          600: "#3563E0",
+          700: "#2747A8",
+          800: "#1A2F70",
         },
         green: {
-          DEFAULT: "#1BBA6F",
-          50: "#E8FBF2",
-          100: "#C9F5E1",
-          400: "#3FCB86",
-          500: "#1BBA6F",
-          600: "#159259",
+          DEFAULT: "#3DD9C5",
+          50: "#E9FBF8",
+          100: "#C9F4EE",
+          400: "#64E2D2",
+          500: "#3DD9C5",
+          600: "#27B3A2",
         },
         gold: {
-          DEFAULT: "#D4AF37",
-          50: "#FBF6E7",
-          100: "#F3E7B8",
-          400: "#E0C158",
-          500: "#D4AF37",
-          600: "#AB8A2C",
+          DEFAULT: "#F2B544",
+          50: "#FEF7E8",
+          100: "#FCE9C1",
+          400: "#F5C66C",
+          500: "#F2B544",
+          600: "#D29522",
         },
       },
       fontFamily: {
@@ -58,22 +54,21 @@ const config: Config = {
         sans: ["var(--font-sans)", "sans-serif"],
         mono: ["var(--font-mono)", "monospace"],
       },
-      maxWidth: {
-        content: "72rem",
-        prose: "42rem",
-      },
+      maxWidth: { content: "76rem", prose: "42rem" },
       animation: {
         "fade-up": "fadeUp 0.7s ease-out forwards",
-        marquee: "marquee 28s linear infinite",
+        marquee: "marquee 40s linear infinite",
+        "pulse-dot": "pulseDot 2s ease-in-out infinite",
       },
       keyframes: {
         fadeUp: {
           "0%": { opacity: "0", transform: "translateY(16px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
-        marquee: {
-          "0%": { transform: "translateX(0)" },
-          "100%": { transform: "translateX(-50%)" },
+        marquee: { "0%": { transform: "translateX(0)" }, "100%": { transform: "translateX(-50%)" } },
+        pulseDot: {
+          "0%,100%": { boxShadow: "0 0 0 0 rgba(61,217,197,0.55)" },
+          "50%": { boxShadow: "0 0 0 6px rgba(61,217,197,0)" },
         },
       },
     },
