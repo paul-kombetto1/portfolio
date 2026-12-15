@@ -123,8 +123,115 @@ export interface ContactContent {
   resumeLabel: string;
 }
 
+export interface Stat {
+  value: string;
+  label: string;
+}
+
+export interface SkillGroup {
+  group: string;
+  items: string[];
+}
+
+export interface AboutContent {
+  label: string;
+  statement: string;
+  statementAccent: string;
+  stats: Stat[];
+  skillsTitle: string;
+  skills: SkillGroup[];
+  portraitCaption: [string, string];
+}
+
+export interface ProjectCard {
+  index: string;
+  year: string;
+  status: string;
+  title: string;
+  tag: string;
+  description: string;
+  href: string;
+  cta: string;
+  /** Rendered as a small flow diagram when there is no photo. */
+  flow?: string[];
+  media?: Media;
+  stack: string[];
+}
+
+export interface WorkContent {
+  label: string;
+  title: string;
+  titleAccent: string;
+  items: ProjectCard[];
+}
+
+export interface HighlightContent {
+  label: string;
+  badge: string;
+  meta: string;
+  title: string;
+  text: string;
+  images: Media[];
+  href: string;
+  cta: string;
+  others: { title: string; meta: string; text: string; href: string }[];
+}
+
+export interface ExpertiseContent {
+  label: string;
+  title: string;
+  titleAccent: string;
+  items: { title: string; text: string; tags: string[] }[];
+}
+
+export interface TimelineEntry {
+  period: string;
+  title: string;
+  org: string;
+  bullets: string[];
+  current?: boolean;
+  note?: string;
+}
+
+export interface JourneyContent {
+  label: string;
+  title: string;
+  experienceLabel: string;
+  educationLabel: string;
+  engagementLabel: string;
+  currentLabel: string;
+  experience: TimelineEntry[];
+  education: TimelineEntry[];
+  engagement: TimelineEntry[];
+}
+
+export interface ContactFormContent {
+  label: string;
+  titleTop: string;
+  titleAccent: string;
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+  send: string;
+  note: string;
+  available: string;
+}
+
 export interface HomeContent {
-  hero: HeroContent;
+  hero: HeroContent & {
+    roles: string[];
+    rolePrefix: string;
+    availability: string;
+    resumeLabel: string;
+    workLabel: string;
+  };
+  about: AboutContent;
+  work: WorkContent;
+  highlight: HighlightContent;
+  expertise: ExpertiseContent;
+  journey: JourneyContent;
+  contactForm: ContactFormContent;
   intro: { text: string; media: Media };
   story: ProseBlock;
   whatIDo: WhatIDoContent;

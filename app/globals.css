@@ -2,14 +2,18 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   *,
   *::before,
   *::after {
@@ -21,19 +25,21 @@ html {
 }
 
 body {
-  @apply bg-paper text-ink-800 font-sans antialiased;
+  @apply bg-paper font-sans text-ink-800 antialiased;
 }
 
 ::selection {
-  @apply bg-blue-100 text-blue-600;
+  background: rgba(61, 217, 197, 0.3);
+  color: #fff;
 }
 
 .focus-ring {
-  @apply outline-none ring-2 ring-offset-2 ring-offset-paper ring-blue-500/60 rounded-sm;
+  @apply rounded-sm outline-none ring-2 ring-signal/70 ring-offset-2 ring-offset-paper;
 }
-
 a:focus-visible,
 button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
 [tabindex]:focus-visible {
   @apply focus-ring;
 }
@@ -42,11 +48,32 @@ button:focus-visible,
   text-wrap: balance;
 }
 
+/* Gradient text for key words */
+.text-gradient {
+  background: linear-gradient(100deg, #3dd9c5 0%, #4c7dff 70%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Glass card over the particle field */
+.glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Soft vignette so text stays readable over particles */
+.vignette {
+  background:
+    radial-gradient(ellipse at 50% 40%, transparent 0%, rgba(6, 7, 10, 0.35) 60%, rgba(6, 7, 10, 0.8) 100%);
+}
+
 .grain-surface {
   position: relative;
   overflow: hidden;
 }
-
 .grain-surface::before {
   content: "";
   position: absolute;
@@ -55,4 +82,27 @@ button:focus-visible,
   opacity: 0.5;
   background-image: radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0);
   background-size: 22px 22px;
+}
+
+/* Word-by-word reveal helper (driven by GSAP) */
+.split-word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Hidden start states, only when the motion script is active (see MotionProvider). */
+.js-motion [data-reveal],
+.js-motion [data-split],
+.js-motion [data-scrub] {
+  visibility: hidden;
+}
+
+/* Animated words inside gradient text carry their own gradient
+   (a transformed child would otherwise lose the parent's background-clip). */
+.text-gradient .split-word,
+.text-gradient .scrub-word {
+  background: linear-gradient(100deg, #3dd9c5 0%, #4c7dff 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
