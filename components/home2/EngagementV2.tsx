@@ -47,7 +47,7 @@ export function EngagementV2({ highlight, lang }: { highlight: HighlightContent;
             {second?.src && (
               <figure className="absolute right-[6%] top-[8%] w-[58%] rotate-[5deg] rounded-xl bg-white p-2 pb-8 shadow-2xl shadow-black/60 transition-transform duration-700 hover:rotate-[2deg] sm:p-3 sm:pb-10">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={asset(second.src)} alt={second.alt} loading="lazy" className="aspect-square w-full rounded-md object-cover" />
+                <img src={asset(second.src)} alt={second.alt} loading="eager" decoding="async" className="aspect-square w-full rounded-md object-cover" />
                 <figcaption className="absolute inset-x-0 bottom-2 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-neutral-500 sm:bottom-3">
                   {second.caption}
                 </figcaption>
@@ -56,7 +56,7 @@ export function EngagementV2({ highlight, lang }: { highlight: HighlightContent;
             {main?.src && (
               <figure className="absolute bottom-[8%] left-[6%] w-[64%] -rotate-[4deg] rounded-xl bg-white p-2 pb-8 shadow-2xl shadow-black/60 transition-transform duration-700 hover:-rotate-[1deg] sm:p-3 sm:pb-10">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={asset(main.src)} alt={main.alt} loading="lazy" className="aspect-square w-full rounded-md object-cover" />
+                <img src={asset(main.src)} alt={main.alt} loading="eager" decoding="async" className="aspect-square w-full rounded-md object-cover" />
                 <figcaption className="absolute inset-x-0 bottom-2 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-neutral-500 sm:bottom-3">
                   {main.caption}
                 </figcaption>
