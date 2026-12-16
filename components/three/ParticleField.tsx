@@ -292,19 +292,29 @@ const vertex = /* glsl */ `
 `;
 
 const fragment = /* glsl */ `
+  uniform float uOpacity;
   varying vec3 vColor;
   varying float vAlpha;
   void main() {
     float d = length(gl_PointCoord - 0.5);
     float alpha = smoothstep(0.5, 0.0, d);
     float core = smoothstep(0.18, 0.0, d);
-    gl_FragColor = vec4(vColor * (1.0 + core * 0.6), alpha * vAlpha);
+    gl_FragColor = vec4(vColor * (1.0 + core * 0.6), alpha * vAlpha * uOpacity);
   }
 `;
 
 /* ---------- component ---------- */
 
-export function ParticleField({ colorA = "#3DD9C5", colorB = "#4C7DFF" }: { colorA?: string; colorB?: string }) {
+/** `light`: dark-blue dots blended normally, for white pages (additive blending vanishes on white). */
+export function ParticleField({
+  colorA = "#3DD9C5",
+  colorB = "#4C7DFF",
+  light = false,
+}: {
+  colorA?: string;
+  colorB?: string;
+  light?: boolean;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -353,6 +363,7 @@ export function ParticleField({ colorA = "#3DD9C5", colorB = "#4C7DFF" }: { colo
       uPixelRatio: { value: pr },
       uColorA: { value: new THREE.Color(colorA) },
       uColorB: { value: new THREE.Color(colorB) },
+      uOpacity: { value: light ? 0.45 : 1 },
     };
     const material = new THREE.ShaderMaterial({
       vertexShader: vertex,
@@ -360,7 +371,7 @@ export function ParticleField({ colorA = "#3DD9C5", colorB = "#4C7DFF" }: { colo
       uniforms,
       transparent: true,
       depthWrite: false,
-      blending: THREE.AdditiveBlending,
+      blending: light ? THREE.NormalBlending : THREE.AdditiveBlending,
     });
     const points = new THREE.Points(geometry, material);
     points.frustumCulled = false;
@@ -480,7 +491,7 @@ export function ParticleField({ colorA = "#3DD9C5", colorB = "#4C7DFF" }: { colo
       renderer.dispose();
       renderer.forceContextLoss();
     };
-  }, [colorA, colorB]);
+  }, [colorA, colorB, light]);
 
   return (
     <canvas

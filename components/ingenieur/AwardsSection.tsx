@@ -20,7 +20,7 @@ export function AwardsSection({ awards, placeholderText }: AwardsSectionProps) {
               key={`${award.title}-${award.year}`}
               data-reveal
               data-reveal-delay={String(idx * 0.08)}
-              className="glass relative flex flex-col justify-between p-5 sm:p-6"
+              className="relative flex flex-col justify-between border border-[#E2E8F0] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(30,64,175,0.15)] sm:p-6"
             >
               <CornerBrackets tone="dev" size="sm" />
 
@@ -34,43 +34,49 @@ export function AwardsSection({ awards, placeholderText }: AwardsSectionProps) {
                 />
 
                 <div className="mt-5 flex items-baseline justify-between gap-2">
-                  <p className="font-display text-3xl font-extrabold tracking-[-0.03em] text-gold-400 sm:text-4xl">
+                  <p className="font-display text-3xl font-extrabold tracking-[-0.03em] text-[#4F46E5] sm:text-4xl">
                     {award.rank}
                   </p>
-                  <span className="font-mono text-xs uppercase tracking-[0.14em] text-ink-400">
+                  <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#64748B]">
                     {award.year}
                   </span>
                 </div>
 
-                <h3 className="mt-2 font-display text-lg font-bold tracking-[-0.02em] text-ink-900 sm:text-xl text-balance">
+                <h3 className="mt-2 font-display text-lg font-bold tracking-[-0.02em] text-[#0B1B3F] sm:text-xl text-balance">
                   {award.title}
                 </h3>
-                <p className="mt-1 font-mono text-xs text-ink-400">{award.org}</p>
+                <p className="mt-1 font-mono text-xs text-[#64748B]">{award.org}</p>
               </div>
 
               {award.note ? (
-                <p className="mt-4 border-t border-white/[0.08] pt-3 text-sm text-ink-600">{award.note}</p>
+                <p className="mt-4 border-t border-[#E2E8F0] pt-3 text-sm text-[#334155]">{award.note}</p>
               ) : null}
             </article>
           ))}
         </div>
 
         {awards.events.length > 0 ? (
-          <div data-reveal data-reveal-delay="0.15" className="glass relative mt-8 p-6 sm:p-8">
+          <div
+            data-reveal
+            data-reveal-delay="0.15"
+            className="relative mt-8 border border-[#E2E8F0] bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(30,64,175,0.15)] sm:p-8"
+          >
             <CornerBrackets tone="neutral" size="sm" />
 
-            <div className="flex items-center justify-between border-b border-white/10 pb-3 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-400">
+            <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3 font-mono text-[11px] uppercase tracking-[0.16em] text-[#64748B]">
               <span>{awards.eventsTitle}</span>
-              <span className="text-signal">LOG // {String(awards.events.length).padStart(2, "0")}</span>
+              <span className="font-medium text-[#2563EB]">
+                LOG // {String(awards.events.length).padStart(2, "0")}
+              </span>
             </div>
 
             <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {awards.events.map((event, idx) => (
                 <li
                   key={event}
-                  className="flex items-start gap-3 border border-white/[0.07] bg-white/[0.02] px-4 py-3 text-sm text-ink-700"
+                  className="flex items-start gap-3 border border-[#E2E8F0] bg-[#F5F8FF] px-4 py-3 text-sm text-[#334155]"
                 >
-                  <span className="font-mono text-[11px] text-signal">EVT-0{idx + 1}</span>
+                  <span className="font-mono text-[11px] font-medium text-[#2563EB]">EVT-0{idx + 1}</span>
                   <span>{event}</span>
                 </li>
               ))}

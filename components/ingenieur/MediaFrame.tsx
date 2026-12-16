@@ -14,6 +14,7 @@ export interface MediaFrameProps {
   video?: boolean;
   figCode?: string;
   priority?: boolean;
+  inverted?: boolean;
   className?: string;
 }
 
@@ -33,6 +34,7 @@ export function MediaFrame({
   video = false,
   figCode,
   priority = false,
+  inverted = false,
   className = "",
 }: MediaFrameProps) {
   const style = FAMILY_STYLES[color];
@@ -42,17 +44,34 @@ export function MediaFrame({
   return (
     <figure className={`min-w-0 ${className}`}>
       <div
-        className={`group/frame relative w-full overflow-hidden border border-white/10 bg-ink-50/90 ${RATIO_CLASSES[ratio]}`}
+        className={`group/frame relative w-full overflow-hidden border ${
+          inverted ? "border-white/20 bg-white/10" : "border-[#E2E8F0] bg-[#F5F8FF]"
+        } ${RATIO_CLASSES[ratio]}`}
       >
-        <CornerBrackets tone={color} size="sm" />
+        <CornerBrackets tone={color} size="sm" inverted={inverted} />
 
         <div className="pointer-events-none absolute left-2.5 right-2.5 top-2.5 z-10 flex items-center justify-between gap-2">
-          <span className="inline-flex max-w-[85%] items-center gap-1.5 border border-white/10 bg-paper/85 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-700 backdrop-blur-sm">
-            <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${style.dot}`} aria-hidden="true" />
+          <span
+            className={`inline-flex max-w-[85%] items-center gap-1.5 border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] backdrop-blur-sm ${
+              inverted
+                ? "border-white/20 bg-[#0B1B3F]/80 text-white"
+                : "border-[#E2E8F0] bg-white/90 text-[#0B1B3F]"
+            }`}
+          >
+            <span
+              className={`h-1.5 w-1.5 shrink-0 rounded-full ${inverted ? "bg-[#93C5FD]" : style.dot}`}
+              aria-hidden="true"
+            />
             <span className="truncate">{figTag}</span>
           </span>
           {video ? (
-            <span className="shrink-0 border border-white/10 bg-paper/85 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-ink-500 backdrop-blur-sm">
+            <span
+              className={`shrink-0 border px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] backdrop-blur-sm ${
+                inverted
+                  ? "border-white/20 bg-[#0B1B3F]/80 text-[#DBEAFE]"
+                  : "border-[#E2E8F0] bg-white/90 text-[#475569]"
+              }`}
+            >
               VID
             </span>
           ) : null}
@@ -60,7 +79,7 @@ export function MediaFrame({
 
         {media.src ? (
           <>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {/* eslint-disable-next-line @next/next/next/no-img-element */}
             <img
               src={asset(media.src)}
               alt={media.alt}
@@ -71,10 +90,16 @@ export function MediaFrame({
             {video ? (
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 flex items-center justify-center bg-paper/30"
+                className={`pointer-events-none absolute inset-0 flex items-center justify-center ${
+                  inverted ? "bg-[#0B1B3F]/30" : "bg-[#0B1B3F]/15"
+                }`}
               >
                 <span
-                  className={`flex h-12 w-12 items-center justify-center rounded-full border ${style.border} bg-paper/85 ${style.text} backdrop-blur-sm`}
+                  className={`flex h-12 w-12 items-center justify-center rounded-full border backdrop-blur-sm ${
+                    inverted
+                      ? "border-white/30 bg-[#0B1B3F]/85 text-white"
+                      : `${style.border} bg-white/95 ${style.text} shadow-sm`
+                  }`}
                 >
                   <Play size={18} className="translate-x-0.5" />
                 </span>
@@ -82,37 +107,69 @@ export function MediaFrame({
             ) : null}
           </>
         ) : (
-          <div className="eng-placeholder-bg relative flex h-full w-full flex-col items-center justify-center p-5 text-center">
+          <div
+            className={`${
+              inverted ? "eng-placeholder-bg-dark" : "eng-placeholder-bg"
+            } relative flex h-full w-full flex-col items-center justify-center p-5 text-center`}
+          >
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0"
               style={{
-                background: `radial-gradient(circle at 50% 50%, ${style.hex}18 0%, transparent 65%)`,
+                background: inverted
+                  ? "radial-gradient(circle at 50% 50%, rgba(147, 197, 253, 0.14) 0%, transparent 65%)"
+                  : `radial-gradient(circle at 50% 50%, ${style.hex}14 0%, transparent 65%)`,
               }}
             />
 
             {/* Reticle crosshairs */}
-            <span aria-hidden="true" className="pointer-events-none absolute h-px w-28 bg-white/15" />
-            <span aria-hidden="true" className="pointer-events-none absolute h-24 w-px bg-white/15" />
+            <span
+              aria-hidden="true"
+              className={`pointer-events-none absolute h-px w-28 ${
+                inverted ? "bg-white/25" : "bg-[#2563EB]/20"
+              }`}
+            />
+            <span
+              aria-hidden="true"
+              className={`pointer-events-none absolute h-24 w-px ${
+                inverted ? "bg-white/25" : "bg-[#2563EB]/20"
+              }`}
+            />
 
             <div className="relative z-[1] flex flex-col items-center gap-2.5">
               <div
-                className={`flex h-11 w-11 items-center justify-center rounded-full border ${style.border} bg-paper/90 ${style.text} shadow-sm transition-transform duration-300 group-hover/frame:scale-105`}
+                className={`flex h-11 w-11 items-center justify-center rounded-full border shadow-sm transition-transform duration-300 group-hover/frame:scale-105 ${
+                  inverted
+                    ? "border-white/30 bg-white/10 text-[#93C5FD]"
+                    : `${style.border} bg-white ${style.text}`
+                }`}
               >
                 {video ? <Play size={18} className="translate-x-0.5" /> : <Camera size={18} />}
               </div>
 
               <div className="space-y-1 px-2">
-                <p className={`font-mono text-[10px] uppercase tracking-[0.2em] ${style.text}`}>
+                <p
+                  className={`font-mono text-[10px] uppercase tracking-[0.2em] ${
+                    inverted ? "text-[#93C5FD]" : style.text
+                  }`}
+                >
                   {placeholderText}
                 </p>
-                <p className="line-clamp-2 max-w-[22ch] text-xs font-medium text-ink-600">{media.label}</p>
+                <p
+                  className={`line-clamp-2 max-w-[22ch] text-xs font-medium ${
+                    inverted ? "text-white/90" : "text-[#334155]"
+                  }`}
+                >
+                  {media.label}
+                </p>
               </div>
             </div>
 
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-2 right-2.5 font-mono text-[9px] uppercase tracking-[0.16em] text-ink-300"
+              className={`pointer-events-none absolute bottom-2 right-2.5 font-mono text-[9px] uppercase tracking-[0.16em] ${
+                inverted ? "text-[#93C5FD]/80" : "text-[#64748B]"
+              }`}
             >
               {ratio} // SLOT
             </span>
@@ -120,14 +177,20 @@ export function MediaFrame({
         )}
       </div>
 
-      <figcaption className="mt-2 flex items-center justify-between gap-3 font-mono text-[11px] tracking-[0.06em] text-ink-400">
+      <figcaption
+        className={`mt-2 flex items-center justify-between gap-3 font-mono text-[11px] tracking-[0.06em] ${
+          inverted ? "text-[#DBEAFE]" : "text-[#64748B]"
+        }`}
+      >
         <span className="truncate">
-          <span className={style.text} aria-hidden="true">
+          <span className={inverted ? "text-[#93C5FD]" : style.text} aria-hidden="true">
             +{" "}
           </span>
           {media.label}
         </span>
-        <span className="shrink-0 text-[10px] text-ink-300">{video ? "VIDEO" : ratio}</span>
+        <span className={`shrink-0 text-[10px] ${inverted ? "text-[#93C5FD]/80" : "text-[#64748B]"}`}>
+          {video ? "VIDEO" : ratio}
+        </span>
       </figcaption>
     </figure>
   );

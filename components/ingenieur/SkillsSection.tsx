@@ -18,17 +18,17 @@ export function SkillsSection({ skills }: SkillsSectionProps) {
               key={group.title}
               data-reveal
               data-reveal-delay={String((idx % 3) * 0.08)}
-              className="glass relative flex flex-col justify-between p-6"
+              className="relative flex flex-col justify-start border border-[#E2E8F0] bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(30,64,175,0.15)]"
             >
               <CornerBrackets tone="neutral" size="sm" />
 
               <div>
-                <div className="flex items-center justify-between border-b border-white/[0.08] pb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-ink-400">
-                  <span className="text-signal">MOD-0{idx + 1}</span>
+                <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#64748B]">
+                  <span className="font-medium text-[#2563EB]">MOD-0{idx + 1}</span>
                   <span>{String(group.items.length).padStart(2, "0")} SPEC</span>
                 </div>
 
-                <h3 className="mt-4 font-display text-lg font-bold tracking-[-0.02em] text-ink-900 sm:text-xl">
+                <h3 className="mt-4 font-display text-lg font-bold tracking-[-0.02em] text-[#0B1B3F] sm:text-xl">
                   {group.title}
                 </h3>
 
@@ -36,7 +36,7 @@ export function SkillsSection({ skills }: SkillsSectionProps) {
                   {group.items.map((item) => (
                     <li
                       key={item}
-                      className="border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs font-medium text-ink-700 sm:text-[13px]"
+                      className="border border-[#E2E8F0] bg-[#F5F8FF] px-2.5 py-1 text-xs font-medium text-[#334155] sm:text-[13px]"
                     >
                       {item}
                     </li>

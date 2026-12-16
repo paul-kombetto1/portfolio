@@ -3,10 +3,15 @@ import { FAMILY_STYLES, type AccentTone } from "./family-theme";
 interface CornerBracketsProps {
   tone?: AccentTone;
   size?: "sm" | "md";
+  inverted?: boolean;
 }
 
-export function CornerBrackets({ tone = "neutral", size = "md" }: CornerBracketsProps) {
-  const bracketClass = FAMILY_STYLES[tone].bracket;
+export function CornerBrackets({ tone = "neutral", size = "md", inverted = false }: CornerBracketsProps) {
+  const bracketClass = inverted
+    ? tone === "neutral"
+      ? "border-white/50"
+      : "border-[#93C5FD]/85"
+    : FAMILY_STYLES[tone].bracket;
   const dim = size === "sm" ? "h-2.5 w-2.5" : "h-3.5 w-3.5";
 
   return (

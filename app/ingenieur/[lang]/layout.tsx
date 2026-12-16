@@ -57,9 +57,9 @@ export default function IngenieurLangLayout({
   const dict = getEngDictionary(params.lang);
 
   return (
-    <>
+    <div className="eng-light min-h-screen bg-white text-[#334155]">
       <SetHtmlLang lang={params.lang} />
-      <Background />
+      <Background light />
       <div aria-hidden="true" className="eng-grid-overlay pointer-events-none fixed inset-0 z-[1]" />
       <MotionProvider />
       <EngHeader lang={params.lang} nav={dict.nav} />
@@ -67,6 +67,6 @@ export default function IngenieurLangLayout({
         {children}
       </main>
       <EngFooter lang={params.lang} footer={dict.footer} brand={dict.nav.brand} />
-    </>
+    </div>
   );
 }
