@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Instrument_Serif, Inter_Tight } from "next/font/google";
+import localFont from "next/font/local";
 import { ENG_LANGS, getEngDictionary, isEngLang } from "@/lib/eng-content";
 import { SetHtmlLang } from "@/components/layout/SetHtmlLang";
 import { MotionProvider } from "@/components/motion/MotionProvider";
@@ -8,17 +8,18 @@ import { EngHeader } from "@/components/ingenieur/EngHeader";
 import { EngFooter } from "@/components/ingenieur/EngFooter";
 import "@/components/ingenieur/ingenieur.css";
 
-const interTight = Inter_Tight({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const interTight = localFont({
+  src: "../../fonts/inter-tight.woff2",
   variable: "--font-eng-display",
+  weight: "100 900",
   display: "swap",
 });
 
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
+const instrumentSerif = localFont({
+  src: [
+    { path: "../../fonts/instrument-serif.woff2", weight: "400", style: "normal" },
+    { path: "../../fonts/instrument-serif-italic.woff2", weight: "400", style: "italic" },
+  ],
   variable: "--font-eng-serif",
   display: "swap",
 });

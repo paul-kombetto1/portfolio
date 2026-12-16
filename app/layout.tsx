@@ -1,25 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Manrope, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const display = Archivo({
-  subsets: ["latin"],
+// Fonts are self-hosted (app/fonts) so the build never depends on Google Fonts being reachable.
+const display = localFont({
+  src: "./fonts/archivo.woff2",
   variable: "--font-display",
-  weight: ["500", "600", "700", "800"],
+  weight: "100 900",
   display: "swap",
 });
 
-const sans = Manrope({
-  subsets: ["latin"],
+const sans = localFont({
+  src: "./fonts/manrope.woff2",
   variable: "--font-sans",
-  weight: ["300", "400", "500", "600", "700"],
+  weight: "200 800",
   display: "swap",
 });
 
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
+const mono = localFont({
+  src: "./fonts/jetbrains-mono.woff2",
   variable: "--font-mono",
-  weight: ["400", "500"],
+  weight: "100 800",
   display: "swap",
 });
 
