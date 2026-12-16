@@ -4,7 +4,7 @@ const en: EngDictionary = {
   meta: {
     title: "Paul KOMBETTO · IoT & Applied AI Engineer",
     description:
-      "Engineering portfolio of Paul KOMBETTO: embedded systems, IoT and applied artificial intelligence. Eleven projects, from sensors to AI models.",
+      "Engineering portfolio of Paul KOMBETTO: embedded systems, IoT and applied artificial intelligence. Fourteen projects, from sensors to AI models and automation.",
   },
   nav: {
     brand: "PK / engineer",
@@ -32,7 +32,7 @@ const en: EngDictionary = {
     ctaCv: "Download my resume",
     ctaContact: "Contact me",
     stats: [
-      { value: "11", label: "projects in AI, IoT and software" },
+      { value: "14", label: "projects in AI, IoT, automation and software" },
       { value: "17.5/20", label: "bachelor's thesis: the connected greenhouse" },
       { value: "3rd prize", label: "Benin Multimodal AI Hackathon 2024" },
       { value: "1,153", label: "students introduced to AI at Sèmè City" },
@@ -47,9 +47,9 @@ const en: EngDictionary = {
   projects: {
     label: "Projects",
     title: "All projects",
-    intro: "Eleven projects in three families. Each page covers the problem, the solution, my role and the technology.",
-    filters: { all: "All", ai: "Artificial intelligence", iot: "IoT & embedded", dev: "Software" },
-    familyLabels: { ai: "AI", iot: "IoT", dev: "Dev" },
+    intro: "Fourteen projects in four families. Each page covers the problem, the solution, my role and the technology.",
+    filters: { all: "All", ai: "Artificial intelligence", iot: "IoT & embedded", dev: "Software", auto: "AI automation" },
+    familyLabels: { ai: "AI", iot: "IoT", dev: "Dev", auto: "Auto" },
     openLabel: "View project",
     backLabel: "All projects",
     nextLabel: "Next project",
@@ -66,6 +66,8 @@ const en: EngDictionary = {
       gallery: "In pictures",
       video: "Demo",
       placeholder: "Photo coming soon",
+      illustrationNote: "Illustrative visuals: free-licence photos and recreated mock-ups presenting the project.",
+      illustrationText: "Illustration",
     },
     items: [
       /* ---------------- IoT ---------------- */
@@ -93,14 +95,12 @@ const en: EngDictionary = {
         stack: ["ESP32", "C/C++", "DHT11", "Soil moisture sensor", "LDR", "Relays", "Blynk"],
         flow: ["Sensors", "ESP32", "Decision", "Actuators", "Dashboard"],
         outcome: "Thesis graded 17.5/20, then presented at Week-Eco 2025 in Togo to hundreds of participants.",
-        cover: { alt: "Prototype of the connected agricultural greenhouse", label: "Greenhouse prototype" },
+        cover: { src: "/media/ingenieur/projets/serre-cover.jpg", alt: "Vegetable greenhouse", label: "A vegetable greenhouse", illustration: true, credit: "Photo: Ummigarba · CC BY-SA 4.0 · Wikimedia Commons" },
         gallery: [
-          { alt: "Sensors and ESP32 wired inside the greenhouse", label: "Wiring: sensors and ESP32" },
-          { alt: "Dashboard of the greenhouse measurements", label: "Dashboard" },
-          { alt: "Thesis defence at IFRI-UAC", label: "Defence at IFRI-UAC" },
-          { alt: "Presenting the greenhouse at Week-Eco 2025", label: "Week-Eco 2025, Togo" },
+          { src: "/media/ingenieur/projets/serre-dashboard-en.jpg", alt: "Greenhouse dashboard: temperature, humidity, light and actuators", label: "Dashboard", illustration: true },
+          { src: "/media/ingenieur/projets/serre-esp32.jpg", alt: "ESP32 board on a breadboard", label: "The ESP32 board", illustration: true, credit: "Photo: DavesCodeMusings · CC0 · Wikimedia Commons" },
+          { src: "/media/ingenieur/projets/serre-sol-en.jpg", alt: "Soil moisture curve with triggered watering", label: "Soil moisture and watering", illustration: true },
         ],
-        video: { alt: "Demo of the greenhouse in operation", label: "The greenhouse at work" },
       },
       {
         slug: "maison-intelligente",
@@ -110,12 +110,11 @@ const en: EngDictionary = {
         solution:
           "A home automation system that runs the house equipment: automatic lighting, automatic door and the other comfort features of a connected home.",
         flow: ["Sensors", "Microcontroller", "Lights · door"],
-        cover: { alt: "Model of the smart home", label: "Smart home model" },
+        cover: { src: "/media/ingenieur/projets/maison-plan-en.jpg", alt: "House plan with sensors, lights and automatic door", label: "Sensors and automations", illustration: true },
         gallery: [
-          { alt: "Automatic lighting of the smart home", label: "Automatic lighting" },
-          { alt: "Automatic door of the smart home", label: "Automatic door" },
+          { src: "/media/ingenieur/projets/maison-breadboard.jpg", alt: "Electronic prototype on a breadboard", label: "Breadboard prototype", illustration: true, credit: "Photo: RetroEditor · CC BY-SA 4.0 · Wikimedia Commons" },
+          { src: "/media/ingenieur/projets/maison-app-en.jpg", alt: "Mobile app to control the house", label: "The control app", illustration: true },
         ],
-        video: { alt: "Smart home demo", label: "Demo" },
       },
       {
         slug: "surveillance-environnement",
@@ -125,10 +124,10 @@ const en: EngDictionary = {
         solution:
           "A sensor system set up outdoors that records environmental conditions such as temperature and air quality, to better understand the surroundings.",
         flow: ["Sensors", "Microcontroller", "Readings", "Analysis"],
-        cover: { alt: "Monitoring system installed outdoors", label: "The system in the field" },
+        cover: { src: "/media/ingenieur/projets/env-cover.jpg", alt: "Wireless sensor node installed in a field", label: "Sensors in the field", illustration: true, credit: "Photo: Stephan Brosnan, CSIRO · CC BY 3.0 · Wikimedia Commons" },
         gallery: [
-          { alt: "Sensors of the monitoring system", label: "The sensors" },
-          { alt: "Environmental readings", label: "The readings" },
+          { src: "/media/ingenieur/projets/env-capteurs.jpg", alt: "Installing sensors in the soil", label: "Installing the sensors", illustration: true, credit: "Photo: UBC Micrometeorology · CC BY 2.0 · Wikimedia Commons" },
+          { src: "/media/ingenieur/projets/env-releves-en.jpg", alt: "Temperature, humidity and air quality readings over 7 days", label: "7-day readings", illustration: true },
         ],
       },
       {
@@ -140,8 +139,11 @@ const en: EngDictionary = {
         solution:
           "An agritech system that triggers watering automatically according to the plants' needs, saving the farmer water and time.",
         flow: ["Sensor", "Microcontroller", "Pump", "Plants"],
-        cover: { alt: "Automatic watering prototype", label: "Watering prototype" },
-        gallery: [{ alt: "Assembly of the automatic watering system", label: "The assembly" }],
+        cover: { src: "/media/ingenieur/projets/arrosage-cover.jpg", alt: "Drip irrigation system in a garden", label: "Drip irrigation", illustration: true, credit: "Photo: Shixart1985 · CC BY 2.0 · Wikimedia Commons" },
+        gallery: [
+          { src: "/media/ingenieur/projets/arrosage-courbe-en.jpg", alt: "Soil moisture and pump activations", label: "When the pump starts", illustration: true },
+          { src: "/media/ingenieur/projets/arrosage-goutte.jpg", alt: "Drip lines and mulching on a crop", label: "Drip lines and mulching", illustration: true, credit: "Photo: Vis M · CC BY-SA 4.0 · Wikimedia Commons" },
+        ],
       },
 
       /* ---------------- AI ---------------- */
@@ -161,12 +163,11 @@ const en: EngDictionary = {
         contributions: ["Prepared and processed the training data", "Trained the models"],
         stack: ["Multimodal AI", "Speech processing", "African languages"],
         outcome: "3rd prize at the Benin Multimodal AI Hackathon 2024.",
-        cover: { alt: "Demo of video dubbing in Fon and Yoruba", label: "The demo" },
+        cover: { src: "/media/ingenieur/projets/doublage-interface-en.jpg", alt: "Dubbing interface: video, transcript and voices in Fon and Yoruba", label: "The dubbing pipeline", illustration: true },
         gallery: [
-          { alt: "The team during the hackathon", label: "The team at the hackathon" },
-          { alt: "Receiving the 3rd prize", label: "Prize ceremony" },
+          { src: "/media/ingenieur/projets/doublage-courbes-en.jpg", alt: "Loss curves while training the models", label: "Learning curves", illustration: true },
+          { src: "/media/ingenieur/projets/doublage-micro.jpg", alt: "Studio microphone for voice recording", label: "Voice data", illustration: true, credit: "Photo: rawpixel · CC0" },
         ],
-        video: { alt: "Excerpt of a video dubbed in Fon", label: "Dubbed excerpt" },
       },
       {
         slug: "assistant-services-publics",
@@ -184,10 +185,10 @@ const en: EngDictionary = {
         contributions: ["Designed the assistant's data pipeline", "Prepared the documents the answers are built on"],
         stack: ["RAG", "LLM", "Data pipeline"],
         flow: ["Public documents", "Preparation", "Indexing", "Retrieval", "Answer"],
-        cover: { alt: "Interface of the public services assistant", label: "The assistant interface" },
+        cover: { src: "/media/ingenieur/projets/rag-chat-en.jpg", alt: "Conversation with the assistant about a civil registry procedure", label: "A conversation", illustration: true },
         gallery: [
-          { alt: "Example question and answer from the assistant", label: "A conversation" },
-          { alt: "Presenting the project at Africa TechUp Tour", label: "Africa TechUp Tour" },
+          { src: "/media/ingenieur/projets/rag-architecture-en.jpg", alt: "RAG architecture: document preparation, then sourced answer", label: "The RAG architecture", illustration: true },
+          { src: "/media/ingenieur/projets/rag-recherche-en.jpg", alt: "Retrieved passages and their similarity score", label: "Passage retrieval", illustration: true },
         ],
       },
       {
@@ -204,10 +205,10 @@ const en: EngDictionary = {
         stack: ["Flutter", "YOLO", "Computer vision"],
         flow: ["Photo", "YOLO model", "Disease detected", "App"],
         outcome: "Agritech prototype presented to IFRI students and lecturers.",
-        cover: { alt: "Screen of the plant disease detection app", label: "The app" },
+        cover: { src: "/media/ingenieur/projets/plantes-app-en.jpg", alt: "Mobile app framing the diseased areas of a leaf", label: "The app", illustration: true, credit: "Leaf: Francisco Sautua · CC BY-SA 4.0 · Wikimedia Commons" },
         gallery: [
-          { alt: "Annotating the dataset images", label: "Data annotation" },
-          { alt: "A disease detected on a leaf", label: "A detection" },
+          { src: "/media/ingenieur/projets/plantes-annotation-en.jpg", alt: "Annotated leaf images for training", label: "Data annotation", illustration: true, credit: "Photos: F. Sautua, Chroanch (CC BY-SA 4.0), Clemson University (CC BY 3.0) · Wikimedia Commons" },
+          { src: "/media/ingenieur/projets/plantes-metriques-en.jpg", alt: "Accuracy, loss and confusion matrix of the YOLO model", label: "Model performance", illustration: true },
         ],
       },
       {
@@ -219,8 +220,11 @@ const en: EngDictionary = {
           "A marketing data analysis backed by a machine learning model, to identify buyer profiles and purchasing behaviour.",
         stack: ["Data analysis", "Machine learning"],
         flow: ["Purchase data", "Preparation", "ML model", "Buyer profiles"],
-        cover: { alt: "Visualisation of purchasing behaviour", label: "Results visualisation" },
-        gallery: [{ alt: "Charts from the buyer analysis", label: "The charts" }],
+        cover: { src: "/media/ingenieur/projets/acheteurs-segments-en.jpg", alt: "Scatter plot of the four buyer profiles", label: "Four buyer profiles", illustration: true },
+        gallery: [
+          { src: "/media/ingenieur/projets/acheteurs-donnees-en.jpg", alt: "Sample of the customer dataset", label: "The dataset", illustration: true },
+          { src: "/media/ingenieur/projets/acheteurs-variables-en.jpg", alt: "Feature importance and elbow method", label: "Features and number of groups", illustration: true },
+        ],
       },
       {
         slug: "optimisation-parcours",
@@ -233,8 +237,11 @@ const en: EngDictionary = {
           "A genetic algorithm evolves many visiting orders and keeps the best ones, and machine learning helps optimise the search.",
         stack: ["Genetic algorithm", "Machine learning", "Optimisation"],
         flow: ["Route population", "Selection", "Crossover", "Mutation", "Best route"],
-        cover: { alt: "Visualisation of the best route found", label: "The best route" },
-        gallery: [{ alt: "Distance improving over the generations", label: "Generations at work" }],
+        cover: { src: "/media/ingenieur/projets/parcours-carte-en.jpg", alt: "Best route found for 34 points", label: "The best route", illustration: true },
+        gallery: [
+          { src: "/media/ingenieur/projets/parcours-convergence-en.jpg", alt: "Best route distance over generations", label: "Algorithm convergence", illustration: true },
+          { src: "/media/ingenieur/projets/parcours-generations-en.jpg", alt: "Routes of the first and last generation", label: "Before and after", illustration: true },
+        ],
       },
 
       /* ---------------- Software ---------------- */
@@ -248,10 +255,10 @@ const en: EngDictionary = {
         solution: "A web application that centralises how IFRI timetables are built and consulted.",
         contributions: ["Led the project as project manager", "Organised and coordinated the development team"],
         stack: ["Web application", "Project management"],
-        cover: { alt: "Interface of the timetable app", label: "The app" },
+        cover: { src: "/media/ingenieur/projets/edt-semaine-en.jpg", alt: "Weekly view in the timetable app", label: "The weekly view", illustration: true },
         gallery: [
-          { alt: "A timetable view", label: "A timetable" },
-          { alt: "The project team", label: "The team" },
+          { src: "/media/ingenieur/projets/edt-formulaire-en.jpg", alt: "Course scheduling form with conflict detection", label: "Scheduling a course", illustration: true },
+          { src: "/media/ingenieur/projets/edt-mobile-en.jpg", alt: "Timetable viewed on a phone", label: "On a phone", illustration: true },
         ],
       },
       {
@@ -265,10 +272,86 @@ const en: EngDictionary = {
           "A crowdfunding platform for city projects. An AI analyses social media (posts and trends), spots recurring problems and automatically creates projects that citizens can fund.",
         stack: ["Web", "AI", "Scraping"],
         flow: ["Social media", "Scraping", "AI detection", "Project created", "Citizen funding"],
-        cover: { alt: "Home page of the platform", label: "The platform" },
+        cover: { src: "/media/ingenieur/projets/eco-accueil-en.jpg", alt: "Home page of the funding platform", label: "The platform", illustration: true },
         gallery: [
-          { alt: "A project open for funding", label: "A project page" },
-          { alt: "The team during the hackathon", label: "The team at the hackathon" },
+          { src: "/media/ingenieur/projets/eco-detection-en.jpg", alt: "Issues detected by the AI on social media", label: "AI detection", illustration: true },
+          { src: "/media/ingenieur/projets/eco-projet-en.jpg", alt: "Page of a project being funded", label: "A project page", illustration: true },
+        ],
+      },
+      /* ---------------- AI automation ---------------- */
+      {
+        slug: "certificats-automatiques",
+        family: "auto",
+        title: "Certificates sent automatically after a conference",
+        tagline: "Attendees rate the conference and get their certificate right away.",
+        setting: "An organisation's conference",
+        role: "Designed and built the automation",
+        problem:
+          "After a conference, preparing and sending a certificate to every attendee takes hours: copying names, filling the template, exporting, sending one by one.",
+        solution:
+          "An end-to-end Zapier automation: as soon as an attendee fills in the evaluation form, a certificate is generated in their name from a template, converted to PDF and sent by email.",
+        contributions: [
+          "Designed the flow: evaluation, certificate, delivery",
+          "Certificate template with automatically filled fields",
+          "Set up the Zapier workflow and the messages",
+          "Tested everything before the event",
+        ],
+        stack: ["Zapier", "Online form", "Document template", "PDF", "Email"],
+        flow: ["Evaluation form", "Zapier", "Personal certificate", "PDF", "Email"],
+        outcome: "Every attendee gets their certificate with no manual work, and the conference evaluation is filled in along the way.",
+        cover: { src: "/media/ingenieur/projets/cert-workflow-en.jpg", alt: "Zapier workflow: form, certificate, PDF, email", label: "The Zapier workflow", illustration: true },
+        gallery: [
+          { src: "/media/ingenieur/projets/cert-modele-en.jpg", alt: "Certificate template with automatically filled fields", label: "The certificate template", illustration: true },
+          { src: "/media/ingenieur/projets/cert-email-en.jpg", alt: "Email received by the attendee with the PDF certificate", label: "The email received", illustration: true },
+        ],
+      },
+      {
+        slug: "crm-statut-prospects",
+        family: "auto",
+        title: "Prospect status updated in the CRM",
+        tagline: "A prospect replies: their record updates itself.",
+        setting: "Sales prospecting",
+        role: "Designed and built the automation",
+        problem:
+          "When prospects reply by email, someone has to remember to update the CRM by hand. Replies slip through and the pipeline stops being reliable.",
+        solution:
+          "A Zapier workflow watches replies to prospecting messages: it checks that the sender is a prospect, finds their record in the CRM and sets the status to \"Replied\".",
+        contributions: [
+          "Defined the pipeline statuses",
+          "Zapier workflow with a prospect filter",
+          "CRM record lookup and update",
+        ],
+        stack: ["Zapier", "CRM", "Email"],
+        flow: ["Prospect reply", "Filter", "CRM record found", "Status updated"],
+        outcome: "The pipeline stays up to date in real time, with no manual entry.",
+        cover: { src: "/media/ingenieur/projets/crm-workflow-en.jpg", alt: "Zapier workflow: reply, filter, CRM record, status", label: "The Zapier workflow", illustration: true },
+        gallery: [
+          { src: "/media/ingenieur/projets/crm-pipeline-en.jpg", alt: "CRM pipeline with a prospect moved to Replied", label: "The updated pipeline", illustration: true },
+        ],
+      },
+      {
+        slug: "suivi-leads-claude",
+        family: "auto",
+        title: "Daily lead follow-up with Make and Claude",
+        tagline: "Every morning, AI reviews the CRM and says who to follow up.",
+        setting: "Sales management",
+        role: "Designed and built the automation",
+        problem:
+          "Knowing which leads to follow up each day means rereading every lead's history. Without that triage, opportunities go cold.",
+        solution:
+          "A Make scenario runs every morning: it reads the open leads in the CRM and hands them to Claude, which gives each lead's status, flags those to follow up and drafts a follow-up message. The scenario then creates the tasks and sends a daily report.",
+        contributions: [
+          "Make scenario scheduled every morning",
+          "Analysis instructions written for Claude",
+          "Follow-up tasks created in the CRM",
+          "Daily report of the leads to handle",
+        ],
+        stack: ["Make", "Claude (AI)", "CRM", "Email"],
+        flow: ["Every morning", "CRM", "Claude analysis", "Follow-ups", "Daily report"],
+        outcome: "Every morning, the list of leads to follow up is ready, with messages already drafted.",
+        cover: { src: "/media/ingenieur/projets/make-scenario-en.jpg", alt: "Make scenario: schedule, CRM, Claude, router, follow-ups and report", label: "The Make scenario", illustration: true },
+        gallery: [
+          { src: "/media/ingenieur/projets/make-rapport-en.jpg", alt: "Morning report: leads to follow up and drafted messages", label: "The morning report", illustration: true },
         ],
       },
     ],
@@ -287,6 +370,7 @@ const en: EngDictionary = {
         items: ["Machine learning", "Computer vision (YOLO)", "RAG and LLMs", "Genetic algorithms", "Data analysis", "Scraping"],
       },
       { title: "Software", items: ["Flutter", "Web applications", "Trello", "Slack"] },
+      { title: "AI automation", items: ["Zapier", "Make", "Claude", "CRM"] },
       {
         title: "Methods",
         items: ["Project management", "Team coordination", "AI training and outreach", "Explaining tech to decision-makers"],
@@ -351,11 +435,38 @@ const en: EngDictionary = {
       courses: ["Microcontrollers", "RTOS", "VHDL / FPGA", "IoT and wireless protocols", "C/C++", "Python", "Java", "Statistics", "Project management"],
       media: { alt: "Graduation or thesis defence at IFRI", label: "IFRI-UAC" },
     },
-    certsTitle: "Certifications and programmes",
+    certsTitle: "Certification",
     certs: [
       { title: "Introduction to Programming the Internet of Things", issuer: "UC Irvine · Coursera", year: "2023" },
-      { title: "AI Summer School", issuer: "EEIA · Vallet Foundation", year: "2024" },
-      { title: "Africa TechUp Tour, data & AI bootcamp", issuer: "iSheero", year: "2024" },
+    ],
+    programsTitle: "Intensive programmes",
+    programs: [
+      {
+        code: "PRG-01",
+        title: "Artificial Intelligence Summer School (EEIA)",
+        org: "Vallet Foundation · Benin",
+        period: "July — August 2024",
+        format: "4 weeks · 75% hands-on",
+        points: [
+          "Intensive training in artificial intelligence",
+          "Programming, machine learning and embedded electronics",
+          "Hands-on projects throughout the programme",
+        ],
+        highlight: "Ranked among the Top 10 participants of the 2024 edition",
+      },
+      {
+        code: "PRG-02",
+        title: "Africa TechUp Tour, data & AI bootcamp",
+        org: "iSheero · Cotonou",
+        period: "September 2024",
+        format: "5 days · international experts",
+        points: [
+          "Intensive bootcamp led by international experts",
+          "Data engineering, data analysis and data science",
+          "Cloud infrastructure",
+        ],
+        highlight: "Project built: an AI assistant (RAG) for Benin's public services",
+      },
     ],
   },
   awards: {

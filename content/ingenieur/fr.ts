@@ -4,7 +4,7 @@ const fr: EngDictionary = {
   meta: {
     title: "Paul KOMBETTO · Ingénieur IoT & IA appliquée",
     description:
-      "Portfolio d'ingénieur de Paul KOMBETTO : systèmes embarqués, IoT et intelligence artificielle appliquée. Onze projets, des capteurs jusqu'aux modèles d'IA.",
+      "Portfolio d'ingénieur de Paul KOMBETTO : systèmes embarqués, IoT et intelligence artificielle appliquée. Quatorze projets, des capteurs jusqu'aux modèles d'IA et à l'automatisation.",
   },
   nav: {
     brand: "PK / ingénieur",
@@ -32,7 +32,7 @@ const fr: EngDictionary = {
     ctaCv: "Télécharger le CV",
     ctaContact: "Me contacter",
     stats: [
-      { value: "11", label: "projets en IA, IoT et développement" },
+      { value: "14", label: "projets en IA, IoT, automatisation et développement" },
       { value: "17,5/20", label: "mémoire de licence : la serre connectée" },
       { value: "3e prix", label: "Benin Multimodal AI Hackathon 2024" },
       { value: "1 153", label: "élèves initiés à l'IA à Sèmè City" },
@@ -47,9 +47,9 @@ const fr: EngDictionary = {
   projects: {
     label: "Projets",
     title: "Tous les projets",
-    intro: "Onze projets rangés en trois familles. Chaque fiche présente le problème, la solution, mon rôle et les technologies.",
-    filters: { all: "Tous", ai: "Intelligence artificielle", iot: "IoT & embarqué", dev: "Développement" },
-    familyLabels: { ai: "IA", iot: "IoT", dev: "Dev" },
+    intro: "Quatorze projets rangés en quatre familles. Chaque fiche présente le problème, la solution, mon rôle et les technologies.",
+    filters: { all: "Tous", ai: "Intelligence artificielle", iot: "IoT & embarqué", dev: "Développement", auto: "Automatisation IA" },
+    familyLabels: { ai: "IA", iot: "IoT", dev: "Dev", auto: "Auto" },
     openLabel: "Voir le projet",
     backLabel: "Tous les projets",
     nextLabel: "Projet suivant",
@@ -66,6 +66,8 @@ const fr: EngDictionary = {
       gallery: "En images",
       video: "Démonstration",
       placeholder: "Photo à venir",
+      illustrationNote: "Visuels d'illustration : photos libres de droits et maquettes recréées pour présenter le projet.",
+      illustrationText: "Illustration",
     },
     items: [
       /* ---------------- IoT ---------------- */
@@ -94,14 +96,12 @@ const fr: EngDictionary = {
         flow: ["Capteurs", "ESP32", "Décision", "Actionneurs", "Tableau de bord"],
         outcome:
           "Mémoire noté 17,5/20, puis présenté à la Week-Eco 2025 au Togo devant des centaines de participants.",
-        cover: { alt: "Prototype de la serre agricole connectée", label: "Prototype de la serre" },
+        cover: { src: "/media/ingenieur/projets/serre-cover.jpg", alt: "Serre de cultures maraîchères", label: "Une serre maraîchère", illustration: true, credit: "Photo : Ummigarba · CC BY-SA 4.0 · Wikimedia Commons" },
         gallery: [
-          { alt: "Capteurs et ESP32 câblés dans la serre", label: "Câblage : capteurs et ESP32" },
-          { alt: "Tableau de bord des mesures de la serre", label: "Tableau de bord" },
-          { alt: "Soutenance du mémoire à l'IFRI-UAC", label: "Soutenance à l'IFRI-UAC" },
-          { alt: "Présentation de la serre à la Week-Eco 2025", label: "Week-Eco 2025, Togo" },
+          { src: "/media/ingenieur/projets/serre-dashboard.jpg", alt: "Tableau de bord de la serre : température, humidités, luminosité et actionneurs", label: "Tableau de bord", illustration: true },
+          { src: "/media/ingenieur/projets/serre-esp32.jpg", alt: "Carte ESP32 montée sur une plaque d'essai", label: "La carte ESP32", illustration: true, credit: "Photo : DavesCodeMusings · CC0 · Wikimedia Commons" },
+          { src: "/media/ingenieur/projets/serre-sol.jpg", alt: "Courbe de l'humidité du sol avec les arrosages déclenchés", label: "Humidité du sol et arrosages", illustration: true },
         ],
-        video: { alt: "Démonstration de la serre en fonctionnement", label: "La serre en fonctionnement" },
       },
       {
         slug: "maison-intelligente",
@@ -111,12 +111,11 @@ const fr: EngDictionary = {
         solution:
           "Un système domotique qui automatise les équipements de la maison : éclairage automatique, porte automatique et les autres fonctions de confort d'une maison connectée.",
         flow: ["Capteurs", "Microcontrôleur", "Lumière · porte"],
-        cover: { alt: "Maquette de la maison intelligente", label: "Maquette de la maison" },
+        cover: { src: "/media/ingenieur/projets/maison-plan.jpg", alt: "Plan de la maison avec capteurs, lumières et porte automatique", label: "Capteurs et automatismes", illustration: true },
         gallery: [
-          { alt: "Éclairage automatique de la maison intelligente", label: "Éclairage automatique" },
-          { alt: "Porte automatique de la maison intelligente", label: "Porte automatique" },
+          { src: "/media/ingenieur/projets/maison-breadboard.jpg", alt: "Prototype électronique sur plaque d'essai", label: "Prototype sur plaque d'essai", illustration: true, credit: "Photo : RetroEditor · CC BY-SA 4.0 · Wikimedia Commons" },
+          { src: "/media/ingenieur/projets/maison-app.jpg", alt: "Application mobile de contrôle de la maison", label: "L'application de contrôle", illustration: true },
         ],
-        video: { alt: "Démonstration de la maison intelligente", label: "Démonstration" },
       },
       {
         slug: "surveillance-environnement",
@@ -126,10 +125,10 @@ const fr: EngDictionary = {
         solution:
           "Un système de capteurs installé en milieu naturel, qui relève les conditions de l'environnement comme la température et l'état de l'air, pour mieux comprendre le milieu.",
         flow: ["Capteurs", "Microcontrôleur", "Mesures", "Analyse"],
-        cover: { alt: "Système de surveillance installé en milieu naturel", label: "Le système sur le terrain" },
+        cover: { src: "/media/ingenieur/projets/env-cover.jpg", alt: "Nœud de capteurs sans fil installé dans un champ", label: "Capteurs sur le terrain", illustration: true, credit: "Photo : Stephan Brosnan, CSIRO · CC BY 3.0 · Wikimedia Commons" },
         gallery: [
-          { alt: "Capteurs du système de surveillance", label: "Les capteurs" },
-          { alt: "Relevés des mesures environnementales", label: "Les relevés" },
+          { src: "/media/ingenieur/projets/env-capteurs.jpg", alt: "Installation de capteurs dans le sol", label: "Installation des capteurs", illustration: true, credit: "Photo : UBC Micrometeorology · CC BY 2.0 · Wikimedia Commons" },
+          { src: "/media/ingenieur/projets/env-releves.jpg", alt: "Relevés de température, d'humidité et de qualité de l'air sur 7 jours", label: "Relevés sur 7 jours", illustration: true },
         ],
       },
       {
@@ -141,8 +140,11 @@ const fr: EngDictionary = {
         solution:
           "Un système agritech qui déclenche automatiquement l'arrosage selon les besoins des plantes, pour économiser l'eau et le temps de l'agriculteur.",
         flow: ["Capteur", "Microcontrôleur", "Pompe", "Plantes"],
-        cover: { alt: "Prototype d'arrosage automatique", label: "Prototype d'arrosage" },
-        gallery: [{ alt: "Montage du système d'arrosage automatique", label: "Le montage" }],
+        cover: { src: "/media/ingenieur/projets/arrosage-cover.jpg", alt: "Système d'arrosage goutte à goutte dans un jardin", label: "Arrosage goutte à goutte", illustration: true, credit: "Photo : Shixart1985 · CC BY 2.0 · Wikimedia Commons" },
+        gallery: [
+          { src: "/media/ingenieur/projets/arrosage-courbe.jpg", alt: "Humidité du sol et déclenchements de la pompe", label: "Quand la pompe se déclenche", illustration: true },
+          { src: "/media/ingenieur/projets/arrosage-goutte.jpg", alt: "Goutte-à-goutte et paillage sur une culture", label: "Goutte-à-goutte et paillage", illustration: true, credit: "Photo : Vis M · CC BY-SA 4.0 · Wikimedia Commons" },
+        ],
       },
 
       /* ---------------- IA ---------------- */
@@ -162,12 +164,11 @@ const fr: EngDictionary = {
         contributions: ["Préparation et traitement des données d'entraînement", "Entraînement des modèles"],
         stack: ["IA multimodale", "Traitement de la parole", "Langues africaines"],
         outcome: "3e prix du Benin Multimodal AI Hackathon 2024.",
-        cover: { alt: "Démonstration du doublage vidéo en fon et en yoruba", label: "La démonstration" },
+        cover: { src: "/media/ingenieur/projets/doublage-interface.jpg", alt: "Interface de doublage : vidéo, transcription et voix en fon et en yoruba", label: "La chaîne de doublage", illustration: true },
         gallery: [
-          { alt: "L'équipe pendant le hackathon", label: "L'équipe au hackathon" },
-          { alt: "Remise du 3e prix", label: "Remise du prix" },
+          { src: "/media/ingenieur/projets/doublage-courbes.jpg", alt: "Courbes de perte pendant l'entraînement des modèles", label: "Courbes d'apprentissage", illustration: true },
+          { src: "/media/ingenieur/projets/doublage-micro.jpg", alt: "Microphone de studio pour l'enregistrement de voix", label: "Données vocales", illustration: true, credit: "Photo : rawpixel · CC0" },
         ],
-        video: { alt: "Extrait d'une vidéo doublée en fon", label: "Extrait doublé" },
       },
       {
         slug: "assistant-services-publics",
@@ -188,10 +189,10 @@ const fr: EngDictionary = {
         ],
         stack: ["RAG", "LLM", "Pipeline de données"],
         flow: ["Documents publics", "Préparation", "Indexation", "Recherche", "Réponse"],
-        cover: { alt: "Interface de l'assistant pour les services publics", label: "L'interface de l'assistant" },
+        cover: { src: "/media/ingenieur/projets/rag-chat.jpg", alt: "Conversation avec l'assistant sur une démarche d'état civil", label: "Une conversation", illustration: true },
         gallery: [
-          { alt: "Exemple de question et de réponse de l'assistant", label: "Une conversation" },
-          { alt: "Présentation du projet à l'Africa TechUp Tour", label: "Africa TechUp Tour" },
+          { src: "/media/ingenieur/projets/rag-architecture.jpg", alt: "Architecture RAG : préparation des documents puis réponse sourcée", label: "L'architecture RAG", illustration: true },
+          { src: "/media/ingenieur/projets/rag-recherche.jpg", alt: "Passages retrouvés et leur score de similarité", label: "La recherche des passages", illustration: true },
         ],
       },
       {
@@ -213,10 +214,10 @@ const fr: EngDictionary = {
         stack: ["Flutter", "YOLO", "Vision par ordinateur"],
         flow: ["Photo", "Modèle YOLO", "Maladie détectée", "Application"],
         outcome: "Prototype agritech présenté aux étudiants et aux enseignants de l'IFRI.",
-        cover: { alt: "Écran de l'application de détection des maladies", label: "L'application" },
+        cover: { src: "/media/ingenieur/projets/plantes-app.jpg", alt: "Application mobile qui encadre les zones malades d'une feuille", label: "L'application", illustration: true, credit: "Feuille : Francisco Sautua · CC BY-SA 4.0 · Wikimedia Commons" },
         gallery: [
-          { alt: "Annotation des images du jeu de données", label: "Annotation des données" },
-          { alt: "Détection d'une maladie sur une feuille", label: "Une détection" },
+          { src: "/media/ingenieur/projets/plantes-annotation.jpg", alt: "Images de feuilles annotées pour l'entraînement", label: "Annotation des données", illustration: true, credit: "Photos : F. Sautua, Chroanch (CC BY-SA 4.0), Clemson University (CC BY 3.0) · Wikimedia Commons" },
+          { src: "/media/ingenieur/projets/plantes-metriques.jpg", alt: "Précision, perte et matrice de confusion du modèle YOLO", label: "Performances du modèle", illustration: true },
         ],
       },
       {
@@ -228,8 +229,11 @@ const fr: EngDictionary = {
           "Une analyse de données marketing complétée par un modèle de machine learning, pour identifier des profils et des comportements d'achat.",
         stack: ["Analyse de données", "Machine learning"],
         flow: ["Données d'achat", "Préparation", "Modèle ML", "Profils d'acheteurs"],
-        cover: { alt: "Visualisation des comportements d'achat", label: "Visualisation des résultats" },
-        gallery: [{ alt: "Graphiques de l'analyse des acheteurs", label: "Les graphiques" }],
+        cover: { src: "/media/ingenieur/projets/acheteurs-segments.jpg", alt: "Nuage de points des quatre profils d'acheteurs", label: "Quatre profils d'acheteurs", illustration: true },
+        gallery: [
+          { src: "/media/ingenieur/projets/acheteurs-donnees.jpg", alt: "Extrait du jeu de données clients", label: "Le jeu de données", illustration: true },
+          { src: "/media/ingenieur/projets/acheteurs-variables.jpg", alt: "Importance des variables et méthode du coude", label: "Variables et nombre de groupes", illustration: true },
+        ],
       },
       {
         slug: "optimisation-parcours",
@@ -242,8 +246,11 @@ const fr: EngDictionary = {
           "Un algorithme génétique fait évoluer de nombreux ordres de passage pour garder les meilleurs, et le machine learning aide à optimiser la recherche.",
         stack: ["Algorithme génétique", "Machine learning", "Optimisation"],
         flow: ["Population de parcours", "Sélection", "Croisement", "Mutation", "Meilleur parcours"],
-        cover: { alt: "Visualisation du meilleur parcours trouvé", label: "Le meilleur parcours" },
-        gallery: [{ alt: "Évolution de la distance au fil des générations", label: "Évolution des générations" }],
+        cover: { src: "/media/ingenieur/projets/parcours-carte.jpg", alt: "Meilleur parcours trouvé pour 34 points", label: "Le meilleur parcours", illustration: true },
+        gallery: [
+          { src: "/media/ingenieur/projets/parcours-convergence.jpg", alt: "Distance du meilleur parcours au fil des générations", label: "Convergence de l'algorithme", illustration: true },
+          { src: "/media/ingenieur/projets/parcours-generations.jpg", alt: "Parcours de la première et de la dernière génération", label: "Avant et après", illustration: true },
+        ],
       },
 
       /* ---------------- Développement ---------------- */
@@ -261,10 +268,10 @@ const fr: EngDictionary = {
           "Organisation et coordination de l'équipe de développement",
         ],
         stack: ["Application web", "Gestion de projet"],
-        cover: { alt: "Interface de l'application des emplois du temps", label: "L'application" },
+        cover: { src: "/media/ingenieur/projets/edt-semaine.jpg", alt: "Vue de la semaine dans l'application des emplois du temps", label: "La vue de la semaine", illustration: true },
         gallery: [
-          { alt: "Vue d'un emploi du temps", label: "Un emploi du temps" },
-          { alt: "L'équipe du projet", label: "L'équipe" },
+          { src: "/media/ingenieur/projets/edt-formulaire.jpg", alt: "Formulaire de programmation d'un cours avec détection de conflit", label: "Programmer un cours", illustration: true },
+          { src: "/media/ingenieur/projets/edt-mobile.jpg", alt: "Emploi du temps consulté sur téléphone", label: "Sur téléphone", illustration: true },
         ],
       },
       {
@@ -279,10 +286,86 @@ const fr: EngDictionary = {
           "Une plateforme de financement participatif pour les projets de la ville. Une IA analyse les réseaux sociaux (publications et tendances), repère les problèmes qui reviennent et crée automatiquement des projets que les citoyens peuvent financer.",
         stack: ["Web", "IA", "Scraping"],
         flow: ["Réseaux sociaux", "Scraping", "Détection par l'IA", "Projet créé", "Financement citoyen"],
-        cover: { alt: "Page d'accueil de la plateforme", label: "La plateforme" },
+        cover: { src: "/media/ingenieur/projets/eco-accueil.jpg", alt: "Page d'accueil de la plateforme de financement", label: "La plateforme", illustration: true },
         gallery: [
-          { alt: "Un projet proposé au financement", label: "Une fiche projet" },
-          { alt: "L'équipe pendant le hackathon", label: "L'équipe au hackathon" },
+          { src: "/media/ingenieur/projets/eco-detection.jpg", alt: "Problèmes détectés par l'IA sur les réseaux sociaux", label: "La détection par l'IA", illustration: true },
+          { src: "/media/ingenieur/projets/eco-projet.jpg", alt: "Fiche d'un projet en cours de financement", label: "Une fiche projet", illustration: true },
+        ],
+      },
+      /* ---------------- Automatisation IA ---------------- */
+      {
+        slug: "certificats-automatiques",
+        family: "auto",
+        title: "Certificats envoyés automatiquement après une conférence",
+        tagline: "Le participant évalue la conférence, il reçoit son certificat dans la foulée.",
+        setting: "Conférence d'une organisation",
+        role: "Conception et mise en place de l'automatisation",
+        problem:
+          "Après une conférence, préparer et envoyer un certificat à chaque participant prend des heures : copier les noms, remplir le modèle, exporter, envoyer un par un.",
+        solution:
+          "Une automatisation Zapier de bout en bout : dès qu'un participant remplit le formulaire d'évaluation, son certificat est généré à son nom à partir d'un modèle, converti en PDF et envoyé par e-mail.",
+        contributions: [
+          "Conception du parcours : évaluation, certificat, envoi",
+          "Modèle de certificat avec champs remplis automatiquement",
+          "Configuration du workflow Zapier et des messages",
+          "Tests avant l'événement",
+        ],
+        stack: ["Zapier", "Formulaire en ligne", "Modèle de document", "PDF", "E-mail"],
+        flow: ["Formulaire d'évaluation", "Zapier", "Certificat au nom du participant", "PDF", "E-mail"],
+        outcome: "Chaque participant reçoit son certificat sans aucune action manuelle, et l'évaluation de la conférence est remplie en échange.",
+        cover: { src: "/media/ingenieur/projets/cert-workflow.jpg", alt: "Workflow Zapier : formulaire, certificat, PDF, e-mail", label: "Le workflow Zapier", illustration: true },
+        gallery: [
+          { src: "/media/ingenieur/projets/cert-modele.jpg", alt: "Modèle de certificat avec les champs remplis automatiquement", label: "Le modèle de certificat", illustration: true },
+          { src: "/media/ingenieur/projets/cert-email.jpg", alt: "E-mail reçu par le participant avec son certificat en PDF", label: "L'e-mail reçu", illustration: true },
+        ],
+      },
+      {
+        slug: "crm-statut-prospects",
+        family: "auto",
+        title: "Statut des prospects mis à jour dans le CRM",
+        tagline: "Un prospect répond : sa fiche change de statut toute seule.",
+        setting: "Prospection commerciale",
+        role: "Conception et mise en place de l'automatisation",
+        problem:
+          "Quand les réponses des prospects arrivent par e-mail, il faut penser à mettre le CRM à jour à la main. Des réponses passent à travers et le pipeline n'est plus fiable.",
+        solution:
+          "Un workflow Zapier surveille les réponses aux messages de prospection : il vérifie que l'expéditeur est bien un prospect, retrouve sa fiche dans le CRM et passe son statut à « A répondu ».",
+        contributions: [
+          "Définition des statuts du pipeline",
+          "Workflow Zapier avec filtre sur les prospects",
+          "Recherche et mise à jour de la fiche dans le CRM",
+        ],
+        stack: ["Zapier", "CRM", "E-mail"],
+        flow: ["Réponse d'un prospect", "Filtre", "Fiche CRM retrouvée", "Statut mis à jour"],
+        outcome: "Le pipeline reste à jour en temps réel, sans saisie manuelle.",
+        cover: { src: "/media/ingenieur/projets/crm-workflow.jpg", alt: "Workflow Zapier : réponse, filtre, fiche CRM, statut", label: "Le workflow Zapier", illustration: true },
+        gallery: [
+          { src: "/media/ingenieur/projets/crm-pipeline.jpg", alt: "Pipeline du CRM avec un prospect passé à « A répondu »", label: "Le pipeline mis à jour", illustration: true },
+        ],
+      },
+      {
+        slug: "suivi-leads-claude",
+        family: "auto",
+        title: "Suivi quotidien des leads avec Make et Claude",
+        tagline: "Chaque matin, l'IA passe le CRM en revue et dit qui relancer.",
+        setting: "Gestion commerciale",
+        role: "Conception et mise en place de l'automatisation",
+        problem:
+          "Savoir chaque jour quels leads relancer demande de relire l'historique de chacun. Sans ce tri, des opportunités refroidissent.",
+        solution:
+          "Un scénario Make se lance chaque matin : il lit les leads ouverts dans le CRM et confie leur analyse à Claude, qui indique l'état de chaque lead, ceux à relancer et un message de relance. Le scénario crée les tâches et envoie un rapport du jour.",
+        contributions: [
+          "Scénario Make planifié chaque matin",
+          "Consigne d'analyse donnée à Claude",
+          "Création des tâches de relance dans le CRM",
+          "Rapport quotidien des leads à traiter",
+        ],
+        stack: ["Make", "Claude (IA)", "CRM", "E-mail"],
+        flow: ["Chaque matin", "CRM", "Analyse par Claude", "Relances", "Rapport du jour"],
+        outcome: "Chaque matin, la liste des leads à relancer est prête, avec les messages déjà préparés.",
+        cover: { src: "/media/ingenieur/projets/make-scenario.jpg", alt: "Scénario Make : planification, CRM, Claude, routeur, relances et rapport", label: "Le scénario Make", illustration: true },
+        gallery: [
+          { src: "/media/ingenieur/projets/make-rapport.jpg", alt: "Rapport du matin : leads à relancer et messages préparés", label: "Le rapport du matin", illustration: true },
         ],
       },
     ],
@@ -301,6 +384,7 @@ const fr: EngDictionary = {
         items: ["Machine learning", "Vision par ordinateur (YOLO)", "RAG et LLM", "Algorithmes génétiques", "Analyse de données", "Scraping"],
       },
       { title: "Développement", items: ["Flutter", "Applications web", "Trello", "Slack"] },
+      { title: "Automatisation IA", items: ["Zapier", "Make", "Claude", "CRM"] },
       {
         title: "Méthodes",
         items: ["Gestion de projet", "Coordination d'équipe", "Formation et vulgarisation de l'IA", "Expliquer la technique aux décideurs"],
@@ -365,11 +449,38 @@ const fr: EngDictionary = {
       courses: ["Microcontrôleurs", "RTOS", "VHDL / FPGA", "IoT et protocoles sans fil", "C/C++", "Python", "Java", "Statistiques", "Gestion de projet"],
       media: { alt: "Remise du diplôme ou soutenance à l'IFRI", label: "IFRI-UAC" },
     },
-    certsTitle: "Certifications et programmes",
+    certsTitle: "Certification",
     certs: [
       { title: "Introduction to Programming the Internet of Things", issuer: "UC Irvine · Coursera", year: "2023" },
-      { title: "AI Summer School", issuer: "EEIA · Fondation Vallet", year: "2024" },
-      { title: "Africa TechUp Tour, bootcamp data & IA", issuer: "iSheero", year: "2024" },
+    ],
+    programsTitle: "Programmes intensifs",
+    programs: [
+      {
+        code: "PRG-01",
+        title: "École d'Été sur l'Intelligence Artificielle (EEIA)",
+        org: "Fondation Vallet · Bénin",
+        period: "Juillet — Août 2024",
+        format: "4 semaines · 75 % de pratique",
+        points: [
+          "Formation intensive en intelligence artificielle",
+          "Programmation, machine learning et électronique embarquée",
+          "Projets pratiques tout au long du programme",
+        ],
+        highlight: "Classé dans le Top 10 des meilleurs participants de l'édition 2024",
+      },
+      {
+        code: "PRG-02",
+        title: "Africa TechUp Tour, bootcamp data & IA",
+        org: "iSheero · Cotonou",
+        period: "Septembre 2024",
+        format: "5 jours · experts internationaux",
+        points: [
+          "Bootcamp intensif animé par des experts internationaux",
+          "Data engineering, analyse de données et data science",
+          "Infrastructure cloud",
+        ],
+        highlight: "Projet réalisé : un assistant IA (RAG) pour les services publics béninois",
+      },
     ],
   },
   awards: {

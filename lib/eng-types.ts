@@ -11,9 +11,11 @@ export interface EngMedia {
   /** Short caption under the frame, also shown inside an empty placeholder. */
   label: string;
   fit?: "cover" | "contain";
+  credit?: string;
+  illustration?: boolean;
 }
 
-export type ProjectFamily = "ai" | "iot" | "dev";
+export type ProjectFamily = "ai" | "iot" | "dev" | "auto";
 
 export interface EngProject {
   slug: string;
@@ -73,6 +75,17 @@ export interface EngCert {
   year: string;
 }
 
+export interface EngProgram {
+  code: string;
+  title: string;
+  org: string;
+  period: string;
+  format?: string;
+  points: string[];
+  highlight?: string;
+  media?: EngMedia;
+}
+
 export interface EngDictionary {
   meta: { title: string; description: string };
   nav: {
@@ -100,8 +113,8 @@ export interface EngDictionary {
     label: string;
     title: string;
     intro: string;
-    filters: { all: string; ai: string; iot: string; dev: string };
-    familyLabels: { ai: string; iot: string; dev: string };
+    filters: { all: string; ai: string; iot: string; dev: string; auto: string };
+    familyLabels: { ai: string; iot: string; dev: string; auto: string };
     openLabel: string;
     backLabel: string;
     nextLabel: string;
@@ -118,6 +131,8 @@ export interface EngDictionary {
       gallery: string;
       video: string;
       placeholder: string;
+      illustrationNote: string;
+      illustrationText: string;
     };
     items: EngProject[];
   };
@@ -129,6 +144,8 @@ export interface EngDictionary {
     degree: { title: string; school: string; period: string; details: string[]; coursesTitle: string; courses: string[]; media: EngMedia };
     certsTitle: string;
     certs: EngCert[];
+    programsTitle: string;
+    programs: EngProgram[];
   };
   awards: { label: string; title: string; items: EngAward[]; eventsTitle: string; events: string[] };
   contact: {

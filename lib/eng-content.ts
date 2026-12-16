@@ -14,6 +14,7 @@ const FAMILY_PREFIX: Record<ProjectFamily, string> = {
   iot: "IOT",
   ai: "AI",
   dev: "DEV",
+  auto: "AUTO",
 };
 
 export function isEngLang(lang: string): lang is Lang {

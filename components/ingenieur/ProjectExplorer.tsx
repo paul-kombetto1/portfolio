@@ -25,6 +25,7 @@ export function ProjectExplorer({ lang, projects }: ProjectExplorerProps) {
     ai: projects.items.filter((p) => p.family === "ai").length,
     iot: projects.items.filter((p) => p.family === "iot").length,
     dev: projects.items.filter((p) => p.family === "dev").length,
+    auto: projects.items.filter((p) => p.family === "auto").length,
   };
 
   const tabs: { key: FilterKey; label: string; dotClass: string }[] = [
@@ -32,6 +33,7 @@ export function ProjectExplorer({ lang, projects }: ProjectExplorerProps) {
     { key: "ai", label: projects.filters.ai, dotClass: FAMILY_STYLES.ai.dot },
     { key: "iot", label: projects.filters.iot, dotClass: FAMILY_STYLES.iot.dot },
     { key: "dev", label: projects.filters.dev, dotClass: FAMILY_STYLES.dev.dot },
+    { key: "auto", label: projects.filters.auto, dotClass: FAMILY_STYLES.auto.dot },
   ];
 
   const visibleItems =
@@ -58,7 +60,7 @@ export function ProjectExplorer({ lang, projects }: ProjectExplorerProps) {
                 aria-selected={active}
                 aria-controls="projects-tabpanel"
                 onClick={() => setFilter(tab.key)}
-                className={`relative isolate inline-flex items-center gap-2 border px-3.5 py-2 font-mono text-xs transition-colors ${
+                className={`relative isolate inline-flex max-w-full items-center gap-2 border px-3 py-1.5 font-mono text-xs transition-colors sm:px-3.5 sm:py-2 ${
                   active
                     ? "border-[#2563EB] font-semibold text-[#1D4ED8]"
                     : "border-[#E2E8F0] bg-white text-[#64748B] hover:border-[#CBD5E1] hover:text-[#0B1B3F]"
@@ -72,7 +74,7 @@ export function ProjectExplorer({ lang, projects }: ProjectExplorerProps) {
                     aria-hidden="true"
                   />
                 ) : null}
-                <span className={`h-1.5 w-1.5 rounded-full ${tab.dotClass}`} aria-hidden="true" />
+                <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${tab.dotClass}`} aria-hidden="true" />
                 <span>{tab.label}</span>
                 <span className={`text-[11px] ${active ? "text-[#1D4ED8]" : "text-[#64748B]"}`}>
                   ({counts[tab.key]})
@@ -108,6 +110,7 @@ export function ProjectExplorer({ lang, projects }: ProjectExplorerProps) {
                     familyLabel={projects.familyLabels[project.family]}
                     openLabel={projects.openLabel}
                     placeholderText={projects.sheet.placeholder}
+                    illustrationText={projects.sheet.illustrationText}
                   />
                 </motion.div>
               );

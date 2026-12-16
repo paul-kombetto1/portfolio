@@ -11,6 +11,7 @@ export interface MediaFrameProps {
   ratio?: MediaRatio;
   color?: AccentTone;
   placeholderText?: string;
+  illustrationText?: string;
   video?: boolean;
   figCode?: string;
   priority?: boolean;
@@ -31,6 +32,7 @@ export function MediaFrame({
   ratio = "16/10",
   color = "neutral",
   placeholderText = "Photo à venir",
+  illustrationText = "Illustration",
   video = false,
   figCode,
   priority = false,
@@ -87,6 +89,17 @@ export function MediaFrame({
               fetchPriority={priority ? "high" : undefined}
               className={`h-full w-full ${fitClass} transition-transform duration-500 ease-out group-hover/frame:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover/frame:scale-100`}
             />
+            {media.illustration ? (
+              <span
+                className={`pointer-events-none absolute bottom-2.5 right-2.5 z-10 border px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] backdrop-blur-sm ${
+                  inverted
+                    ? "border-white/20 bg-[#0B1B3F]/80 text-[#DBEAFE]"
+                    : "border-[#E2E8F0] bg-white/90 text-[#64748B]"
+                }`}
+              >
+                {illustrationText}
+              </span>
+            ) : null}
             {video ? (
               <div
                 aria-hidden="true"
@@ -122,7 +135,6 @@ export function MediaFrame({
               }}
             />
 
-            {/* Reticle crosshairs */}
             <span
               aria-hidden="true"
               className={`pointer-events-none absolute h-px w-28 ${
@@ -182,15 +194,26 @@ export function MediaFrame({
           inverted ? "text-[#DBEAFE]" : "text-[#64748B]"
         }`}
       >
-        <span className="truncate">
+        <span className="min-w-0 truncate">
           <span className={inverted ? "text-[#93C5FD]" : style.text} aria-hidden="true">
             +{" "}
           </span>
           {media.label}
         </span>
-        <span className={`shrink-0 text-[10px] ${inverted ? "text-[#93C5FD]/80" : "text-[#64748B]"}`}>
-          {video ? "VIDEO" : ratio}
-        </span>
+        {media.credit ? (
+          <span
+            title={media.credit}
+            className={`max-w-[55%] shrink-0 truncate text-[10px] ${
+              inverted ? "text-[#93C5FD]/80" : "text-[#64748B]"
+            }`}
+          >
+            {media.credit}
+          </span>
+        ) : (
+          <span className={`shrink-0 text-[10px] ${inverted ? "text-[#93C5FD]/80" : "text-[#64748B]"}`}>
+            {video ? "VIDEO" : ratio}
+          </span>
+        )}
       </figcaption>
     </figure>
   );

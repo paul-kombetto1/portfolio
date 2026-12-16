@@ -21,6 +21,7 @@ function FeaturedCard({
   familyLabel,
   openLabel,
   placeholderText,
+  illustrationText,
   primary = false,
 }: {
   lang: Lang;
@@ -29,6 +30,7 @@ function FeaturedCard({
   familyLabel: string;
   openLabel: string;
   placeholderText: string;
+  illustrationText?: string;
   primary?: boolean;
 }) {
   const style = FAMILY_STYLES[project.family];
@@ -44,10 +46,11 @@ function FeaturedCard({
       {primary ? (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.35fr_1fr] lg:items-center lg:gap-10">
           <MediaFrame
-            media={project.cover}
+            media={{ ...project.cover, credit: undefined }}
             ratio="16/10"
             color={project.family}
             placeholderText={placeholderText}
+            illustrationText={illustrationText}
             figCode={refCode}
           />
           <div className="flex flex-col">
@@ -106,10 +109,11 @@ function FeaturedCard({
             </div>
 
             <MediaFrame
-              media={project.cover}
-              ratio="16/9"
+              media={{ ...project.cover, credit: undefined }}
+              ratio="16/10"
               color={project.family}
               placeholderText={placeholderText}
+              illustrationText={illustrationText}
               figCode={refCode}
             />
 
@@ -156,6 +160,7 @@ export function FeaturedSection({ lang, featured, projects }: FeaturedSectionPro
               familyLabel={projects.familyLabels[lead.family]}
               openLabel={projects.openLabel}
               placeholderText={projects.sheet.placeholder}
+              illustrationText={projects.sheet.illustrationText}
               primary
             />
           </div>
@@ -169,6 +174,7 @@ export function FeaturedSection({ lang, featured, projects }: FeaturedSectionPro
                 familyLabel={projects.familyLabels[project.family]}
                 openLabel={projects.openLabel}
                 placeholderText={projects.sheet.placeholder}
+                illustrationText={projects.sheet.illustrationText}
               />
             </div>
           ))}

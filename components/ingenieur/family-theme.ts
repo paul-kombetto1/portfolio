@@ -44,6 +44,16 @@ export const FAMILY_STYLES: Record<AccentTone, FamilyStyle> = {
     bracket: "border-[#4F46E5]/70",
     badge: "border-[#4F46E5]/30 bg-[#E0E7FF] text-[#4338CA]",
   },
+  auto: {
+    hex: "#0891B2",
+    text: "text-[#0E7490]",
+    border: "border-[#0891B2]/35",
+    hoverBorder: "hover:border-[#0891B2]/70",
+    bgSoft: "bg-[#CFFAFE]",
+    dot: "bg-[#0891B2]",
+    bracket: "border-[#0891B2]/70",
+    badge: "border-[#0891B2]/35 bg-[#CFFAFE] text-[#0E7490]",
+  },
   neutral: {
     hex: "#2563EB",
     text: "text-[#2563EB]",

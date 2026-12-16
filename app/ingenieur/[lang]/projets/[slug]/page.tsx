@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Info } from "lucide-react";
 import {
   ENG_LANGS,
   getEngDictionary,
@@ -69,7 +69,6 @@ export default function ProjectDetailPage({
   return (
     <article data-scene={sceneId} className="pb-20 pt-28 sm:pb-28 sm:pt-32">
       <div className="mx-auto max-w-content px-4 sm:px-8 lg:px-12">
-        {/* Mono breadcrumb */}
         <div
           data-reveal
           className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-4 font-mono text-xs uppercase tracking-[0.14em]"
@@ -84,7 +83,6 @@ export default function ProjectDetailPage({
           <span className={`font-medium ${style.text}`}>REF {refCode}</span>
         </div>
 
-        {/* Header */}
         <header className="mt-8">
           <div className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.14em]">
             <span className={`border px-2.5 py-1 font-medium ${style.badge}`}>
@@ -114,7 +112,7 @@ export default function ProjectDetailPage({
             <dl
               data-reveal
               data-reveal-delay="0.15"
-              className="mt-8 grid grid-cols-1 gap-px border border-[#E2E8F0] bg-[#E2E8F0] shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(30,64,175,0.15)] sm:grid-cols-3"
+              className={`mt-8 grid grid-cols-1 gap-px border border-[#E2E8F0] bg-[#E2E8F0] shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(30,64,175,0.15)] ${metaFields.length === 1 ? "sm:grid-cols-1" : metaFields.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}
             >
               {metaFields.map((meta) => (
                 <div key={meta.label} className="bg-white p-4">
@@ -128,19 +126,18 @@ export default function ProjectDetailPage({
           ) : null}
         </header>
 
-        {/* Main cover visual (~1/3+ prominent frame) */}
         <div data-reveal data-reveal-delay="0.15" className="mt-10">
           <MediaFrame
             media={project.cover}
-            ratio="16/9"
+            ratio="16/10"
             color={project.family}
             placeholderText={sheet.placeholder}
+            illustrationText={sheet.illustrationText}
             figCode={refCode}
             priority
           />
         </div>
 
-        {/* System block diagram */}
         {project.flow && project.flow.length > 0 ? (
           <section data-reveal className="mt-14 sm:mt-16">
             <h2 className="mb-5 font-mono text-xs uppercase tracking-[0.18em] text-[#64748B]">
@@ -153,7 +150,6 @@ export default function ProjectDetailPage({
           </section>
         ) : null}
 
-        {/* Narrative: problem + solution | contributions + outcome */}
         <section className="mt-14 grid grid-cols-1 gap-8 sm:mt-16 lg:grid-cols-12">
           <div className={`space-y-6 ${hasRightNarrative ? "lg:col-span-6" : "lg:col-span-12"}`}>
             {project.problem ? (
@@ -223,7 +219,6 @@ export default function ProjectDetailPage({
           ) : null}
         </section>
 
-        {/* Technologies */}
         {project.stack && project.stack.length > 0 ? (
           <section data-reveal className="mt-14 sm:mt-16">
             <h2 className="mb-4 font-mono text-xs uppercase tracking-[0.18em] text-[#64748B]">
@@ -245,7 +240,6 @@ export default function ProjectDetailPage({
           </section>
         ) : null}
 
-        {/* Gallery */}
         {project.gallery.length > 0 ? (
           <section data-reveal className="mt-14 sm:mt-16">
             <h2 className="mb-5 font-mono text-xs uppercase tracking-[0.18em] text-[#64748B]">
@@ -255,21 +249,32 @@ export default function ProjectDetailPage({
               {sheet.gallery}
             </h2>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {project.gallery.map((item, idx) => (
-                <MediaFrame
-                  key={`${item.label}-${idx}`}
-                  media={item}
-                  ratio="16/10"
-                  color={project.family}
-                  placeholderText={sheet.placeholder}
-                  figCode={`${refCode}-${idx + 1}`}
-                />
-              ))}
+              {project.gallery.map((item, idx) => {
+                const isOddLast =
+                  project.gallery.length % 2 === 1 && idx === project.gallery.length - 1;
+                return (
+                  <MediaFrame
+                    key={`${item.label}-${idx}`}
+                    media={item}
+                    ratio="16/10"
+                    color={project.family}
+                    placeholderText={sheet.placeholder}
+                    illustrationText={sheet.illustrationText}
+                    figCode={`${refCode}-${idx + 1}`}
+                    className={isOddLast ? "md:col-span-2" : undefined}
+                  />
+                );
+              })}
             </div>
+            {sheet.illustrationNote ? (
+              <p className="mt-4 flex items-center gap-2 text-xs text-[#64748B]">
+                <Info size={14} className="shrink-0" aria-hidden="true" />
+                <span>{sheet.illustrationNote}</span>
+              </p>
+            ) : null}
           </section>
         ) : null}
 
-        {/* Demo video */}
         {project.video ? (
           <section data-reveal className="mt-14 sm:mt-16">
             <h2 className="mb-5 font-mono text-xs uppercase tracking-[0.18em] text-[#64748B]">
@@ -283,13 +288,13 @@ export default function ProjectDetailPage({
               ratio="16/9"
               color={project.family}
               placeholderText={sheet.placeholder}
+              illustrationText={sheet.illustrationText}
               video
               figCode={`${refCode}-VID`}
             />
           </section>
         ) : null}
 
-        {/* Bottom navigation: next project + back to list */}
         <nav
           aria-label={nextLabel}
           className="mt-16 flex flex-col justify-between gap-4 border-t border-[#E2E8F0] pt-8 sm:flex-row sm:items-center"

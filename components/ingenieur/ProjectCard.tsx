@@ -13,6 +13,7 @@ interface ProjectCardProps {
   familyLabel: string;
   openLabel: string;
   placeholderText: string;
+  illustrationText?: string;
 }
 
 export function ProjectCard({
@@ -22,6 +23,7 @@ export function ProjectCard({
   familyLabel,
   openLabel,
   placeholderText,
+  illustrationText,
 }: ProjectCardProps) {
   const style = FAMILY_STYLES[project.family];
   const topStack = (project.stack ?? []).slice(0, 3);
@@ -35,10 +37,11 @@ export function ProjectCard({
 
       <div>
         <MediaFrame
-          media={project.cover}
+          media={{ ...project.cover, credit: undefined }}
           ratio="16/10"
           color={project.family}
           placeholderText={placeholderText}
+          illustrationText={illustrationText}
           figCode={refCode}
         />
 
