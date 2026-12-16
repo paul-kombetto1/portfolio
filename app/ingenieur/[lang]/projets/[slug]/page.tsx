@@ -62,7 +62,7 @@ export default function ProjectDetailPage({
   const nextProject = items[(currentIndex + 1) % items.length];
 
   return (
-    <article data-scene={sceneId} className="bg-white pb-24 pt-28 sm:pb-32 sm:pt-36">
+    <article data-scene={sceneId} className="bg-[#F4F7FC] pb-24 pt-28 sm:pb-32 sm:pt-36">
       <div className="mx-auto max-w-content px-5 sm:px-8 lg:px-12">
         <div data-reveal>
           <Link
@@ -286,7 +286,7 @@ export default function ProjectDetailPage({
         <nav aria-label={nextLabel} className="mt-20 border-t border-[#E6EBF2] pt-12">
           <Link
             href={`/ingenieur/${params.lang}/projets/${nextProject.slug}/`}
-            className="group flex items-center justify-between gap-6 rounded-3xl border border-[#E6EBF2] bg-[#F7F9FC] p-8 shadow-[0_1px_2px_rgba(10,22,51,0.04)] transition-all duration-300 hover:border-[#D5DEEA] hover:bg-white hover:shadow-[0_24px_48px_-24px_rgba(30,58,138,0.25)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] sm:p-10"
+            className="group flex items-center justify-between gap-6 rounded-3xl border border-[#E6EBF2] bg-white p-8 shadow-[0_1px_2px_rgba(10,22,51,0.04)] transition-all duration-300 hover:border-[#D5DEEA] hover:bg-white hover:shadow-[0_24px_48px_-24px_rgba(30,58,138,0.25)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] sm:p-10"
           >
             <div className="min-w-0">
               <p className="text-sm font-medium text-[#2563EB]">{nextLabel}</p>

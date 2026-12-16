@@ -25,14 +25,14 @@ export function HeroSection({ lang, hero }: HeroSectionProps) {
     <section
       id="top"
       data-scene="1"
-      className="relative overflow-hidden bg-white pb-12 pt-28 sm:pb-16 sm:pt-36 lg:pb-16 lg:pt-40"
+      className="relative overflow-hidden bg-[#F4F7FC] pb-12 pt-28 sm:pb-16 sm:pt-36 lg:pb-16 lg:pt-40"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(48% 44% at 80% 28%, rgba(37, 99, 235, 0.12) 0%, transparent 72%), radial-gradient(42% 38% at 15% 12%, rgba(96, 165, 250, 0.09) 0%, transparent 70%)",
+            "radial-gradient(48% 44% at 80% 28%, rgba(37, 99, 235, 0.16) 0%, transparent 72%), radial-gradient(42% 38% at 15% 12%, rgba(96, 165, 250, 0.14) 0%, transparent 70%)",
         }}
       />
 

@@ -1,7 +1,7 @@
 /* Editorial light aesthetic for /ingenieur/[lang]/ */
 
 body:has(.eng-light) {
-  background: #ffffff;
+  background: #f4f7fc;
   color: #475569;
 }
 

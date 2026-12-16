@@ -46,7 +46,7 @@ export function MediaFrame({
   return (
     <figure className={`min-w-0 ${className}`}>
       <div
-        className={`group/frame relative w-full overflow-hidden ${radiusClass} border border-[#E6EBF2] bg-[#F4F7FB] ${RATIO_CLASSES[ratio]}`}
+        className={`group/frame relative w-full overflow-hidden ${radiusClass} border border-[#E6EBF2] bg-white ${RATIO_CLASSES[ratio]}`}
       >
         {media.src ? (
           <>

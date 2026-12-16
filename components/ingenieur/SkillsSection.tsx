@@ -10,7 +10,7 @@ const SKILL_ICONS = [Code2, Cpu, BrainCircuit, LayoutGrid, Workflow, Users];
 
 export function SkillsSection({ skills }: SkillsSectionProps) {
   return (
-    <section id="competences" data-scene="1" className="relative bg-[#F7F9FC] py-20 sm:py-24 lg:py-28">
+    <section id="competences" data-scene="1" className="relative bg-[#E9EFF8] py-20 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-content px-5 sm:px-8 lg:px-12">
         <SectionHead num="02" label={skills.label} title={skills.title} />
 

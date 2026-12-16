@@ -9,7 +9,7 @@ interface ContactSectionProps {
 
 export function ContactSection({ contact }: ContactSectionProps) {
   return (
-    <section id="contact" data-scene="4" className="bg-white py-20 sm:py-24 lg:py-28">
+    <section id="contact" data-scene="4" className="bg-[#F4F7FC] py-20 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-content px-5 sm:px-8 lg:px-12">
         <div className="relative overflow-hidden rounded-[32px] bg-[linear-gradient(135deg,#1E3A8A_0%,#2563EB_55%,#3B82F6_100%)] p-8 text-white shadow-[0_24px_64px_-24px_rgba(30,58,138,0.45)] sm:p-12 lg:p-20">
           <div

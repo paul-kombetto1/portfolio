@@ -26,7 +26,7 @@ export function ProjectExplorer({ lang, projects }: ProjectExplorerProps) {
   }));
 
   return (
-    <section id="projets" data-scene="2" className="relative bg-white py-20 sm:py-24 lg:py-28">
+    <section id="projets" data-scene="2" className="relative bg-[#F4F7FC] py-20 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-content px-5 sm:px-8 lg:px-12">
         <SectionHead
           num="01"

@@ -20,7 +20,7 @@ export function EngFooter({ lang, footer, brand }: EngFooterProps) {
   const brandParts = splitBrand(brand);
 
   return (
-    <footer className="relative z-10 border-t border-[#E6EBF2] bg-white">
+    <footer className="relative z-10 border-t border-[#DDE5F0] bg-[#F4F7FC]">
       <div className="mx-auto flex max-w-content flex-col items-start justify-between gap-4 px-5 py-10 sm:flex-row sm:items-center sm:px-8 lg:px-12">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[#64748B]">
           <span className="inline-flex items-center gap-2 font-eng text-[15px] font-semibold tracking-[-0.02em] text-[#0A1633]">

@@ -19,7 +19,7 @@ function groupChar(value: string): string | undefined {
 
 export function ExperienceSection({ experience, placeholderText }: ExperienceSectionProps) {
   return (
-    <section id="experience" data-scene="2" className="relative bg-white py-20 sm:py-24 lg:py-28">
+    <section id="experience" data-scene="2" className="relative bg-[#F4F7FC] py-20 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-content px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4 lg:sticky lg:top-32 lg:self-start">
@@ -42,7 +42,7 @@ export function ExperienceSection({ experience, placeholderText }: ExperienceSec
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-[160px_1fr] sm:gap-8">
                   <div className="sm:pt-1">
                     <p className="font-sans text-[14px] text-[#64748B]">{item.period}</p>
-                    <span className="mt-2 inline-block rounded-full border border-[#E6EBF2] bg-[#F7F9FC] px-3 py-0.5 text-xs text-[#64748B]">
+                    <span className="mt-2 inline-block rounded-full border border-[#E6EBF2] bg-white px-3 py-0.5 text-xs text-[#64748B]">
                       {item.place}
                     </span>
                   </div>
@@ -66,7 +66,7 @@ export function ExperienceSection({ experience, placeholderText }: ExperienceSec
                     </ul>
 
                     {item.metrics && item.metrics.length > 0 ? (
-                      <div className="mt-7 grid grid-cols-2 gap-4 rounded-2xl border border-[#E6EBF2] bg-[#F7F9FC] p-5 sm:grid-cols-3 lg:grid-cols-5">
+                      <div className="mt-7 grid grid-cols-2 gap-4 rounded-2xl border border-[#E6EBF2] bg-white p-5 sm:grid-cols-3 lg:grid-cols-5">
                         {item.metrics.map((metric) => (
                           <div key={metric.label}>
                             <p className="font-eng text-2xl font-semibold tracking-[-0.03em] text-[#0A1633]">

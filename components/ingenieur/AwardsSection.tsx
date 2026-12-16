@@ -21,7 +21,7 @@ function splitEvent(raw: string): { name: string; detail: string | null } {
 
 export function AwardsSection({ awards, placeholderText }: AwardsSectionProps) {
   return (
-    <section id="distinctions" data-scene="2" className="relative bg-white py-20 sm:py-24 lg:py-28">
+    <section id="distinctions" data-scene="2" className="relative bg-[#F4F7FC] py-20 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-content px-5 sm:px-8 lg:px-12">
         <SectionHead num="05" label={awards.label} title={awards.title} />
 
@@ -76,7 +76,7 @@ export function AwardsSection({ awards, placeholderText }: AwardsSectionProps) {
                 return (
                   <li
                     key={event}
-                    className="flex flex-col gap-1 px-2 py-4 transition-colors hover:bg-[#F7F9FC] sm:flex-row sm:items-center sm:justify-between sm:gap-6"
+                    className="flex flex-col gap-1 px-2 py-4 transition-colors hover:bg-white sm:flex-row sm:items-center sm:justify-between sm:gap-6"
                   >
                     <span className="text-[15px] font-medium text-[#0A1633]">{name}</span>
                     {detail ? (

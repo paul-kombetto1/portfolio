@@ -36,10 +36,6 @@ const fr: EngDictionary = {
       { value: "1 153", label: "élèves initiés à l'IA à Sèmè City" },
     ],
     portrait: { src: "/media/main/paul-portrait-close.jpg", alt: "Portrait de Paul KOMBETTO", label: "Paul KOMBETTO" },
-    badges: [
-      { icon: "trophy", value: "3e prix", label: "Hackathon IA · SENIA 2024" },
-      { icon: "users", value: "1 153 élèves", label: "initiés à l'IA à Sèmè City" },
-    ],
     orgsLabel: "Ils ont jalonné mon parcours",
     orgs: ["Sèmè City", "Tout-Talent", "Benin Excellence", "IFRI · UAC", "Fondation Vallet", "iSheero", "ASIN Bénin", "lablab.ai", "UC Irvine"],
   },

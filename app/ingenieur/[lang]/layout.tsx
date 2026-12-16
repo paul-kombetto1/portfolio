@@ -73,7 +73,7 @@ export default function IngenieurLangLayout({
 
   return (
     <div
-      className={`eng-light min-h-screen bg-white text-[#475569] ${interTight.variable} ${instrumentSerif.variable}`}
+      className={`eng-light min-h-screen bg-[#F4F7FC] text-[#475569] ${interTight.variable} ${instrumentSerif.variable}`}
     >
       <SetHtmlLang lang={params.lang} />
       <MotionProvider />

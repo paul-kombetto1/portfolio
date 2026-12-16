@@ -12,7 +12,7 @@ export function EducationSection({ education, placeholderText }: EducationSectio
   const { degree, certsTitle, certs, programsTitle, programs } = education;
 
   return (
-    <section id="formation" data-scene="1" className="relative bg-[#F7F9FC] py-20 sm:py-24 lg:py-28">
+    <section id="formation" data-scene="1" className="relative bg-[#E9EFF8] py-20 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-content px-5 sm:px-8 lg:px-12">
         <SectionHead num="04" label={education.label} title={education.title} />
 
