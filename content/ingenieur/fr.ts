@@ -2,9 +2,9 @@ import type { EngDictionary } from "@/lib/eng-types";
 
 const fr: EngDictionary = {
   meta: {
-    title: "Paul KOMBETTO · Ingénieur IoT & IA appliquée",
+    title: "Paul KOMBETTO · Consultant-formateur en IA et transformation digitale",
     description:
-      "Portfolio d'ingénieur de Paul KOMBETTO : systèmes embarqués, IoT et intelligence artificielle appliquée. Quatorze projets, des capteurs jusqu'aux modèles d'IA et à l'automatisation.",
+      "Portfolio de Paul KOMBETTO, consultant-formateur en IA et transformation digitale : intelligence artificielle, automatisation, IoT et développement, en quatorze projets.",
   },
   nav: {
     brand: "PK / ingénieur",
@@ -16,39 +16,37 @@ const fr: EngDictionary = {
       { label: "Distinctions", href: "#distinctions" },
       { label: "Contact", href: "#contact" },
     ],
-    cvLabel: "CV",
     langLabel: "Langue",
     menuLabel: "Menu",
     closeLabel: "Fermer",
   },
   hero: {
-    eyebrow: "Portfolio d'ingénieur",
+    eyebrow: "Consultant · Formateur · Ingénieur",
     name: "Paul KOMBETTO",
-    title: "Ingénieur systèmes embarqués, IoT & IA appliquée",
+    title: "Consultant-formateur en intelligence artificielle et transformation digitale",
     summary:
-      "Je conçois des systèmes qui perçoivent, analysent et agissent : du capteur branché sur un microcontrôleur jusqu'au modèle d'IA qui prend la décision. Mon terrain de prédilection : l'agriculture et les services utiles au quotidien, au Bénin.",
-    availability: "Basé à Cotonou · ouvert aux opportunités en IoT et en IA",
+      "J'accompagne les organisations et les entreprises dans l'adoption de l'intelligence artificielle et leur transformation digitale : formation des équipes, automatisation des processus et conception de solutions sur mesure. Ingénieur en systèmes embarqués et IoT de formation, je relie la stratégie au terrain, du capteur jusqu'au modèle d'IA.",
+    availability: "Basé à Cotonou · disponible pour des missions de conseil, de formation et d'accompagnement",
     ctaProjects: "Voir les projets",
-    ctaCv: "Télécharger le CV",
     ctaContact: "Me contacter",
     stats: [
       { value: "14", label: "projets en IA, IoT, automatisation et développement" },
-      { value: "17,5/20", label: "mémoire de licence : la serre connectée" },
+      { value: "Top 10", label: "École d'Été sur l'IA (EEIA) 2024" },
       { value: "3e prix", label: "Benin Multimodal AI Hackathon 2024" },
       { value: "1 153", label: "élèves initiés à l'IA à Sèmè City" },
     ],
     portrait: { src: "/media/main/paul-portrait-close.jpg", alt: "Portrait de Paul KOMBETTO", label: "Paul KOMBETTO" },
   },
-  featured: {
-    label: "À la une",
-    title: "Trois projets pour me découvrir",
-    intro: "Un système IoT complet, une IA qui parle les langues du Bénin, un assistant qui rend l'administration plus simple.",
-  },
   projects: {
     label: "Projets",
-    title: "Tous les projets",
-    intro: "Quatorze projets rangés en quatre familles. Chaque fiche présente le problème, la solution, mon rôle et les technologies.",
-    filters: { all: "Tous", ai: "Intelligence artificielle", iot: "IoT & embarqué", dev: "Développement", auto: "Automatisation IA" },
+    title: "Mes projets",
+    intro: "Quatorze projets répartis en quatre domaines. Chaque fiche présente le problème, la solution, mon rôle et les technologies.",
+    groups: [
+      { family: "ai", title: "Intelligence artificielle", intro: "Vision par ordinateur, traitement de la langue et analyse de données, appliqués à des besoins concrets." },
+      { family: "auto", title: "Automatisation IA", intro: "Des processus d'entreprise qui tournent seuls, avec Zapier, Make et Claude." },
+      { family: "iot", title: "IoT & systèmes embarqués", intro: "Des capteurs, des microcontrôleurs et des systèmes qui agissent sur le terrain." },
+      { family: "dev", title: "Développement web", intro: "Des applications pour organiser, informer et financer." },
+    ],
     familyLabels: { ai: "IA", iot: "IoT", dev: "Dev", auto: "Auto" },
     openLabel: "Voir le projet",
     backLabel: "Tous les projets",
@@ -74,12 +72,10 @@ const fr: EngDictionary = {
       {
         slug: "serre-connectee",
         family: "iot",
-        featured: true,
         title: "Serre agricole connectée",
         tagline: "Surveiller et réguler automatiquement le climat d'une serre, à bas coût.",
         setting: "Mémoire de licence · IFRI-UAC",
         year: "2025",
-        badge: "17,5/20",
         role: "Seul concepteur, de bout en bout",
         problem:
           "Dans une serre, la température, l'humidité de l'air, l'humidité du sol et la lumière changent vite. Les surveiller à la main prend du temps et retarde les décisions, surtout pour les petits producteurs.",
@@ -95,7 +91,7 @@ const fr: EngDictionary = {
         stack: ["ESP32", "C/C++", "DHT11", "Capteur d'humidité du sol", "LDR", "Relais", "Blynk"],
         flow: ["Capteurs", "ESP32", "Décision", "Actionneurs", "Tableau de bord"],
         outcome:
-          "Mémoire noté 17,5/20, puis présenté à la Week-Eco 2025 au Togo devant des centaines de participants.",
+          "Mémoire de licence présenté à la Week-Eco 2025 au Togo, devant des centaines de participants.",
         cover: { src: "/media/ingenieur/projets/serre-cover.jpg", alt: "Serre de cultures maraîchères", label: "Une serre maraîchère", illustration: true, credit: "Photo : Ummigarba · CC BY-SA 4.0 · Wikimedia Commons" },
         gallery: [
           { src: "/media/ingenieur/projets/serre-dashboard.jpg", alt: "Tableau de bord de la serre : température, humidités, luminosité et actionneurs", label: "Tableau de bord", illustration: true },
@@ -151,7 +147,6 @@ const fr: EngDictionary = {
       {
         slug: "doublage-langues-locales",
         family: "ai",
-        featured: true,
         title: "Doublage vidéo en fon et en yoruba",
         tagline: "Rendre les vidéos accessibles dans les langues parlées au Bénin.",
         setting: "Benin Multimodal AI Hackathon · ASIN Bénin & lablab.ai · en équipe",
@@ -173,7 +168,6 @@ const fr: EngDictionary = {
       {
         slug: "assistant-services-publics",
         family: "ai",
-        featured: true,
         title: "Assistant IA pour les services publics",
         tagline: "Répondre aux questions des usagers béninois sur les démarches administratives.",
         setting: "Africa TechUp Tour · bootcamp data & IA",
@@ -412,10 +406,10 @@ const fr: EngDictionary = {
           { value: "15", label: "établissements" },
           { value: "8", label: "communes" },
         ],
-        media: { alt: "Session d'initiation à l'IA dans un établissement scolaire", label: "Une session d'initiation à l'IA" },
+        media: { src: "/media/ingenieur/experience/seme-city-session.jpg", alt: "Paul KOMBETTO anime une session d'initiation à l'IA devant une classe", label: "Une session d'initiation à l'IA" },
       },
       {
-        role: "Stagiaire IA appliquée",
+        role: "Chargé de l'IA appliquée et de la croissance",
         org: "Tout-Talent",
         place: "Cotonou",
         period: "Mars — juin 2025",
@@ -425,7 +419,7 @@ const fr: EngDictionary = {
         ],
       },
       {
-        role: "Stagiaire systèmes embarqués et IA",
+        role: "Apprenti systèmes embarqués et IA",
         org: "Benin Excellence",
         place: "Abomey-Calavi",
         period: "Juillet — août 2024",
@@ -433,7 +427,7 @@ const fr: EngDictionary = {
           "Prototypage de systèmes embarqués avec Arduino et Python, du câblage aux tests",
           "Mise en œuvre d'algorithmes de machine learning sur des problèmes d'ingénierie",
         ],
-        media: { alt: "Prototype réalisé pendant le stage chez Benin Excellence", label: "Un prototype du stage" },
+        media: { src: "/media/ingenieur/experience/arduino-uno.jpg", alt: "Carte Arduino Uno", label: "Prototypage avec Arduino", illustration: true, credit: "Photo : Nick Hubbard · CC BY 2.0 · Wikimedia Commons" },
       },
     ],
   },
@@ -444,15 +438,13 @@ const fr: EngDictionary = {
       title: "Licence en systèmes embarqués et IoT",
       school: "IFRI, Université d'Abomey-Calavi",
       period: "2022 — 2025",
-      details: ["Moyenne générale : 15,21/20", "Mémoire : 17,5/20, la serre agricole connectée"],
+      details: ["Moyenne générale : 15,21/20", "Mémoire : la serre agricole connectée"],
       coursesTitle: "Cours principaux",
       courses: ["Microcontrôleurs", "RTOS", "VHDL / FPGA", "IoT et protocoles sans fil", "C/C++", "Python", "Java", "Statistiques", "Gestion de projet"],
-      media: { alt: "Remise du diplôme ou soutenance à l'IFRI", label: "IFRI-UAC" },
+      media: { src: "/media/ingenieur/formation/licence.jpg", alt: "Synthèse de la licence en systèmes embarqués et IoT", label: "IFRI-UAC", illustration: true },
     },
     certsTitle: "Certification",
-    certs: [
-      { title: "Introduction to Programming the Internet of Things", issuer: "UC Irvine · Coursera", year: "2023" },
-    ],
+    certs: [],
     programsTitle: "Programmes intensifs",
     programs: [
       {
@@ -481,6 +473,21 @@ const fr: EngDictionary = {
         ],
         highlight: "Projet réalisé : un assistant IA (RAG) pour les services publics béninois",
       },
+      {
+        code: "CERT-01",
+        kind: "certification",
+        title: "An Introduction to Programming the Internet of Things (IoT)",
+        org: "University of California, Irvine · Coursera",
+        period: "2023",
+        format: "Spécialisation en ligne · 6 cours",
+        points: [
+          "Fondamentaux de l'IoT et des systèmes embarqués",
+          "Arduino et programmation en C : lecture de capteurs, pilotage d'actionneurs",
+          "Raspberry Pi et Python : broches GPIO, signaux PWM, interfaces",
+          "Projet final : concevoir et programmer un objet connecté complet",
+        ],
+        highlight: "Programme conçu par l'Université de Californie à Irvine (UC Irvine)",
+      },
     ],
   },
   awards: {
@@ -490,17 +497,17 @@ const fr: EngDictionary = {
       {
         rank: "3e prix",
         title: "Benin Multimodal AI Hackathon",
-        org: "ASIN Bénin · lablab.ai",
+        org: "SENIA 2024 · ASIN Bénin · lablab.ai",
         year: "2024",
         note: "Doublage vidéo en fon et en yoruba",
-        media: { alt: "Remise du 3e prix du Benin Multimodal AI Hackathon", label: "Remise du prix" },
+        media: { src: "/media/ingenieur/distinctions/hackathon-3e-prix.jpg", alt: "Paul KOMBETTO et son équipe reçoivent le chèque du 3e prix du Hackathon IA", label: "Remise du 3e prix", credit: "Photo : Bénin Numérique · Flickr" },
       },
       {
         rank: "2e prix",
         title: "Concours de programmation DICDAY",
         org: "DICDAY Challenge",
         year: "2024",
-        media: { alt: "Remise du 2e prix du concours DICDAY", label: "Remise du prix" },
+        media: { src: "/media/ingenieur/distinctions/dicday.jpg", alt: "Illustration d'un concours de programmation", label: "Concours de programmation", illustration: true },
       },
       {
         rank: "Top 10",
@@ -508,11 +515,12 @@ const fr: EngDictionary = {
         org: "EEIA · Fondation Vallet",
         year: "2024",
         note: "Parmi les 10 meilleurs participants",
-        media: { alt: "Photo de l'AI Summer School EEIA", label: "AI Summer School" },
+        media: { src: "/media/ingenieur/distinctions/eeia.jpg", alt: "Les quatre semaines de l'École d'Été sur l'IA", label: "École d'Été sur l'IA", illustration: true },
       },
     ],
     eventsTitle: "Événements tech",
     events: [
+      "SENIA, Salon de l'entrepreneuriat numérique et de l'IA, Cotonou : plusieurs éditions",
       "Présentation de la serre connectée à la Week-Eco, Togo, 2025",
       "Soutenance du mémoire devant jury, IFRI-UAC, 2025",
       "DevFest Parakou, 2024",
@@ -521,8 +529,8 @@ const fr: EngDictionary = {
   },
   contact: {
     label: "Contact",
-    title: "Un projet IoT ou IA en tête ?",
-    text: "Collaboration, mission ou poste : écrivez-moi, je réponds rapidement.",
+    title: "Un projet technologique, de transformation digitale ou d'IA ?",
+    text: "Parlons-en. Écrivez-moi, je réponds rapidement.",
     email: "paulkombetto1@gmail.com",
     emailLabel: "Email",
     linkedinLabel: "LinkedIn",
@@ -531,7 +539,6 @@ const fr: EngDictionary = {
     location: "Cotonou, Bénin",
     languagesLabel: "Langues",
     languages: "Français (langue maternelle) · Anglais (B2, EF SET)",
-    cvLabel: "Télécharger le CV",
   },
   footer: { note: "Paul KOMBETTO · Portfolio d'ingénieur", backToTop: "Haut de page" },
 };

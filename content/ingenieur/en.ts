@@ -2,9 +2,9 @@ import type { EngDictionary } from "@/lib/eng-types";
 
 const en: EngDictionary = {
   meta: {
-    title: "Paul KOMBETTO · IoT & Applied AI Engineer",
+    title: "Paul KOMBETTO · AI & Digital Transformation Consultant and Trainer",
     description:
-      "Engineering portfolio of Paul KOMBETTO: embedded systems, IoT and applied artificial intelligence. Fourteen projects, from sensors to AI models and automation.",
+      "Portfolio of Paul KOMBETTO, AI and digital transformation consultant and trainer: artificial intelligence, automation, IoT and software, in fourteen projects.",
   },
   nav: {
     brand: "PK / engineer",
@@ -16,39 +16,37 @@ const en: EngDictionary = {
       { label: "Awards", href: "#distinctions" },
       { label: "Contact", href: "#contact" },
     ],
-    cvLabel: "Resume",
     langLabel: "Language",
     menuLabel: "Menu",
     closeLabel: "Close",
   },
   hero: {
-    eyebrow: "Engineering portfolio",
+    eyebrow: "Consultant · Trainer · Engineer",
     name: "Paul KOMBETTO",
-    title: "Embedded Systems, IoT & Applied AI Engineer",
+    title: "Consultant and trainer in artificial intelligence and digital transformation",
     summary:
-      "I design systems that sense, analyse and act: from a sensor wired to a microcontroller to the AI model that makes the decision. My favourite ground: agriculture and everyday services in Benin.",
-    availability: "Based in Cotonou · open to IoT and AI opportunities",
+      "I help organisations and businesses adopt artificial intelligence and carry out their digital transformation: training teams, automating processes and designing tailored solutions. An embedded systems and IoT engineer by background, I connect strategy to the field, from the sensor to the AI model.",
+    availability: "Based in Cotonou · available for consulting, training and advisory work",
     ctaProjects: "See the projects",
-    ctaCv: "Download my resume",
     ctaContact: "Contact me",
     stats: [
       { value: "14", label: "projects in AI, IoT, automation and software" },
-      { value: "17.5/20", label: "bachelor's thesis: the connected greenhouse" },
+      { value: "Top 10", label: "AI Summer School (EEIA) 2024" },
       { value: "3rd prize", label: "Benin Multimodal AI Hackathon 2024" },
       { value: "1,153", label: "students introduced to AI at Sèmè City" },
     ],
     portrait: { src: "/media/main/paul-portrait-close.jpg", alt: "Portrait of Paul KOMBETTO", label: "Paul KOMBETTO" },
   },
-  featured: {
-    label: "Featured",
-    title: "Three projects to start with",
-    intro: "A complete IoT system, an AI that speaks Benin's languages, and an assistant that makes public services easier.",
-  },
   projects: {
     label: "Projects",
-    title: "All projects",
-    intro: "Fourteen projects in four families. Each page covers the problem, the solution, my role and the technology.",
-    filters: { all: "All", ai: "Artificial intelligence", iot: "IoT & embedded", dev: "Software", auto: "AI automation" },
+    title: "My projects",
+    intro: "Fourteen projects across four areas. Each page covers the problem, the solution, my role and the technology.",
+    groups: [
+      { family: "ai", title: "Artificial intelligence", intro: "Computer vision, language processing and data analysis applied to real needs." },
+      { family: "auto", title: "AI automation", intro: "Business processes that run on their own, with Zapier, Make and Claude." },
+      { family: "iot", title: "IoT & embedded systems", intro: "Sensors, microcontrollers and systems that act in the field." },
+      { family: "dev", title: "Web development", intro: "Applications to organise, inform and fund." },
+    ],
     familyLabels: { ai: "AI", iot: "IoT", dev: "Dev", auto: "Auto" },
     openLabel: "View project",
     backLabel: "All projects",
@@ -74,12 +72,10 @@ const en: EngDictionary = {
       {
         slug: "serre-connectee",
         family: "iot",
-        featured: true,
         title: "Connected agricultural greenhouse",
         tagline: "Monitoring and regulating a greenhouse climate automatically, at low cost.",
         setting: "Bachelor's thesis · IFRI-UAC",
         year: "2025",
-        badge: "17.5/20",
         role: "Sole designer, end to end",
         problem:
           "Inside a greenhouse, temperature, air humidity, soil moisture and light change quickly. Watching them by hand takes time and delays decisions, especially for smallholder farmers.",
@@ -94,7 +90,7 @@ const en: EngDictionary = {
         ],
         stack: ["ESP32", "C/C++", "DHT11", "Soil moisture sensor", "LDR", "Relays", "Blynk"],
         flow: ["Sensors", "ESP32", "Decision", "Actuators", "Dashboard"],
-        outcome: "Thesis graded 17.5/20, then presented at Week-Eco 2025 in Togo to hundreds of participants.",
+        outcome: "Bachelor's thesis presented at Week-Eco 2025 in Togo, to hundreds of participants.",
         cover: { src: "/media/ingenieur/projets/serre-cover.jpg", alt: "Vegetable greenhouse", label: "A vegetable greenhouse", illustration: true, credit: "Photo: Ummigarba · CC BY-SA 4.0 · Wikimedia Commons" },
         gallery: [
           { src: "/media/ingenieur/projets/serre-dashboard-en.jpg", alt: "Greenhouse dashboard: temperature, humidity, light and actuators", label: "Dashboard", illustration: true },
@@ -150,7 +146,6 @@ const en: EngDictionary = {
       {
         slug: "doublage-langues-locales",
         family: "ai",
-        featured: true,
         title: "Video dubbing in Fon and Yoruba",
         tagline: "Making videos accessible in the languages spoken in Benin.",
         setting: "Benin Multimodal AI Hackathon · ASIN Benin & lablab.ai · team project",
@@ -172,7 +167,6 @@ const en: EngDictionary = {
       {
         slug: "assistant-services-publics",
         family: "ai",
-        featured: true,
         title: "AI assistant for public services",
         tagline: "Answering Beninese citizens' questions about administrative procedures.",
         setting: "Africa TechUp Tour · data & AI bootcamp",
@@ -398,10 +392,10 @@ const en: EngDictionary = {
           { value: "15", label: "schools" },
           { value: "8", label: "municipalities" },
         ],
-        media: { alt: "AI introduction session in a school", label: "An AI introduction session" },
+        media: { src: "/media/ingenieur/experience/seme-city-session.jpg", alt: "Paul KOMBETTO leading an AI introduction session in a classroom", label: "An AI introduction session" },
       },
       {
-        role: "Applied AI Intern",
+        role: "Applied AI & Growth Officer",
         org: "Tout-Talent",
         place: "Cotonou",
         period: "March — June 2025",
@@ -411,7 +405,7 @@ const en: EngDictionary = {
         ],
       },
       {
-        role: "Embedded Systems & AI Intern",
+        role: "Embedded Systems & AI Apprentice",
         org: "Benin Excellence",
         place: "Abomey-Calavi",
         period: "July — August 2024",
@@ -419,7 +413,7 @@ const en: EngDictionary = {
           "Prototyped embedded systems with Arduino and Python, from wiring to testing",
           "Applied machine learning algorithms to engineering problems",
         ],
-        media: { alt: "Prototype built during the Benin Excellence internship", label: "An internship prototype" },
+        media: { src: "/media/ingenieur/experience/arduino-uno.jpg", alt: "Arduino Uno board", label: "Prototyping with Arduino", illustration: true, credit: "Photo: Nick Hubbard · CC BY 2.0 · Wikimedia Commons" },
       },
     ],
   },
@@ -430,15 +424,13 @@ const en: EngDictionary = {
       title: "B.Sc. in Embedded Systems and IoT",
       school: "IFRI, University of Abomey-Calavi",
       period: "2022 — 2025",
-      details: ["Overall average: 15.21/20", "Thesis: 17.5/20, the connected agricultural greenhouse"],
+      details: ["Overall average: 15.21/20", "Thesis: the connected agricultural greenhouse"],
       coursesTitle: "Main courses",
       courses: ["Microcontrollers", "RTOS", "VHDL / FPGA", "IoT and wireless protocols", "C/C++", "Python", "Java", "Statistics", "Project management"],
-      media: { alt: "Graduation or thesis defence at IFRI", label: "IFRI-UAC" },
+      media: { src: "/media/ingenieur/formation/licence-en.jpg", alt: "Overview of the B.Sc. in Embedded Systems and IoT", label: "IFRI-UAC", illustration: true },
     },
     certsTitle: "Certification",
-    certs: [
-      { title: "Introduction to Programming the Internet of Things", issuer: "UC Irvine · Coursera", year: "2023" },
-    ],
+    certs: [],
     programsTitle: "Intensive programmes",
     programs: [
       {
@@ -467,6 +459,21 @@ const en: EngDictionary = {
         ],
         highlight: "Project built: an AI assistant (RAG) for Benin's public services",
       },
+      {
+        code: "CERT-01",
+        kind: "certification",
+        title: "An Introduction to Programming the Internet of Things (IoT)",
+        org: "University of California, Irvine · Coursera",
+        period: "2023",
+        format: "Online specialization · 6 courses",
+        points: [
+          "IoT and embedded systems fundamentals",
+          "Arduino and C programming: reading sensors, driving actuators",
+          "Raspberry Pi and Python: GPIO pins, PWM signals, interfaces",
+          "Capstone: designing and programming a complete connected device",
+        ],
+        highlight: "Programme designed by the University of California, Irvine (UC Irvine)",
+      },
     ],
   },
   awards: {
@@ -476,17 +483,17 @@ const en: EngDictionary = {
       {
         rank: "3rd prize",
         title: "Benin Multimodal AI Hackathon",
-        org: "ASIN Benin · lablab.ai",
+        org: "SENIA 2024 · ASIN Benin · lablab.ai",
         year: "2024",
         note: "Video dubbing in Fon and Yoruba",
-        media: { alt: "Receiving 3rd prize at the Benin Multimodal AI Hackathon", label: "Prize ceremony" },
+        media: { src: "/media/ingenieur/distinctions/hackathon-3e-prix.jpg", alt: "Paul KOMBETTO and his team receiving the 3rd prize cheque at the AI Hackathon", label: "3rd prize ceremony", credit: "Photo: Bénin Numérique · Flickr" },
       },
       {
         rank: "2nd prize",
         title: "DICDAY programming contest",
         org: "DICDAY Challenge",
         year: "2024",
-        media: { alt: "Receiving 2nd prize at the DICDAY contest", label: "Prize ceremony" },
+        media: { src: "/media/ingenieur/distinctions/dicday-en.jpg", alt: "Illustration of a programming contest", label: "Programming contest", illustration: true },
       },
       {
         rank: "Top 10",
@@ -494,11 +501,12 @@ const en: EngDictionary = {
         org: "EEIA · Vallet Foundation",
         year: "2024",
         note: "Among the 10 best participants",
-        media: { alt: "Photo from the EEIA AI Summer School", label: "AI Summer School" },
+        media: { src: "/media/ingenieur/distinctions/eeia-en.jpg", alt: "The four weeks of the AI Summer School", label: "AI Summer School", illustration: true },
       },
     ],
     eventsTitle: "Tech events",
     events: [
+      "SENIA, Digital Entrepreneurship and AI Fair, Cotonou: several editions",
       "Presented the connected greenhouse at Week-Eco, Togo, 2025",
       "Thesis defence before a jury, IFRI-UAC, 2025",
       "DevFest Parakou, 2024",
@@ -507,8 +515,8 @@ const en: EngDictionary = {
   },
   contact: {
     label: "Contact",
-    title: "Got an IoT or AI project in mind?",
-    text: "Collaboration, assignment or job offer: write to me, I reply quickly.",
+    title: "A technology, digital transformation or AI project?",
+    text: "Let's talk. Write to me, I reply quickly.",
     email: "paulkombetto1@gmail.com",
     emailLabel: "Email",
     linkedinLabel: "LinkedIn",
@@ -517,7 +525,6 @@ const en: EngDictionary = {
     location: "Cotonou, Benin",
     languagesLabel: "Languages",
     languages: "French (native) · English (B2, EF SET)",
-    cvLabel: "Download my resume",
   },
   footer: { note: "Paul KOMBETTO · Engineering portfolio", backToTop: "Back to top" },
 };

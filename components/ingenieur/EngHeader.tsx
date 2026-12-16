@@ -3,11 +3,10 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Download, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import type { Lang } from "@/lib/types";
 import type { EngDictionary } from "@/lib/eng-types";
 import { ENG_LANGS } from "@/lib/eng-content";
-import { asset } from "@/lib/asset";
 import { scrollToHash } from "@/components/motion/MotionProvider";
 
 interface EngHeaderProps {
@@ -129,16 +128,6 @@ export function EngHeader({ lang, nav }: EngHeaderProps) {
                 );
               })}
             </div>
-
-            <a
-              href={asset("/media/documents/cv.pdf")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 border border-[#2563EB] bg-white px-3.5 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#2563EB] transition-colors hover:bg-[#2563EB] hover:text-white"
-            >
-              <span>{nav.cvLabel}</span>
-              <Download size={13} aria-hidden="true" />
-            </a>
           </div>
 
           <button
@@ -181,7 +170,7 @@ export function EngHeader({ lang, nav }: EngHeaderProps) {
             ))}
           </nav>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E2E8F0] pt-6">
+          <div className="flex flex-wrap items-center justify-end gap-4 border-t border-[#E2E8F0] pt-6">
             <div
               role="group"
               aria-label={nav.langLabel}
@@ -206,17 +195,6 @@ export function EngHeader({ lang, nav }: EngHeaderProps) {
                 );
               })}
             </div>
-
-            <a
-              href={asset("/media/documents/cv.pdf")}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setMenuOpen(false)}
-              className="inline-flex items-center gap-2 border border-[#2563EB] bg-white px-5 py-2.5 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#2563EB] transition-colors hover:bg-[#2563EB] hover:text-white"
-            >
-              <span>{nav.cvLabel}</span>
-              <Download size={14} aria-hidden="true" />
-            </a>
           </div>
         </div>
       ) : null}

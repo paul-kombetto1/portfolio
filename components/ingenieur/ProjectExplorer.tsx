@@ -1,15 +1,9 @@
-"use client";
-
-import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { Lang } from "@/lib/types";
-import type { EngDictionary, ProjectFamily } from "@/lib/eng-types";
+import type { EngDictionary } from "@/lib/eng-types";
 import { projectRef } from "@/lib/eng-content";
 import { SectionHead } from "./SectionHead";
 import { ProjectCard } from "./ProjectCard";
 import { FAMILY_STYLES } from "./family-theme";
-
-type FilterKey = "all" | ProjectFamily;
 
 interface ProjectExplorerProps {
   lang: Lang;
@@ -17,105 +11,93 @@ interface ProjectExplorerProps {
 }
 
 export function ProjectExplorer({ lang, projects }: ProjectExplorerProps) {
-  const [filter, setFilter] = useState<FilterKey>("all");
-  const reducedMotion = useReducedMotion();
-
-  const counts: Record<FilterKey, number> = {
-    all: projects.items.length,
-    ai: projects.items.filter((p) => p.family === "ai").length,
-    iot: projects.items.filter((p) => p.family === "iot").length,
-    dev: projects.items.filter((p) => p.family === "dev").length,
-    auto: projects.items.filter((p) => p.family === "auto").length,
-  };
-
-  const tabs: { key: FilterKey; label: string; dotClass: string }[] = [
-    { key: "all", label: projects.filters.all, dotClass: "bg-[#0B1B3F]" },
-    { key: "ai", label: projects.filters.ai, dotClass: FAMILY_STYLES.ai.dot },
-    { key: "iot", label: projects.filters.iot, dotClass: FAMILY_STYLES.iot.dot },
-    { key: "dev", label: projects.filters.dev, dotClass: FAMILY_STYLES.dev.dot },
-    { key: "auto", label: projects.filters.auto, dotClass: FAMILY_STYLES.auto.dot },
-  ];
-
-  const visibleItems =
-    filter === "all" ? projects.items : projects.items.filter((item) => item.family === filter);
-
   return (
     <section id="projets" data-scene="2" className="relative py-20 sm:py-24">
       <div className="mx-auto max-w-content px-4 sm:px-8 lg:px-12">
         <SectionHead num="01" label={projects.label} title={projects.title} intro={projects.intro} />
 
-        <div
-          role="tablist"
+        <nav
           aria-label={projects.title}
-          className="mb-8 flex flex-wrap items-center gap-2 border-b border-[#E2E8F0] pb-5"
+          className="mb-12 flex flex-wrap items-center gap-2.5 border-b border-[#E2E8F0] pb-6"
         >
-          {tabs.map((tab) => {
-            const active = filter === tab.key;
+          {projects.groups.map((group, idx) => {
+            const style = FAMILY_STYLES[group.family];
+            const count = projects.items.filter((p) => p.family === group.family).length;
+            const letter = String.fromCharCode(65 + idx);
             return (
-              <button
-                key={tab.key}
-                type="button"
-                role="tab"
-                id={`tab-${tab.key}`}
-                aria-selected={active}
-                aria-controls="projects-tabpanel"
-                onClick={() => setFilter(tab.key)}
-                className={`relative isolate inline-flex max-w-full items-center gap-2 border px-3 py-1.5 font-mono text-xs transition-colors sm:px-3.5 sm:py-2 ${
-                  active
-                    ? "border-[#2563EB] font-semibold text-[#1D4ED8]"
-                    : "border-[#E2E8F0] bg-white text-[#64748B] hover:border-[#CBD5E1] hover:text-[#0B1B3F]"
-                }`}
+              <a
+                key={group.family}
+                href={`#projets-${group.family}`}
+                className={`inline-flex max-w-full items-center gap-2 border border-[#E2E8F0] bg-white px-3.5 py-2 font-mono text-xs text-[#0B1B3F] transition-colors hover:bg-[#F5F8FF] ${style.hoverBorder}`}
               >
-                {active ? (
-                  <motion.span
-                    layoutId={reducedMotion ? undefined : "eng-filter-active"}
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 -z-10 bg-[#DBEAFE]"
-                    aria-hidden="true"
-                  />
-                ) : null}
-                <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${tab.dotClass}`} aria-hidden="true" />
-                <span>{tab.label}</span>
-                <span className={`text-[11px] ${active ? "text-[#1D4ED8]" : "text-[#64748B]"}`}>
-                  ({counts[tab.key]})
-                </span>
-              </button>
+                <span className={`h-2 w-2 shrink-0 rounded-full ${style.dot}`} aria-hidden="true" />
+                <span className={`font-semibold ${style.text}`}>{letter}</span>
+                <span className="font-medium">{group.title}</span>
+                <span className="text-[11px] text-[#64748B]">({count})</span>
+              </a>
             );
           })}
-        </div>
+        </nav>
 
-        <div
-          id="projects-tabpanel"
-          role="tabpanel"
-          aria-labelledby={`tab-${filter}`}
-          className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
-        >
-          <AnimatePresence mode="popLayout" initial={false}>
-            {visibleItems.map((project) => {
-              const refCode = projectRef(project, projects.items);
-              return (
-                <motion.div
-                  key={project.slug}
-                  layout={!reducedMotion}
-                  initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={reducedMotion ? undefined : { opacity: 0, scale: 0.97 }}
-                  transition={{ duration: reducedMotion ? 0 : 0.24, ease: "easeOut" }}
-                  className="h-full"
-                >
-                  <ProjectCard
-                    lang={lang}
-                    project={project}
-                    refCode={refCode}
-                    familyLabel={projects.familyLabels[project.family]}
-                    openLabel={projects.openLabel}
-                    placeholderText={projects.sheet.placeholder}
-                    illustrationText={projects.sheet.illustrationText}
-                  />
-                </motion.div>
-              );
-            })}
-          </AnimatePresence>
+        <div>
+          {projects.groups.map((group, idx) => {
+            const style = FAMILY_STYLES[group.family];
+            const groupItems = projects.items.filter((item) => item.family === group.family);
+            const letter = String.fromCharCode(65 + idx);
+
+            return (
+              <div
+                key={group.family}
+                id={`projets-${group.family}`}
+                className={idx === 0 ? "scroll-mt-28" : "mt-16 scroll-mt-28"}
+              >
+                <div data-reveal className={`mb-8 border-b-2 pb-5 ${style.border}`}>
+                  <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                    <div className="flex items-start gap-4">
+                      <span
+                        className={`inline-flex h-11 w-11 shrink-0 items-center justify-center border font-display text-xl font-bold sm:h-12 sm:w-12 sm:text-2xl ${style.badge}`}
+                      >
+                        {letter}
+                      </span>
+                      <div>
+                        <h3 className="font-display text-2xl font-bold tracking-[-0.03em] text-[#0B1B3F] sm:text-3xl">
+                          {group.title}
+                        </h3>
+                        <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#475569] sm:text-base">
+                          {group.intro}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="shrink-0 font-mono text-xs uppercase tracking-[0.14em] text-[#64748B]">
+                      <span className={`font-semibold ${style.text}`}>
+                        {String(groupItems.length).padStart(2, "0")}
+                      </span>{" "}
+                      <span>/ {projects.familyLabels[group.family]}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                  {groupItems.map((project) => {
+                    const refCode = projectRef(project, projects.items);
+                    return (
+                      <ProjectCard
+                        key={project.slug}
+                        lang={lang}
+                        project={project}
+                        refCode={refCode}
+                        familyLabel={projects.familyLabels[project.family]}
+                        openLabel={projects.openLabel}
+                        placeholderText={projects.sheet.placeholder}
+                        illustrationText={projects.sheet.illustrationText}
+                      />
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

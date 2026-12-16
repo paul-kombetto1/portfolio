@@ -77,6 +77,7 @@ export interface EngCert {
 
 export interface EngProgram {
   code: string;
+  kind?: "program" | "certification";
   title: string;
   org: string;
   period: string;
@@ -91,7 +92,6 @@ export interface EngDictionary {
   nav: {
     brand: string;
     links: { label: string; href: string }[];
-    cvLabel: string;
     langLabel: string;
     menuLabel: string;
     closeLabel: string;
@@ -103,17 +103,15 @@ export interface EngDictionary {
     summary: string;
     availability: string;
     ctaProjects: string;
-    ctaCv: string;
     ctaContact: string;
     stats: EngStat[];
     portrait: EngMedia;
   };
-  featured: { label: string; title: string; intro: string };
   projects: {
     label: string;
     title: string;
     intro: string;
-    filters: { all: string; ai: string; iot: string; dev: string; auto: string };
+    groups: { family: ProjectFamily; title: string; intro: string }[];
     familyLabels: { ai: string; iot: string; dev: string; auto: string };
     openLabel: string;
     backLabel: string;
@@ -160,7 +158,6 @@ export interface EngDictionary {
     location: string;
     languagesLabel: string;
     languages: string;
-    cvLabel: string;
   };
   footer: { note: string; backToTop: string };
 }

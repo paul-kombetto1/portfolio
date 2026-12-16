@@ -1,6 +1,5 @@
-import { ArrowUpRight, Download, Globe, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Globe, Mail, MapPin } from "lucide-react";
 import type { EngDictionary } from "@/lib/eng-types";
-import { asset } from "@/lib/asset";
 import { SectionHead } from "./SectionHead";
 import { CornerBrackets } from "./CornerBrackets";
 
@@ -41,7 +40,7 @@ export function ContactSection({ contact }: ContactSectionProps) {
             </a>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             <div className="border border-white/20 bg-white/10 p-4">
               <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#93C5FD]">
                 {contact.linkedinLabel}
@@ -79,18 +78,6 @@ export function ContactSection({ contact }: ContactSectionProps) {
                 <Globe size={14} className="mt-0.5 shrink-0 text-[#93C5FD]" aria-hidden="true" />
                 <span>{contact.languages}</span>
               </p>
-            </div>
-
-            <div className="flex items-stretch">
-              <a
-                href={asset("/media/documents/cv.pdf")}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex w-full items-center justify-center gap-2 bg-white px-5 py-4 text-sm font-semibold text-[#0B2A6F] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#EFF6FF]"
-              >
-                <span>{contact.cvLabel}</span>
-                <Download size={16} aria-hidden="true" />
-              </a>
             </div>
           </div>
         </div>

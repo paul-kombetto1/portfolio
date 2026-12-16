@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { ArrowDownRight, Download, Mail } from "lucide-react";
+import { ArrowDownRight, Mail } from "lucide-react";
 import type { Lang } from "@/lib/types";
 import type { EngDictionary } from "@/lib/eng-types";
-import { asset } from "@/lib/asset";
 import { MediaFrame } from "./MediaFrame";
 
 interface HeroSectionProps {
@@ -63,16 +62,6 @@ export function HeroSection({ lang, hero }: HeroSectionProps) {
                   aria-hidden="true"
                 />
               </Link>
-
-              <a
-                href={asset("/media/documents/cv.pdf")}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border border-[#CBD5E1] bg-white px-5 py-3 text-sm font-semibold text-[#0B1B3F] transition-colors hover:border-[#2563EB] hover:text-[#2563EB]"
-              >
-                <span>{hero.ctaCv}</span>
-                <Download size={15} aria-hidden="true" />
-              </a>
 
               <Link
                 href={`/ingenieur/${lang}/#contact`}
