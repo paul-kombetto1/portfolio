@@ -1,12 +1,27 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Instrument_Serif, Inter_Tight } from "next/font/google";
 import { ENG_LANGS, getEngDictionary, isEngLang } from "@/lib/eng-content";
 import { SetHtmlLang } from "@/components/layout/SetHtmlLang";
-import { Background } from "@/components/three/Background";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { EngHeader } from "@/components/ingenieur/EngHeader";
 import { EngFooter } from "@/components/ingenieur/EngFooter";
 import "@/components/ingenieur/ingenieur.css";
+
+const interTight = Inter_Tight({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-eng-display",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-eng-serif",
+  display: "swap",
+});
 
 export function generateStaticParams() {
   return ENG_LANGS.map((lang) => ({ lang }));
@@ -57,10 +72,10 @@ export default function IngenieurLangLayout({
   const dict = getEngDictionary(params.lang);
 
   return (
-    <div className="eng-light min-h-screen bg-white text-[#334155]">
+    <div
+      className={`eng-light min-h-screen bg-white text-[#475569] ${interTight.variable} ${instrumentSerif.variable}`}
+    >
       <SetHtmlLang lang={params.lang} />
-      <Background light />
-      <div aria-hidden="true" className="eng-grid-overlay pointer-events-none fixed inset-0 z-[1]" />
       <MotionProvider />
       <EngHeader lang={params.lang} nav={dict.nav} />
       <main id="main" className="relative z-10 overflow-x-clip">

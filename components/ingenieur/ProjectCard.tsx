@@ -1,29 +1,28 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { Lang } from "@/lib/types";
 import type { EngProject } from "@/lib/eng-types";
 import { MediaFrame } from "./MediaFrame";
-import { CornerBrackets } from "./CornerBrackets";
 import { FAMILY_STYLES } from "./family-theme";
 
 interface ProjectCardProps {
   lang: Lang;
   project: EngProject;
-  refCode: string;
   familyLabel: string;
   openLabel: string;
   placeholderText: string;
   illustrationText?: string;
+  large?: boolean;
 }
 
 export function ProjectCard({
   lang,
   project,
-  refCode,
   familyLabel,
   openLabel,
   placeholderText,
   illustrationText,
+  large = false,
 }: ProjectCardProps) {
   const style = FAMILY_STYLES[project.family];
   const topStack = (project.stack ?? []).slice(0, 3);
@@ -31,46 +30,63 @@ export function ProjectCard({
   return (
     <Link
       href={`/ingenieur/${lang}/projets/${project.slug}/`}
-      className={`group relative flex h-full flex-col justify-between border border-[#E2E8F0] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(30,64,175,0.15)] transition-all duration-300 hover:-translate-y-1 ${style.hoverBorder}`}
+      aria-label={`${project.title} — ${openLabel}`}
+      className="group flex h-full flex-col rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]"
     >
-      <CornerBrackets tone={project.family} size="sm" />
-
-      <div>
+      <div className="relative rounded-2xl shadow-[0_1px_2px_rgba(10,22,51,0.04)] transition-shadow duration-500 group-hover:shadow-[0_24px_48px_-24px_rgba(30,58,138,0.25)]">
         <MediaFrame
           media={{ ...project.cover, credit: undefined }}
           ratio="16/10"
-          color={project.family}
           placeholderText={placeholderText}
           illustrationText={illustrationText}
-          figCode={refCode}
+          showCaption={false}
         />
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.12em]">
-          <div className="flex items-center gap-2">
-            <span className="text-[#64748B]">REF {refCode}</span>
-            <span className={`border px-2 py-0.5 font-medium ${style.badge}`}>{familyLabel}</span>
-          </div>
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute right-3.5 top-3.5 z-10 flex h-10 w-10 translate-y-1 items-center justify-center rounded-full bg-white text-[#0A1633] opacity-0 shadow-[0_6px_16px_rgba(10,22,51,0.14)] transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 motion-reduce:transition-none"
+        >
+          <ArrowUpRight size={18} />
+        </span>
+      </div>
 
-          <div className="flex items-center gap-2">
-            {project.badge ? (
-              <span className={`border px-2 py-0.5 font-medium ${style.badge}`}>{project.badge}</span>
-            ) : null}
-            {project.year ? <span className="text-[#64748B]">{project.year}</span> : null}
-          </div>
+      <div className="flex flex-1 flex-col pt-5">
+        <div className="flex flex-wrap items-center gap-2 text-[13px] text-[#64748B]">
+          <span className={`h-2 w-2 shrink-0 rounded-full ${style.dot}`} aria-hidden="true" />
+          <span>{familyLabel}</span>
+          {project.year ? (
+            <>
+              <span aria-hidden="true">·</span>
+              <span className="font-mono text-xs">{project.year}</span>
+            </>
+          ) : null}
+          {project.badge ? (
+            <span className="ml-auto rounded-full bg-[#EEF4FF] px-2.5 py-0.5 text-xs font-medium text-[#2563EB]">
+              {project.badge}
+            </span>
+          ) : null}
         </div>
 
-        <h3 className="mt-3 font-display text-lg font-bold tracking-[-0.025em] text-[#0B1B3F] sm:text-xl text-balance">
+        <h3
+          className={`mt-2.5 font-eng font-semibold tracking-[-0.025em] text-[#0A1633] transition-colors group-hover:text-[#2563EB] text-balance ${large ? "text-2xl leading-[1.15] lg:text-[28px]" : "text-xl leading-[1.2] lg:text-[22px]"
+            }`}
+        >
           {project.title}
         </h3>
 
-        <p className="mt-2 text-sm leading-relaxed text-[#334155] text-balance">{project.tagline}</p>
+        <p
+          className={`mt-2 text-[15px] leading-relaxed text-[#475569] ${large ? "" : "line-clamp-2"
+            }`}
+        >
+          {project.tagline}
+        </p>
 
         {topStack.length > 0 ? (
           <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Technologies">
             {topStack.map((tech) => (
               <li
                 key={tech}
-                className="border border-[#E2E8F0] bg-[#F5F8FF] px-2 py-0.5 font-mono text-[10px] text-[#475569]"
+                className="rounded-full bg-[#F1F5F9] px-3 py-1 font-sans text-[13px] text-[#475569]"
               >
                 {tech}
               </li>
@@ -79,14 +95,7 @@ export function ProjectCard({
         ) : null}
       </div>
 
-      <div className="mt-5 flex items-center justify-between border-t border-[#E2E8F0] pt-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em]">
-        <span className={style.text}>{openLabel}</span>
-        <ArrowRight
-          size={14}
-          className={`${style.text} transition-transform duration-300 group-hover:translate-x-1`}
-          aria-hidden="true"
-        />
-      </div>
+      <span className="sr-only">{openLabel}</span>
     </Link>
   );
 }

@@ -8,11 +8,10 @@ import {
   getProject,
   getProjects,
   isEngLang,
-  projectRef,
 } from "@/lib/eng-content";
 import { MediaFrame } from "@/components/ingenieur/MediaFrame";
 import { FlowDiagram } from "@/components/ingenieur/FlowDiagram";
-import { CornerBrackets } from "@/components/ingenieur/CornerBrackets";
+import { Emph } from "@/components/ingenieur/Emph";
 import { FAMILY_STYLES } from "@/components/ingenieur/family-theme";
 
 export function generateStaticParams() {
@@ -34,7 +33,7 @@ export async function generateMetadata({
   if (!project) return {};
 
   return {
-    title: `${project.title} · Paul KOMBETTO`,
+    title: `${project.title.replace(/\*/g, "")} · Paul KOMBETTO`,
     description: project.tagline,
   };
 }
@@ -50,7 +49,6 @@ export default function ProjectDetailPage({
 
   const dict = getEngDictionary(params.lang);
   const { items, familyLabels, backLabel, nextLabel, sheet } = dict.projects;
-  const refCode = projectRef(project, items);
   const style = FAMILY_STYLES[project.family];
   const sceneId = project.family === "ai" ? "2" : "1";
 
@@ -60,50 +58,50 @@ export default function ProjectDetailPage({
     project.role ? { label: sheet.role, value: project.role } : null,
   ].filter((item): item is { label: string; value: string } => item !== null);
 
-  const hasRightNarrative = Boolean((project.contributions && project.contributions.length > 0) || project.outcome);
-
   const currentIndex = items.findIndex((item) => item.slug === project.slug);
   const nextProject = items[(currentIndex + 1) % items.length];
-  const nextRefCode = projectRef(nextProject, items);
 
   return (
-    <article data-scene={sceneId} className="pb-20 pt-28 sm:pb-28 sm:pt-32">
-      <div className="mx-auto max-w-content px-4 sm:px-8 lg:px-12">
-        <div
-          data-reveal
-          className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-4 font-mono text-xs uppercase tracking-[0.14em]"
-        >
+    <article data-scene={sceneId} className="bg-white pb-24 pt-28 sm:pb-32 sm:pt-36">
+      <div className="mx-auto max-w-content px-5 sm:px-8 lg:px-12">
+        <div data-reveal>
           <Link
             href={`/ingenieur/${params.lang}/#projets`}
-            className="inline-flex items-center gap-2 text-[#475569] transition-colors hover:text-[#2563EB]"
+            className="inline-flex items-center gap-2 rounded-full border border-[#E6EBF2] bg-white px-4 py-2 text-sm font-medium text-[#0A1633] shadow-[0_1px_2px_rgba(10,22,51,0.04)] transition-colors hover:border-[#0A1633] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
           >
-            <ArrowLeft size={14} aria-hidden="true" />
+            <ArrowLeft size={15} aria-hidden="true" />
             <span>{backLabel}</span>
           </Link>
-          <span className={`font-medium ${style.text}`}>REF {refCode}</span>
         </div>
 
-        <header className="mt-8">
-          <div className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.14em]">
-            <span className={`border px-2.5 py-1 font-medium ${style.badge}`}>
-              {familyLabels[project.family]}
-            </span>
+        <header className="mt-10">
+          <div className="flex flex-wrap items-center gap-2.5 text-sm text-[#64748B]">
+            <span className={`h-2 w-2 rounded-full ${style.dot}`} aria-hidden="true" />
+            <span className="font-medium text-[#0A1633]">{familyLabels[project.family]}</span>
+            {project.year ? (
+              <>
+                <span aria-hidden="true">·</span>
+                <span className="font-mono text-xs">{project.year}</span>
+              </>
+            ) : null}
             {project.badge ? (
-              <span className={`border px-2.5 py-1 font-medium ${style.badge}`}>{project.badge}</span>
+              <span className="rounded-full bg-[#EEF4FF] px-3 py-0.5 text-xs font-medium text-[#2563EB]">
+                {project.badge}
+              </span>
             ) : null}
           </div>
 
           <h1
             data-split
-            className="mt-5 font-display text-3xl font-bold leading-[1.02] tracking-[-0.035em] text-[#0B1B3F] sm:text-5xl lg:text-6xl text-balance"
+            className="mt-4 max-w-4xl font-eng text-4xl font-semibold leading-[1.02] tracking-[-0.045em] text-[#0A1633] sm:text-5xl lg:text-6xl text-balance"
           >
-            {project.title}
+            <Emph text={project.title} />
           </h1>
 
           <p
             data-reveal
             data-reveal-delay="0.1"
-            className="mt-4 max-w-3xl text-balance text-lg leading-relaxed text-[#334155] sm:text-xl"
+            className="mt-5 max-w-3xl text-balance text-lg leading-relaxed text-[#475569] sm:text-xl"
           >
             {project.tagline}
           </p>
@@ -112,143 +110,138 @@ export default function ProjectDetailPage({
             <dl
               data-reveal
               data-reveal-delay="0.15"
-              className={`mt-8 grid grid-cols-1 gap-px border border-[#E2E8F0] bg-[#E2E8F0] shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(30,64,175,0.15)] ${metaFields.length === 1 ? "sm:grid-cols-1" : metaFields.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}
+              className={`mt-10 grid grid-cols-1 gap-6 border-y border-[#E6EBF2] py-6 sm:gap-0 sm:divide-x sm:divide-[#E6EBF2] ${metaFields.length === 1
+                  ? "sm:grid-cols-1"
+                  : metaFields.length === 2
+                    ? "sm:grid-cols-2"
+                    : "sm:grid-cols-3"
+                }`}
             >
               {metaFields.map((meta) => (
-                <div key={meta.label} className="bg-white p-4">
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#64748B]">
-                    {meta.label}
-                  </dt>
-                  <dd className="mt-1.5 text-sm font-medium text-[#0B1B3F]">{meta.value}</dd>
+                <div key={meta.label} className="sm:px-6 sm:first:pl-0 sm:last:pr-0">
+                  <dt className="text-xs font-medium text-[#64748B]">{meta.label}</dt>
+                  <dd className="mt-1.5 text-[15px] font-medium text-[#0A1633]">{meta.value}</dd>
                 </div>
               ))}
             </dl>
           ) : null}
         </header>
 
-        <div data-reveal data-reveal-delay="0.15" className="mt-10">
+        <div data-reveal data-reveal-delay="0.15" className="mt-12">
           <MediaFrame
             media={project.cover}
             ratio="16/10"
-            color={project.family}
             placeholderText={sheet.placeholder}
             illustrationText={sheet.illustrationText}
-            figCode={refCode}
+            rounded="3xl"
             priority
           />
         </div>
 
         {project.flow && project.flow.length > 0 ? (
-          <section data-reveal className="mt-14 sm:mt-16">
-            <h2 className="mb-5 font-mono text-xs uppercase tracking-[0.18em] text-[#64748B]">
-              <span className={style.text} aria-hidden="true">
-                {"// "}
-              </span>
+          <section data-reveal className="mt-16 sm:mt-20">
+            <h2 className="mb-6 font-eng text-2xl font-semibold tracking-[-0.03em] text-[#0A1633]">
               {sheet.flow}
             </h2>
             <FlowDiagram steps={project.flow} color={project.family} />
           </section>
         ) : null}
 
-        <section className="mt-14 grid grid-cols-1 gap-8 sm:mt-16 lg:grid-cols-12">
-          <div className={`space-y-6 ${hasRightNarrative ? "lg:col-span-6" : "lg:col-span-12"}`}>
-            {project.problem ? (
-              <div
-                data-reveal
-                className="relative border border-[#E2E8F0] bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(30,64,175,0.15)]"
-              >
-                <CornerBrackets tone="neutral" size="sm" />
-                <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-[#64748B]">
-                  {sheet.problem}
-                </h2>
-                <p className="mt-3 text-base leading-relaxed text-[#334155]">{project.problem}</p>
-              </div>
-            ) : null}
-
-            <div
+        <div className="mt-16 divide-y divide-[#E6EBF2] border-t border-[#E6EBF2] sm:mt-20">
+          {project.problem ? (
+            <section
               data-reveal
-              className="relative border border-[#E2E8F0] bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(30,64,175,0.15)]"
+              className="grid grid-cols-1 gap-4 py-10 lg:grid-cols-12 lg:gap-12"
             >
-              <CornerBrackets tone={project.family} size="sm" />
-              <h2 className={`font-mono text-xs font-medium uppercase tracking-[0.18em] ${style.text}`}>
-                {sheet.solution}
+              <h2 className="font-eng text-2xl font-semibold tracking-[-0.03em] text-[#0A1633] lg:col-span-4">
+                {sheet.problem}
               </h2>
-              <p className="mt-3 text-base leading-relaxed text-[#334155]">{project.solution}</p>
-            </div>
-          </div>
-
-          {hasRightNarrative ? (
-            <div className="space-y-6 lg:col-span-6">
-              {project.contributions && project.contributions.length > 0 ? (
-                <div
-                  data-reveal
-                  className="relative border border-[#E2E8F0] bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(30,64,175,0.15)]"
-                >
-                  <CornerBrackets tone="neutral" size="sm" />
-                  <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-[#64748B]">
-                    {sheet.contributions}
-                  </h2>
-                  <ol className="mt-4 space-y-3">
-                    {project.contributions.map((step, idx) => (
-                      <li key={step} className="flex items-start gap-3 text-sm leading-relaxed text-[#334155] sm:text-base">
-                        <span className={`mt-0.5 font-mono text-xs font-medium ${style.text}`}>
-                          {String(idx + 1).padStart(2, "0")}
-                        </span>
-                        <span>{step}</span>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              ) : null}
-
-              {project.outcome ? (
-                <div
-                  data-reveal
-                  className={`relative border bg-[#F5F8FF] p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(30,64,175,0.15)] ${style.border}`}
-                >
-                  <CornerBrackets tone={project.family} size="md" />
-                  <h2 className={`font-mono text-xs font-medium uppercase tracking-[0.18em] ${style.text}`}>
-                    {sheet.outcome}
-                  </h2>
-                  <p className="mt-3 font-display text-lg font-semibold leading-snug text-[#0B1B3F] sm:text-xl">
-                    {project.outcome}
-                  </p>
-                </div>
-              ) : null}
-            </div>
+              <p className="text-[17px] leading-relaxed text-[#475569] lg:col-span-8">
+                {project.problem}
+              </p>
+            </section>
           ) : null}
-        </section>
 
-        {project.stack && project.stack.length > 0 ? (
-          <section data-reveal className="mt-14 sm:mt-16">
-            <h2 className="mb-4 font-mono text-xs uppercase tracking-[0.18em] text-[#64748B]">
-              <span className={style.text} aria-hidden="true">
-                {"// "}
-              </span>
-              {sheet.stack}
+          <section
+            data-reveal
+            className="grid grid-cols-1 gap-4 py-10 lg:grid-cols-12 lg:gap-12"
+          >
+            <h2 className="font-eng text-2xl font-semibold tracking-[-0.03em] text-[#0A1633] lg:col-span-4">
+              {sheet.solution}
             </h2>
-            <ul className="flex flex-wrap gap-2.5">
-              {project.stack.map((tech) => (
-                <li
-                  key={tech}
-                  className={`border bg-[#F5F8FF] px-3.5 py-2 font-mono text-xs text-[#0B1B3F] ${style.border}`}
-                >
-                  {tech}
-                </li>
-              ))}
-            </ul>
+            <p className="text-[17px] leading-relaxed text-[#475569] lg:col-span-8">
+              {project.solution}
+            </p>
           </section>
-        ) : null}
+
+          {project.contributions && project.contributions.length > 0 ? (
+            <section
+              data-reveal
+              className="grid grid-cols-1 gap-4 py-10 lg:grid-cols-12 lg:gap-12"
+            >
+              <h2 className="font-eng text-2xl font-semibold tracking-[-0.03em] text-[#0A1633] lg:col-span-4">
+                {sheet.contributions}
+              </h2>
+              <ol className="space-y-3.5 lg:col-span-8">
+                {project.contributions.map((step, idx) => (
+                  <li
+                    key={step}
+                    className="flex items-start gap-3.5 text-[17px] leading-relaxed text-[#475569]"
+                  >
+                    <span className="mt-1 font-mono text-xs font-medium text-[#2563EB]">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ) : null}
+
+          {project.outcome ? (
+            <section
+              data-reveal
+              className="grid grid-cols-1 gap-4 py-10 lg:grid-cols-12 lg:gap-12"
+            >
+              <h2 className="font-eng text-2xl font-semibold tracking-[-0.03em] text-[#0A1633] lg:col-span-4">
+                {sheet.outcome}
+              </h2>
+              <div className="lg:col-span-8">
+                <p className="rounded-2xl bg-[#EEF4FF] p-6 font-eng text-xl font-semibold leading-snug tracking-[-0.02em] text-[#1E3A8A]">
+                  {project.outcome}
+                </p>
+              </div>
+            </section>
+          ) : null}
+
+          {project.stack && project.stack.length > 0 ? (
+            <section
+              data-reveal
+              className="grid grid-cols-1 gap-4 py-10 lg:grid-cols-12 lg:gap-12"
+            >
+              <h2 className="font-eng text-2xl font-semibold tracking-[-0.03em] text-[#0A1633] lg:col-span-4">
+                {sheet.stack}
+              </h2>
+              <ul className="flex flex-wrap gap-2 lg:col-span-8">
+                {project.stack.map((tech) => (
+                  <li
+                    key={tech}
+                    className="rounded-full bg-[#F1F5F9] px-3.5 py-1.5 font-sans text-[13px] text-[#475569]"
+                  >
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+        </div>
 
         {project.gallery.length > 0 ? (
-          <section data-reveal className="mt-14 sm:mt-16">
-            <h2 className="mb-5 font-mono text-xs uppercase tracking-[0.18em] text-[#64748B]">
-              <span className={style.text} aria-hidden="true">
-                {"// "}
-              </span>
+          <section data-reveal className="mt-16 sm:mt-20">
+            <h2 className="mb-8 font-eng text-2xl font-semibold tracking-[-0.03em] text-[#0A1633]">
               {sheet.gallery}
             </h2>
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
               {project.gallery.map((item, idx) => {
                 const isOddLast =
                   project.gallery.length % 2 === 1 && idx === project.gallery.length - 1;
@@ -257,17 +250,16 @@ export default function ProjectDetailPage({
                     key={`${item.label}-${idx}`}
                     media={item}
                     ratio="16/10"
-                    color={project.family}
                     placeholderText={sheet.placeholder}
                     illustrationText={sheet.illustrationText}
-                    figCode={`${refCode}-${idx + 1}`}
+                    rounded="2xl"
                     className={isOddLast ? "md:col-span-2" : undefined}
                   />
                 );
               })}
             </div>
             {sheet.illustrationNote ? (
-              <p className="mt-4 flex items-center gap-2 text-xs text-[#64748B]">
+              <p className="mt-5 flex items-center gap-2 text-xs text-[#64748B]">
                 <Info size={14} className="shrink-0" aria-hidden="true" />
                 <span>{sheet.illustrationNote}</span>
               </p>
@@ -276,55 +268,40 @@ export default function ProjectDetailPage({
         ) : null}
 
         {project.video ? (
-          <section data-reveal className="mt-14 sm:mt-16">
-            <h2 className="mb-5 font-mono text-xs uppercase tracking-[0.18em] text-[#64748B]">
-              <span className={style.text} aria-hidden="true">
-                {"// "}
-              </span>
+          <section data-reveal className="mt-16 sm:mt-20">
+            <h2 className="mb-8 font-eng text-2xl font-semibold tracking-[-0.03em] text-[#0A1633]">
               {sheet.video}
             </h2>
             <MediaFrame
               media={project.video}
               ratio="16/9"
-              color={project.family}
               placeholderText={sheet.placeholder}
               illustrationText={sheet.illustrationText}
+              rounded="2xl"
               video
-              figCode={`${refCode}-VID`}
             />
           </section>
         ) : null}
 
-        <nav
-          aria-label={nextLabel}
-          className="mt-16 flex flex-col justify-between gap-4 border-t border-[#E2E8F0] pt-8 sm:flex-row sm:items-center"
-        >
-          <Link
-            href={`/ingenieur/${params.lang}/#projets`}
-            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#475569] transition-colors hover:text-[#2563EB]"
-          >
-            <ArrowLeft size={14} aria-hidden="true" />
-            <span>{backLabel}</span>
-          </Link>
-
+        <nav aria-label={nextLabel} className="mt-20 border-t border-[#E6EBF2] pt-12">
           <Link
             href={`/ingenieur/${params.lang}/projets/${nextProject.slug}/`}
-            className={`group relative flex items-center justify-between gap-4 border border-[#E2E8F0] bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(30,64,175,0.15)] transition-all hover:-translate-y-0.5 sm:min-w-[320px] ${FAMILY_STYLES[nextProject.family].hoverBorder}`}
+            className="group flex items-center justify-between gap-6 rounded-3xl border border-[#E6EBF2] bg-[#F7F9FC] p-8 shadow-[0_1px_2px_rgba(10,22,51,0.04)] transition-all duration-300 hover:border-[#D5DEEA] hover:bg-white hover:shadow-[0_24px_48px_-24px_rgba(30,58,138,0.25)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] sm:p-10"
           >
-            <CornerBrackets tone={nextProject.family} size="sm" />
             <div className="min-w-0">
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#64748B]">
-                {nextLabel} · {nextRefCode}
-              </p>
-              <p className="mt-1 truncate font-display text-base font-bold text-[#0B1B3F]">
+              <p className="text-sm font-medium text-[#2563EB]">{nextLabel}</p>
+              <p className="mt-2 font-eng text-2xl font-semibold tracking-[-0.03em] text-[#0A1633] transition-colors group-hover:text-[#2563EB] sm:text-3xl text-balance">
                 {nextProject.title}
               </p>
+              <p className="mt-1.5 text-[15px] text-[#475569]">{nextProject.tagline}</p>
             </div>
-            <ArrowRight
-              size={16}
-              className={`shrink-0 ${FAMILY_STYLES[nextProject.family].text} transition-transform group-hover:translate-x-1`}
-              aria-hidden="true"
-            />
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#E6EBF2] bg-white text-[#0A1633] transition-all group-hover:border-[#2563EB] group-hover:bg-[#2563EB] group-hover:text-white">
+              <ArrowRight
+                size={18}
+                className="transition-transform group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </span>
           </Link>
         </nav>
       </div>

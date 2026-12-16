@@ -50,6 +50,12 @@ export interface EngStat {
   label: string;
 }
 
+export interface EngHeroBadge {
+  icon: "trophy" | "users" | "award" | "sparkles";
+  value: string;
+  label: string;
+}
+
 export interface EngExperience {
   role: string;
   org: string;
@@ -106,11 +112,15 @@ export interface EngDictionary {
     ctaContact: string;
     stats: EngStat[];
     portrait: EngMedia;
+    badges?: EngHeroBadge[];
+    orgsLabel?: string;
+    orgs?: string[];
   };
   projects: {
     label: string;
     title: string;
     intro: string;
+    countLabel?: string;
     groups: { family: ProjectFamily; title: string; intro: string }[];
     familyLabels: { ai: string; iot: string; dev: string; auto: string };
     openLabel: string;
@@ -152,6 +162,8 @@ export interface EngDictionary {
     text: string;
     email: string;
     emailLabel: string;
+    copyLabel?: string;
+    copiedLabel?: string;
     linkedinLabel: string;
     linkedinUrl: string;
     locationLabel: string;

@@ -7,7 +7,7 @@ const fr: EngDictionary = {
       "Portfolio de Paul KOMBETTO, consultant-formateur en IA et transformation digitale : intelligence artificielle, automatisation, IoT et développement, en quatorze projets.",
   },
   nav: {
-    brand: "PK / ingénieur",
+    brand: "PK / consultant",
     links: [
       { label: "Projets", href: "#projets" },
       { label: "Compétences", href: "#competences" },
@@ -23,7 +23,7 @@ const fr: EngDictionary = {
   hero: {
     eyebrow: "Consultant · Formateur · Ingénieur",
     name: "Paul KOMBETTO",
-    title: "Consultant-formateur en intelligence artificielle et transformation digitale",
+    title: "Consultant-formateur en *intelligence artificielle* et *transformation digitale*",
     summary:
       "J'accompagne les organisations et les entreprises dans l'adoption de l'intelligence artificielle et leur transformation digitale : formation des équipes, automatisation des processus et conception de solutions sur mesure. Ingénieur en systèmes embarqués et IoT de formation, je relie la stratégie au terrain, du capteur jusqu'au modèle d'IA.",
     availability: "Basé à Cotonou · disponible pour des missions de conseil, de formation et d'accompagnement",
@@ -36,10 +36,17 @@ const fr: EngDictionary = {
       { value: "1 153", label: "élèves initiés à l'IA à Sèmè City" },
     ],
     portrait: { src: "/media/main/paul-portrait-close.jpg", alt: "Portrait de Paul KOMBETTO", label: "Paul KOMBETTO" },
+    badges: [
+      { icon: "trophy", value: "3e prix", label: "Hackathon IA · SENIA 2024" },
+      { icon: "users", value: "1 153 élèves", label: "initiés à l'IA à Sèmè City" },
+    ],
+    orgsLabel: "Ils ont jalonné mon parcours",
+    orgs: ["Sèmè City", "Tout-Talent", "Benin Excellence", "IFRI · UAC", "Fondation Vallet", "iSheero", "ASIN Bénin", "lablab.ai", "UC Irvine"],
   },
   projects: {
     label: "Projets",
-    title: "Mes projets",
+    title: "Mes *projets*",
+    countLabel: "projets, quatre domaines",
     intro: "Quatorze projets répartis en quatre domaines. Chaque fiche présente le problème, la solution, mon rôle et les technologies.",
     groups: [
       { family: "ai", title: "Intelligence artificielle", intro: "Vision par ordinateur, traitement de la langue et analyse de données, appliqués à des besoins concrets." },
@@ -47,7 +54,7 @@ const fr: EngDictionary = {
       { family: "iot", title: "IoT & systèmes embarqués", intro: "Des capteurs, des microcontrôleurs et des systèmes qui agissent sur le terrain." },
       { family: "dev", title: "Développement web", intro: "Des applications pour organiser, informer et financer." },
     ],
-    familyLabels: { ai: "IA", iot: "IoT", dev: "Dev", auto: "Auto" },
+    familyLabels: { ai: "Intelligence artificielle", iot: "IoT & embarqué", dev: "Développement web", auto: "Automatisation IA" },
     openLabel: "Voir le projet",
     backLabel: "Tous les projets",
     nextLabel: "Projet suivant",
@@ -366,7 +373,7 @@ const fr: EngDictionary = {
   },
   skills: {
     label: "Compétences",
-    title: "Ma boîte à outils",
+    title: "Ma *boîte à outils*",
     groups: [
       { title: "Langages", items: ["Python", "C/C++", "Java"] },
       {
@@ -387,7 +394,7 @@ const fr: EngDictionary = {
   },
   experience: {
     label: "Expérience",
-    title: "Expérience",
+    title: "Expérience *professionnelle*",
     items: [
       {
         role: "Consultant et formateur en IA",
@@ -433,7 +440,7 @@ const fr: EngDictionary = {
   },
   education: {
     label: "Formation",
-    title: "Formation",
+    title: "Formation et *certifications*",
     degree: {
       title: "Licence en systèmes embarqués et IoT",
       school: "IFRI, Université d'Abomey-Calavi",
@@ -492,7 +499,7 @@ const fr: EngDictionary = {
   },
   awards: {
     label: "Distinctions",
-    title: "Distinctions",
+    title: "Distinctions et *événements*",
     items: [
       {
         rank: "3e prix",
@@ -529,7 +536,9 @@ const fr: EngDictionary = {
   },
   contact: {
     label: "Contact",
-    title: "Un projet technologique, de transformation digitale ou d'IA ?",
+    title: "Un projet technologique, de *transformation digitale* ou d'IA ?",
+    copyLabel: "Copier l'adresse",
+    copiedLabel: "Adresse copiée",
     text: "Parlons-en. Écrivez-moi, je réponds rapidement.",
     email: "paulkombetto1@gmail.com",
     emailLabel: "Email",
@@ -540,7 +549,7 @@ const fr: EngDictionary = {
     languagesLabel: "Langues",
     languages: "Français (langue maternelle) · Anglais (B2, EF SET)",
   },
-  footer: { note: "Paul KOMBETTO · Portfolio d'ingénieur", backToTop: "Haut de page" },
+  footer: { note: "Paul KOMBETTO · Consultant-formateur en IA et transformation digitale", backToTop: "Haut de page" },
 };
 
 export default fr;

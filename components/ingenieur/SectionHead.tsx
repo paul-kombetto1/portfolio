@@ -1,51 +1,66 @@
+import type { ReactNode } from "react";
+import { Emph } from "./Emph";
+
 interface SectionHeadProps {
   num: string;
   label: string;
   title: string;
   intro?: string;
   inverted?: boolean;
+  aside?: ReactNode;
+  className?: string;
 }
 
-export function SectionHead({ num, label, title, intro, inverted = false }: SectionHeadProps) {
+export function SectionHead({
+  num,
+  label,
+  title,
+  intro,
+  inverted = false,
+  aside,
+  className = "mb-14 lg:mb-20",
+}: SectionHeadProps) {
   return (
-    <div className="mb-10 sm:mb-12">
-      <div
-        data-reveal
-        className={`flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] ${
-          inverted ? "text-[#DBEAFE]" : "text-[#64748B]"
-        }`}
-      >
-        <span className={inverted ? "text-[#93C5FD]" : "text-[#2563EB]"} aria-hidden="true">
-          +
-        </span>
-        <span className={inverted ? "font-medium text-white" : "font-medium text-[#0B1B3F]"}>
-          {num} / {label}
-        </span>
-        <span className={`h-px flex-1 ${inverted ? "bg-white/20" : "bg-[#E2E8F0]"}`} aria-hidden="true" />
-        <span className={`hidden sm:inline ${inverted ? "text-[#93C5FD]" : "text-[#64748B]"}`} aria-hidden="true">
-          SEC-{num}
-        </span>
+    <div className={`flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between ${className}`}>
+      <div className="min-w-0">
+        <div
+          data-reveal
+          className={`inline-flex items-center gap-3 font-sans text-sm font-medium ${inverted ? "text-white/80" : "text-[#2563EB]"
+            }`}
+        >
+          <span
+            className={`h-px w-6 ${inverted ? "bg-white/60" : "bg-[#2563EB]"}`}
+            aria-hidden="true"
+          />
+          <span>
+            {num} · {label}
+          </span>
+        </div>
+
+        <h2
+          data-split
+          className={`mt-4 max-w-3xl font-eng text-4xl font-semibold leading-[1.02] tracking-[-0.045em] sm:text-5xl lg:text-6xl text-balance ${inverted ? "text-white" : "text-[#0A1633]"
+            }`}
+        >
+          <Emph text={title} emClassName={inverted ? "text-[#BFDBFE]" : "text-[#2563EB]"} />
+        </h2>
+
+        {intro ? (
+          <p
+            data-reveal
+            data-reveal-delay="0.1"
+            className={`mt-5 max-w-2xl text-balance text-[17px] leading-relaxed ${inverted ? "text-white/80" : "text-[#475569]"
+              }`}
+          >
+            {intro}
+          </p>
+        ) : null}
       </div>
 
-      <h2
-        data-split
-        className={`mt-4 font-display text-3xl font-bold tracking-[-0.035em] sm:text-4xl lg:text-5xl text-balance ${
-          inverted ? "text-white" : "text-[#0B1B3F]"
-        }`}
-      >
-        {title}
-      </h2>
-
-      {intro ? (
-        <p
-          data-reveal
-          data-reveal-delay="0.1"
-          className={`mt-3 max-w-2xl text-balance text-base leading-relaxed ${
-            inverted ? "text-[#DBEAFE]" : "text-[#334155]"
-          }`}
-        >
-          {intro}
-        </p>
+      {aside ? (
+        <div data-reveal className="shrink-0 lg:text-right">
+          {aside}
+        </div>
       ) : null}
     </div>
   );

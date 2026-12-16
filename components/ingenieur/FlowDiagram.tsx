@@ -10,10 +10,7 @@ export function FlowDiagram({ steps, color = "neutral" }: FlowDiagramProps) {
   const style = FAMILY_STYLES[color];
 
   return (
-    <div
-      role="list"
-      className="flex flex-col items-stretch md:flex-row md:items-center"
-    >
+    <div role="list" className="flex flex-col items-stretch md:flex-row md:items-center">
       {steps.map((step, index) => {
         const isLast = index === steps.length - 1;
         const stepCode = String(index + 1).padStart(2, "0");
@@ -24,21 +21,16 @@ export function FlowDiagram({ steps, color = "neutral" }: FlowDiagramProps) {
             role="listitem"
             className="flex min-w-0 flex-col items-center md:flex-1 md:flex-row"
           >
-            <div
-              className={`relative flex w-full min-w-0 flex-1 flex-col justify-between gap-1.5 border bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(30,64,175,0.15)] transition-colors duration-300 ${style.border} ${style.hoverBorder}`}
-            >
+            <div className="flex w-full min-w-0 flex-1 flex-col justify-between gap-1.5 rounded-2xl border border-[#E6EBF2] bg-white p-4 shadow-[0_1px_2px_rgba(10,22,51,0.04)] transition-colors duration-300 hover:border-[#D5DEEA]">
               <div className="flex items-center justify-between gap-2">
-                <span className={`font-mono text-[10px] uppercase tracking-[0.18em] ${style.text}`}>
-                  [{stepCode}]
-                </span>
+                <span className="font-mono text-[11px] text-[#64748B]">{stepCode}</span>
                 <span className={`h-1.5 w-1.5 rounded-full ${style.dot}`} aria-hidden="true" />
               </div>
-              <p className="text-sm font-semibold leading-snug text-[#0B1B3F]">{step}</p>
+              <p className="text-sm font-semibold leading-snug text-[#0A1633]">{step}</p>
             </div>
 
             {!isLast ? (
               <>
-                {/* Mobile vertical connector */}
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 24 36"
@@ -57,7 +49,6 @@ export function FlowDiagram({ steps, color = "neutral" }: FlowDiagramProps) {
                   <polygon points="7,25 17,25 12,34" fill={style.hex} />
                 </svg>
 
-                {/* Desktop horizontal connector */}
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 40 24"

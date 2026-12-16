@@ -7,7 +7,7 @@ const en: EngDictionary = {
       "Portfolio of Paul KOMBETTO, AI and digital transformation consultant and trainer: artificial intelligence, automation, IoT and software, in fourteen projects.",
   },
   nav: {
-    brand: "PK / engineer",
+    brand: "PK / consultant",
     links: [
       { label: "Projects", href: "#projets" },
       { label: "Skills", href: "#competences" },
@@ -23,7 +23,7 @@ const en: EngDictionary = {
   hero: {
     eyebrow: "Consultant · Trainer · Engineer",
     name: "Paul KOMBETTO",
-    title: "Consultant and trainer in artificial intelligence and digital transformation",
+    title: "Consultant and trainer in *artificial intelligence* and *digital transformation*",
     summary:
       "I help organisations and businesses adopt artificial intelligence and carry out their digital transformation: training teams, automating processes and designing tailored solutions. An embedded systems and IoT engineer by background, I connect strategy to the field, from the sensor to the AI model.",
     availability: "Based in Cotonou · available for consulting, training and advisory work",
@@ -36,10 +36,17 @@ const en: EngDictionary = {
       { value: "1,153", label: "students introduced to AI at Sèmè City" },
     ],
     portrait: { src: "/media/main/paul-portrait-close.jpg", alt: "Portrait of Paul KOMBETTO", label: "Paul KOMBETTO" },
+    badges: [
+      { icon: "trophy", value: "3rd prize", label: "AI Hackathon · SENIA 2024" },
+      { icon: "users", value: "1,153 students", label: "introduced to AI at Sèmè City" },
+    ],
+    orgsLabel: "Organisations along the way",
+    orgs: ["Sèmè City", "Tout-Talent", "Benin Excellence", "IFRI · UAC", "Fondation Vallet", "iSheero", "ASIN Bénin", "lablab.ai", "UC Irvine"],
   },
   projects: {
     label: "Projects",
-    title: "My projects",
+    title: "My *projects*",
+    countLabel: "projects, four fields",
     intro: "Fourteen projects across four areas. Each page covers the problem, the solution, my role and the technology.",
     groups: [
       { family: "ai", title: "Artificial intelligence", intro: "Computer vision, language processing and data analysis applied to real needs." },
@@ -47,7 +54,7 @@ const en: EngDictionary = {
       { family: "iot", title: "IoT & embedded systems", intro: "Sensors, microcontrollers and systems that act in the field." },
       { family: "dev", title: "Web development", intro: "Applications to organise, inform and fund." },
     ],
-    familyLabels: { ai: "AI", iot: "IoT", dev: "Dev", auto: "Auto" },
+    familyLabels: { ai: "Artificial intelligence", iot: "IoT & embedded", dev: "Web development", auto: "AI automation" },
     openLabel: "View project",
     backLabel: "All projects",
     nextLabel: "Next project",
@@ -352,7 +359,7 @@ const en: EngDictionary = {
   },
   skills: {
     label: "Skills",
-    title: "My toolbox",
+    title: "My *toolbox*",
     groups: [
       { title: "Languages", items: ["Python", "C/C++", "Java"] },
       {
@@ -373,7 +380,7 @@ const en: EngDictionary = {
   },
   experience: {
     label: "Experience",
-    title: "Experience",
+    title: "Professional *experience*",
     items: [
       {
         role: "AI Consultant & Trainer",
@@ -419,7 +426,7 @@ const en: EngDictionary = {
   },
   education: {
     label: "Education",
-    title: "Education",
+    title: "Education & *certifications*",
     degree: {
       title: "B.Sc. in Embedded Systems and IoT",
       school: "IFRI, University of Abomey-Calavi",
@@ -478,7 +485,7 @@ const en: EngDictionary = {
   },
   awards: {
     label: "Awards",
-    title: "Awards",
+    title: "Awards & *events*",
     items: [
       {
         rank: "3rd prize",
@@ -515,7 +522,9 @@ const en: EngDictionary = {
   },
   contact: {
     label: "Contact",
-    title: "A technology, digital transformation or AI project?",
+    title: "A technology, *digital transformation* or AI project?",
+    copyLabel: "Copy address",
+    copiedLabel: "Address copied",
     text: "Let's talk. Write to me, I reply quickly.",
     email: "paulkombetto1@gmail.com",
     emailLabel: "Email",
@@ -526,7 +535,7 @@ const en: EngDictionary = {
     languagesLabel: "Languages",
     languages: "French (native) · English (B2, EF SET)",
   },
-  footer: { note: "Paul KOMBETTO · Engineering portfolio", backToTop: "Back to top" },
+  footer: { note: "Paul KOMBETTO · AI & digital transformation consultant and trainer", backToTop: "Back to top" },
 };
 
 export default en;

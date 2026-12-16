@@ -51,6 +51,8 @@ const config: Config = {
       },
       fontFamily: {
         display: ["var(--font-display)", "sans-serif"],
+        eng: ["var(--font-eng-display)", "var(--font-display)", "sans-serif"],
+        serif: ["var(--font-eng-serif)", "Georgia", "serif"],
         sans: ["var(--font-sans)", "sans-serif"],
         mono: ["var(--font-mono)", "monospace"],
       },

@@ -1,87 +1,64 @@
-/* Technical blueprint / datasheet aesthetic for /ingenieur/[lang]/ (light theme) */
+/* Editorial light aesthetic for /ingenieur/[lang]/ */
 
 body:has(.eng-light) {
-  background: #fff;
-  color: #334155;
+  background: #ffffff;
+  color: #475569;
 }
 
 .eng-light ::selection {
   background-color: #dbeafe;
-  color: #0b1b3f;
+  color: #0a1633;
 }
 
-.eng-grid-overlay {
-  background-image:
-    linear-gradient(to right, rgba(37, 99, 235, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(37, 99, 235, 0.06) 1px, transparent 1px);
-  background-size: 32px 32px;
-  mask-image: radial-gradient(ellipse 88% 82% at 50% 42%, #000 45%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 88% 82% at 50% 42%, #000 45%, transparent 100%);
-}
-
-.eng-grid-overlay-dark {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 32px 32px;
-}
-
-.eng-placeholder-bg {
-  background-color: #f5f8ff;
-  background-image:
-    linear-gradient(to right, rgba(37, 99, 235, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(37, 99, 235, 0.07) 1px, transparent 1px),
-    repeating-linear-gradient(
-      -45deg,
-      rgba(37, 99, 235, 0.04) 0px,
-      rgba(37, 99, 235, 0.04) 1px,
-      transparent 1px,
-      transparent 14px
-    );
-  background-size: 24px 24px, 24px 24px, auto;
-}
-
-.eng-placeholder-bg-dark {
-  background-color: rgba(11, 27, 63, 0.42);
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
-    repeating-linear-gradient(
-      -45deg,
-      rgba(255, 255, 255, 0.035) 0px,
-      rgba(255, 255, 255, 0.035) 1px,
-      transparent 1px,
-      transparent 14px
-    );
-  background-size: 24px 24px, 24px 24px, auto;
-}
-
-@keyframes engPulseDot {
+@keyframes engPulseEmerald {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
   }
   50% {
-    box-shadow: 0 0 0 6px rgba(37, 99, 235, 0);
+    box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
   }
 }
 
-@keyframes engPulseDotLight {
+.eng-pulse-emerald {
+  animation: engPulseEmerald 2.2s ease-in-out infinite;
+}
+
+@keyframes engFloat {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(147, 197, 253, 0.6);
+    transform: translateY(0);
   }
   50% {
-    box-shadow: 0 0 0 6px rgba(147, 197, 253, 0);
+    transform: translateY(-6px);
   }
 }
 
-.eng-pulse-dot {
-  animation: engPulseDot 2s ease-in-out infinite;
+.eng-float-a {
+  animation: engFloat 6s ease-in-out infinite;
 }
 
-.eng-pulse-dot-light {
-  animation: engPulseDotLight 2s ease-in-out infinite;
+.eng-float-b {
+  animation: engFloat 7s ease-in-out -3s infinite;
+}
+
+@keyframes engMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.eng-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: engMarquee 40s linear infinite;
+}
+
+.eng-marquee:hover .eng-marquee-track {
+  animation-play-state: paused;
 }
 
 @keyframes engFlowDash {
@@ -100,8 +77,20 @@ body:has(.eng-light) {
 
 @media (prefers-reduced-motion: reduce) {
   .eng-flow-line,
-  .eng-pulse-dot,
-  .eng-pulse-dot-light {
+  .eng-pulse-emerald,
+  .eng-float-a,
+  .eng-float-b {
     animation: none;
+  }
+
+  .eng-marquee-track {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .eng-marquee-dup {
+    display: none;
   }
 }

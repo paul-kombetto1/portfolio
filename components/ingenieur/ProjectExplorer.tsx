@@ -1,97 +1,105 @@
 import type { Lang } from "@/lib/types";
 import type { EngDictionary } from "@/lib/eng-types";
-import { projectRef } from "@/lib/eng-content";
 import { SectionHead } from "./SectionHead";
 import { ProjectCard } from "./ProjectCard";
-import { FAMILY_STYLES } from "./family-theme";
+import { ProjectNav } from "./ProjectNav";
+import { Emph } from "./Emph";
 
 interface ProjectExplorerProps {
   lang: Lang;
   projects: EngDictionary["projects"];
 }
 
-export function ProjectExplorer({ lang, projects }: ProjectExplorerProps) {
-  return (
-    <section id="projets" data-scene="2" className="relative py-20 sm:py-24">
-      <div className="mx-auto max-w-content px-4 sm:px-8 lg:px-12">
-        <SectionHead num="01" label={projects.label} title={projects.title} intro={projects.intro} />
+function bentoGridClass(count: number): string {
+  if (count === 5) return "grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-6 lg:gap-x-8 lg:gap-y-14";
+  if (count === 3) return "grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-8";
+  if (count === 4 || count === 2) return "grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-2 lg:gap-x-8 lg:gap-y-14";
+  return "grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8";
+}
 
-        <nav
-          aria-label={projects.title}
-          className="mb-12 flex flex-wrap items-center gap-2.5 border-b border-[#E2E8F0] pb-6"
-        >
-          {projects.groups.map((group, idx) => {
-            const style = FAMILY_STYLES[group.family];
-            const count = projects.items.filter((p) => p.family === group.family).length;
-            const letter = String.fromCharCode(65 + idx);
-            return (
-              <a
-                key={group.family}
-                href={`#projets-${group.family}`}
-                className={`inline-flex max-w-full items-center gap-2 border border-[#E2E8F0] bg-white px-3.5 py-2 font-mono text-xs text-[#0B1B3F] transition-colors hover:bg-[#F5F8FF] ${style.hoverBorder}`}
-              >
-                <span className={`h-2 w-2 shrink-0 rounded-full ${style.dot}`} aria-hidden="true" />
-                <span className={`font-semibold ${style.text}`}>{letter}</span>
-                <span className="font-medium">{group.title}</span>
-                <span className="text-[11px] text-[#64748B]">({count})</span>
-              </a>
-            );
-          })}
-        </nav>
+export function ProjectExplorer({ lang, projects }: ProjectExplorerProps) {
+  const countUnit = projects.countLabel ?? projects.label.toLowerCase();
+  const navGroups = projects.groups.map((group) => ({
+    family: group.family,
+    title: group.title,
+    count: projects.items.filter((item) => item.family === group.family).length,
+  }));
+
+  return (
+    <section id="projets" data-scene="2" className="relative bg-white py-20 sm:py-24 lg:py-28">
+      <div className="mx-auto max-w-content px-5 sm:px-8 lg:px-12">
+        <SectionHead
+          num="01"
+          label={projects.label}
+          title={projects.title}
+          intro={projects.intro}
+          aside={
+            <div className="inline-flex flex-col lg:items-end">
+              <span className="font-eng text-5xl font-semibold leading-none tracking-[-0.04em] text-[#0A1633] sm:text-6xl">
+                {projects.items.length}
+              </span>
+              <span className="mt-1.5 text-sm text-[#64748B]">{countUnit}</span>
+            </div>
+          }
+        />
+
+        <ProjectNav label={projects.title} groups={navGroups} />
 
         <div>
           {projects.groups.map((group, idx) => {
-            const style = FAMILY_STYLES[group.family];
             const groupItems = projects.items.filter((item) => item.family === group.family);
-            const letter = String.fromCharCode(65 + idx);
+            const isFive = groupItems.length === 5;
 
             return (
               <div
                 key={group.family}
                 id={`projets-${group.family}`}
-                className={idx === 0 ? "scroll-mt-28" : "mt-16 scroll-mt-28"}
+                className={idx === 0 ? "scroll-mt-36" : "mt-24 scroll-mt-36 lg:mt-32"}
               >
-                <div data-reveal className={`mb-8 border-b-2 pb-5 ${style.border}`}>
-                  <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-                    <div className="flex items-start gap-4">
-                      <span
-                        className={`inline-flex h-11 w-11 shrink-0 items-center justify-center border font-display text-xl font-bold sm:h-12 sm:w-12 sm:text-2xl ${style.badge}`}
-                      >
-                        {letter}
-                      </span>
-                      <div>
-                        <h3 className="font-display text-2xl font-bold tracking-[-0.03em] text-[#0B1B3F] sm:text-3xl">
-                          {group.title}
-                        </h3>
-                        <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#475569] sm:text-base">
-                          {group.intro}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="shrink-0 font-mono text-xs uppercase tracking-[0.14em] text-[#64748B]">
-                      <span className={`font-semibold ${style.text}`}>
-                        {String(groupItems.length).padStart(2, "0")}
-                      </span>{" "}
-                      <span>/ {projects.familyLabels[group.family]}</span>
+                <div
+                  data-reveal
+                  className="mb-10 flex flex-col gap-4 border-b border-[#E6EBF2] pb-6 lg:flex-row lg:items-end lg:justify-between"
+                >
+                  <div className="flex items-baseline gap-5 sm:gap-7">
+                    <span
+                      aria-hidden="true"
+                      className="shrink-0 font-serif text-6xl italic leading-none text-[#2563EB]/90 lg:text-7xl"
+                    >
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <div>
+                      <h3 className="font-eng text-3xl font-semibold tracking-[-0.035em] text-[#0A1633] lg:text-4xl">
+                        <Emph text={group.title} />
+                      </h3>
+                      <p className="mt-2 max-w-2xl text-[16px] leading-relaxed text-[#475569]">
+                        {group.intro}
+                      </p>
                     </div>
                   </div>
+
+                  <span className="shrink-0 text-sm text-[#64748B]">
+                    {groupItems.length} {lang === "fr" ? "projets" : "projects"}
+                  </span>
                 </div>
 
-                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                  {groupItems.map((project) => {
-                    const refCode = projectRef(project, projects.items);
+                <div className={bentoGridClass(groupItems.length)}>
+                  {groupItems.map((project, projectIdx) => {
+                    const isLarge = isFive && projectIdx < 2;
                     return (
-                      <ProjectCard
+                      <div
                         key={project.slug}
-                        lang={lang}
-                        project={project}
-                        refCode={refCode}
-                        familyLabel={projects.familyLabels[project.family]}
-                        openLabel={projects.openLabel}
-                        placeholderText={projects.sheet.placeholder}
-                        illustrationText={projects.sheet.illustrationText}
-                      />
+                        className={isFive ? (projectIdx < 2 ? "lg:col-span-3" : projectIdx === 4 ? "md:col-span-2 lg:col-span-2" : "lg:col-span-2") : undefined}
+                      >
+                        <ProjectCard
+                          lang={lang}
+                          project={project}
+                          familyLabel={projects.familyLabels[project.family]}
+                          openLabel={projects.openLabel}
+                          placeholderText={projects.sheet.placeholder}
+                          illustrationText={projects.sheet.illustrationText}
+                          large={isLarge}
+                        />
+                      </div>
                     );
                   })}
                 </div>
