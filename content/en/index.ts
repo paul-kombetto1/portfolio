@@ -75,7 +75,7 @@ const en: SiteDictionary = {
         "Trained in embedded systems and IoT, I like to understand a problem as a whole: the technology, the people and the market. I build useful solutions, then make sure they",
       statementAccent: "get understood and adopted.",
       stats: [
-        { value: "15.21", label: "out of 20, bachelor's average at IFRI-UAC" },
+        { value: "1,153", label: "students introduced to AI at Sèmè City" },
         { value: "3", label: "company internships" },
         { value: "1", label: "connected greenhouse, built solo end to end" },
         { value: "2", label: "volunteer roles, including an executive board" },
@@ -251,7 +251,6 @@ const en: SiteDictionary = {
           title: "BSc in Embedded Systems & IoT",
           org: "IFRI, University of Abomey-Calavi",
           bullets: ["Microcontrollers, RTOS, IoT and wireless protocols", "Final-year project: connected greenhouse"],
-          note: "Average 15.21/20",
         },
       ],
       engagement: [
@@ -388,7 +387,7 @@ const en: SiteDictionary = {
           role: "Bachelor of Science — Embedded Systems & IoT",
           period: "2022 — 2025",
           tags: ["Microcontrollers", "RTOS", "IoT & wireless protocols"],
-          description: "A degree that gave me a foundation in embedded systems, programming, electronics, IoT and solution design. Average score: 15.21/20.",
+          description: "A degree that gave me a foundation in embedded systems, programming, electronics, IoT and solution design.",
           media: { alt: "University of Abomey-Calavi, IFRI-UAC", label: "University / technical project" },
         },
       ],

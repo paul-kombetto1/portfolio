@@ -45,7 +45,7 @@ export function AboutV2({ about, portrait }: { about: AboutContent; portrait: Me
                 >
                   <dt className="sr-only">{s.label}</dt>
                   <dd>
-                    <span data-count={s.value} className="block font-display text-4xl font-bold tracking-tight text-ink-900 sm:text-5xl">
+                    <span data-count={/^\d{1,3}([ ,]\d{3})+$/.test(s.value) ? s.value.replace(/\D/g, "") : s.value} data-count-group={/^\d{1,3}([ ,]\d{3})+$/.test(s.value) ? s.value.replace(/\d/g, "")[0] : undefined} className="block font-display text-4xl font-bold tracking-tight text-ink-900 sm:text-5xl">
                       {s.value}
                     </span>
                     <span className="mt-2 block text-[13px] leading-snug text-ink-400 sm:text-sm">{s.label}</span>

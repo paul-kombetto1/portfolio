@@ -441,7 +441,7 @@ const fr: EngDictionary = {
       title: "Licence en systèmes embarqués et IoT",
       school: "IFRI, Université d'Abomey-Calavi",
       period: "2022 — 2025",
-      details: ["Moyenne générale : 15,21/20", "Mémoire : la serre agricole connectée"],
+      details: ["Mémoire : la serre agricole connectée"],
       coursesTitle: "Cours principaux",
       courses: ["Microcontrôleurs", "RTOS", "VHDL / FPGA", "IoT et protocoles sans fil", "C/C++", "Python", "Java", "Statistiques", "Gestion de projet"],
       media: { src: "/media/ingenieur/formation/licence.jpg", alt: "Synthèse de la licence en systèmes embarqués et IoT", label: "IFRI-UAC", illustration: true },

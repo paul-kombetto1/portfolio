@@ -427,7 +427,7 @@ const en: EngDictionary = {
       title: "B.Sc. in Embedded Systems and IoT",
       school: "IFRI, University of Abomey-Calavi",
       period: "2022 — 2025",
-      details: ["Overall average: 15.21/20", "Thesis: the connected agricultural greenhouse"],
+      details: ["Thesis: the connected agricultural greenhouse"],
       coursesTitle: "Main courses",
       courses: ["Microcontrollers", "RTOS", "VHDL / FPGA", "IoT and wireless protocols", "C/C++", "Python", "Java", "Statistics", "Project management"],
       media: { src: "/media/ingenieur/formation/licence-en.jpg", alt: "Overview of the B.Sc. in Embedded Systems and IoT", label: "IFRI-UAC", illustration: true },

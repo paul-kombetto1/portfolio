@@ -75,7 +75,7 @@ const fr: SiteDictionary = {
         "Formé aux systèmes embarqués et à l'IoT, j'aime comprendre un problème dans son ensemble : la technique, les personnes et le marché. Je construis des solutions utiles, puis je fais en sorte qu'elles",
       statementAccent: "soient comprises et adoptées.",
       stats: [
-        { value: "15,21", label: "moyenne sur 20 en licence, IFRI-UAC" },
+        { value: "1 153", label: "élèves initiés à l'IA à Sèmè City" },
         { value: "3", label: "stages en entreprise" },
         { value: "1", label: "serre connectée conçue seul, de bout en bout" },
         { value: "2", label: "engagements associatifs, dont un bureau exécutif" },
@@ -255,7 +255,6 @@ const fr: SiteDictionary = {
           title: "Licence en systèmes embarqués & IoT",
           org: "IFRI, Université d'Abomey-Calavi",
           bullets: ["Microcontrôleurs, RTOS, IoT et protocoles sans fil", "Projet de fin d'études : serre connectée"],
-          note: "Moyenne 15,21/20",
         },
       ],
       engagement: [
@@ -392,7 +391,7 @@ const fr: SiteDictionary = {
           role: "Bachelor of Science — Systèmes embarqués & IoT",
           period: "2022 — 2025",
           tags: ["Microcontrôleurs", "RTOS", "IoT & protocoles sans fil"],
-          description: "Une formation qui m'a donné une base en systèmes embarqués, programmation, électronique, IoT et conception de solutions. Moyenne : 15.21/20.",
+          description: "Une formation qui m'a donné une base en systèmes embarqués, programmation, électronique, IoT et conception de solutions.",
           media: { alt: "Université d'Abomey-Calavi, IFRI-UAC", label: "Université / projet technique" },
         },
       ],
