@@ -28,7 +28,7 @@ export function ProjectExplorer({ lang, projects }: ProjectExplorerProps) {
   };
 
   const tabs: { key: FilterKey; label: string; dotClass: string }[] = [
-    { key: "all", label: projects.filters.all, dotClass: "bg-ink-700" },
+    { key: "all", label: projects.filters.all, dotClass: "bg-[#0B1B3F]" },
     { key: "ai", label: projects.filters.ai, dotClass: FAMILY_STYLES.ai.dot },
     { key: "iot", label: projects.filters.iot, dotClass: FAMILY_STYLES.iot.dot },
     { key: "dev", label: projects.filters.dev, dotClass: FAMILY_STYLES.dev.dot },
@@ -45,7 +45,7 @@ export function ProjectExplorer({ lang, projects }: ProjectExplorerProps) {
         <div
           role="tablist"
           aria-label={projects.title}
-          className="mb-8 flex flex-wrap items-center gap-2 border-b border-white/10 pb-5"
+          className="mb-8 flex flex-wrap items-center gap-2 border-b border-[#E2E8F0] pb-5"
         >
           {tabs.map((tab) => {
             const active = filter === tab.key;
@@ -58,23 +58,25 @@ export function ProjectExplorer({ lang, projects }: ProjectExplorerProps) {
                 aria-selected={active}
                 aria-controls="projects-tabpanel"
                 onClick={() => setFilter(tab.key)}
-                className={`relative inline-flex items-center gap-2 border px-3.5 py-2 font-mono text-xs transition-colors ${
+                className={`relative isolate inline-flex items-center gap-2 border px-3.5 py-2 font-mono text-xs transition-colors ${
                   active
-                    ? "border-signal/60 text-ink-900"
-                    : "border-white/10 bg-white/[0.02] text-ink-400 hover:border-white/25 hover:text-ink-700"
+                    ? "border-[#2563EB] font-semibold text-[#1D4ED8]"
+                    : "border-[#E2E8F0] bg-white text-[#64748B] hover:border-[#CBD5E1] hover:text-[#0B1B3F]"
                 }`}
               >
                 {active ? (
                   <motion.span
                     layoutId={reducedMotion ? undefined : "eng-filter-active"}
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 -z-10 bg-signal/15"
+                    className="absolute inset-0 -z-10 bg-[#DBEAFE]"
                     aria-hidden="true"
                   />
                 ) : null}
                 <span className={`h-1.5 w-1.5 rounded-full ${tab.dotClass}`} aria-hidden="true" />
                 <span>{tab.label}</span>
-                <span className="text-[11px] text-ink-400">({counts[tab.key]})</span>
+                <span className={`text-[11px] ${active ? "text-[#1D4ED8]" : "text-[#64748B]"}`}>
+                  ({counts[tab.key]})
+                </span>
               </button>
             );
           })}

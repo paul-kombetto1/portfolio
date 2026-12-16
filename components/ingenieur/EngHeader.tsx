@@ -68,8 +68,8 @@ export function EngHeader({ lang, nav }: EngHeaderProps) {
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
           scrolled || menuOpen
-            ? "border-b border-white/10 bg-paper/85 backdrop-blur-md"
-            : "border-b border-transparent bg-paper/35 backdrop-blur-sm"
+            ? "border-b border-[#E2E8F0] bg-white/80 backdrop-blur-md"
+            : "border-b border-transparent bg-white/65 backdrop-blur-sm"
         }`}
       >
         <div className="mx-auto flex h-16 max-w-content items-center justify-between gap-4 px-4 sm:px-8 lg:px-12">
@@ -83,9 +83,12 @@ export function EngHeader({ lang, nav }: EngHeaderProps) {
                 window.history.replaceState(null, "", `#top`);
               }
             }}
-            className="group inline-flex shrink-0 items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-ink-900 sm:text-sm"
+            className="group inline-flex shrink-0 items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0B1B3F] sm:text-sm"
           >
-            <span className="h-2 w-2 rounded-full bg-signal transition-transform group-hover:scale-125" aria-hidden="true" />
+            <span
+              className="h-2 w-2 rounded-full bg-[#2563EB] transition-transform group-hover:scale-125"
+              aria-hidden="true"
+            />
             <span>{nav.brand}</span>
           </Link>
 
@@ -95,7 +98,7 @@ export function EngHeader({ lang, nav }: EngHeaderProps) {
                 key={link.href}
                 href={`/ingenieur/${lang}/${link.href}`}
                 onClick={(e) => handleAnchorClick(e, link.href)}
-                className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-500 transition-colors hover:text-signal"
+                className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#475569] transition-colors hover:text-[#2563EB]"
               >
                 {link.label}
               </Link>
@@ -106,7 +109,7 @@ export function EngHeader({ lang, nav }: EngHeaderProps) {
             <div
               role="group"
               aria-label={nav.langLabel}
-              className="inline-flex items-center border border-white/15 bg-white/[0.03] p-0.5 font-mono text-[11px]"
+              className="inline-flex items-center border border-[#CBD5E1] bg-[#F5F8FF] p-0.5 font-mono text-[11px]"
             >
               {ENG_LANGS.map((target) => {
                 const active = target === lang;
@@ -116,7 +119,9 @@ export function EngHeader({ lang, nav }: EngHeaderProps) {
                     href={switchLangPath(pathname, target)}
                     aria-current={active ? "page" : undefined}
                     className={`px-2 py-1 uppercase transition-colors ${
-                      active ? "bg-signal text-paper font-semibold" : "text-ink-400 hover:text-ink-900"
+                      active
+                        ? "bg-[#2563EB] font-semibold text-white"
+                        : "text-[#475569] hover:text-[#0B1B3F]"
                     }`}
                   >
                     {target}
@@ -129,7 +134,7 @@ export function EngHeader({ lang, nav }: EngHeaderProps) {
               href={asset("/media/documents/cv.pdf")}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 border border-signal/40 bg-signal/10 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-signal-soft transition-colors hover:border-signal hover:bg-signal/20"
+              className="inline-flex items-center gap-1.5 border border-[#2563EB] bg-white px-3.5 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#2563EB] transition-colors hover:bg-[#2563EB] hover:text-white"
             >
               <span>{nav.cvLabel}</span>
               <Download size={13} aria-hidden="true" />
@@ -142,7 +147,7 @@ export function EngHeader({ lang, nav }: EngHeaderProps) {
             aria-expanded={menuOpen}
             aria-controls="eng-mobile-menu"
             aria-label={menuOpen ? nav.closeLabel : nav.menuLabel}
-            className="inline-flex items-center gap-2 border border-white/15 bg-white/[0.04] px-3 py-1.5 font-mono text-xs uppercase tracking-[0.14em] text-ink-900 lg:hidden"
+            className="inline-flex items-center gap-2 border border-[#CBD5E1] bg-white px-3 py-1.5 font-mono text-xs uppercase tracking-[0.14em] text-[#0B1B3F] transition-colors hover:border-[#2563EB] lg:hidden"
           >
             <span>{menuOpen ? nav.closeLabel : nav.menuLabel}</span>
             {menuOpen ? <X size={16} aria-hidden="true" /> : <Menu size={16} aria-hidden="true" />}
@@ -156,7 +161,7 @@ export function EngHeader({ lang, nav }: EngHeaderProps) {
           role="dialog"
           aria-modal="true"
           aria-label={nav.menuLabel}
-          className="fixed inset-0 z-40 flex flex-col justify-between bg-paper/95 px-6 pb-10 pt-24 backdrop-blur-xl lg:hidden"
+          className="fixed inset-0 z-40 flex flex-col justify-between bg-white px-6 pb-10 pt-24 lg:hidden"
         >
           <nav className="flex flex-col gap-4">
             {nav.links.map((link, idx) => (
@@ -164,20 +169,24 @@ export function EngHeader({ lang, nav }: EngHeaderProps) {
                 key={link.href}
                 href={`/ingenieur/${lang}/${link.href}`}
                 onClick={(e) => handleAnchorClick(e, link.href)}
-                className="group flex items-baseline gap-4 border-b border-white/[0.07] pb-3"
+                className="group flex items-baseline gap-4 border-b border-[#E2E8F0] pb-3"
               >
-                <span className="font-mono text-xs text-signal">
+                <span className="font-mono text-xs text-[#2563EB]">
                   {String(idx + 1).padStart(2, "0")}
                 </span>
-                <span className="font-display text-3xl font-bold tracking-[-0.03em] text-ink-900 transition-colors group-hover:text-signal">
+                <span className="font-display text-3xl font-bold tracking-[-0.03em] text-[#0B1B3F] transition-colors group-hover:text-[#2563EB]">
                   {link.label}
                 </span>
               </Link>
             ))}
           </nav>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
-            <div role="group" aria-label={nav.langLabel} className="inline-flex border border-white/15 bg-white/[0.03] p-1 font-mono text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E2E8F0] pt-6">
+            <div
+              role="group"
+              aria-label={nav.langLabel}
+              className="inline-flex border border-[#CBD5E1] bg-[#F5F8FF] p-1 font-mono text-xs"
+            >
               {ENG_LANGS.map((target) => {
                 const active = target === lang;
                 return (
@@ -187,7 +196,9 @@ export function EngHeader({ lang, nav }: EngHeaderProps) {
                     onClick={() => setMenuOpen(false)}
                     aria-current={active ? "page" : undefined}
                     className={`px-3 py-1.5 uppercase transition-colors ${
-                      active ? "bg-signal font-semibold text-paper" : "text-ink-400 hover:text-ink-900"
+                      active
+                        ? "bg-[#2563EB] font-semibold text-white"
+                        : "text-[#475569] hover:text-[#0B1B3F]"
                     }`}
                   >
                     {target}
@@ -201,7 +212,7 @@ export function EngHeader({ lang, nav }: EngHeaderProps) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMenuOpen(false)}
-              className="inline-flex items-center gap-2 border border-signal/40 bg-signal/15 px-5 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-signal-soft"
+              className="inline-flex items-center gap-2 border border-[#2563EB] bg-white px-5 py-2.5 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#2563EB] transition-colors hover:bg-[#2563EB] hover:text-white"
             >
               <span>{nav.cvLabel}</span>
               <Download size={14} aria-hidden="true" />

@@ -72,22 +72,24 @@ export default function ProjectDetailPage({
         {/* Mono breadcrumb */}
         <div
           data-reveal
-          className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4 font-mono text-xs uppercase tracking-[0.14em]"
+          className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-4 font-mono text-xs uppercase tracking-[0.14em]"
         >
           <Link
             href={`/ingenieur/${params.lang}/#projets`}
-            className="inline-flex items-center gap-2 text-ink-500 transition-colors hover:text-signal"
+            className="inline-flex items-center gap-2 text-[#475569] transition-colors hover:text-[#2563EB]"
           >
             <ArrowLeft size={14} aria-hidden="true" />
             <span>{backLabel}</span>
           </Link>
-          <span className={style.text}>REF {refCode}</span>
+          <span className={`font-medium ${style.text}`}>REF {refCode}</span>
         </div>
 
         {/* Header */}
         <header className="mt-8">
           <div className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.14em]">
-            <span className={`border px-2.5 py-1 ${style.badge}`}>{familyLabels[project.family]}</span>
+            <span className={`border px-2.5 py-1 font-medium ${style.badge}`}>
+              {familyLabels[project.family]}
+            </span>
             {project.badge ? (
               <span className={`border px-2.5 py-1 font-medium ${style.badge}`}>{project.badge}</span>
             ) : null}
@@ -95,7 +97,7 @@ export default function ProjectDetailPage({
 
           <h1
             data-split
-            className="mt-5 font-display text-3xl font-bold leading-[1.02] tracking-[-0.035em] text-ink-900 sm:text-5xl lg:text-6xl text-balance"
+            className="mt-5 font-display text-3xl font-bold leading-[1.02] tracking-[-0.035em] text-[#0B1B3F] sm:text-5xl lg:text-6xl text-balance"
           >
             {project.title}
           </h1>
@@ -103,7 +105,7 @@ export default function ProjectDetailPage({
           <p
             data-reveal
             data-reveal-delay="0.1"
-            className="mt-4 max-w-3xl text-balance text-lg leading-relaxed text-ink-600 sm:text-xl"
+            className="mt-4 max-w-3xl text-balance text-lg leading-relaxed text-[#334155] sm:text-xl"
           >
             {project.tagline}
           </p>
@@ -112,14 +114,14 @@ export default function ProjectDetailPage({
             <dl
               data-reveal
               data-reveal-delay="0.15"
-              className="mt-8 grid grid-cols-1 gap-px border border-white/10 bg-white/10 sm:grid-cols-3"
+              className="mt-8 grid grid-cols-1 gap-px border border-[#E2E8F0] bg-[#E2E8F0] shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(30,64,175,0.15)] sm:grid-cols-3"
             >
               {metaFields.map((meta) => (
-                <div key={meta.label} className="bg-paper/90 p-4">
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-400">
+                <div key={meta.label} className="bg-white p-4">
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#64748B]">
                     {meta.label}
                   </dt>
-                  <dd className="mt-1.5 text-sm font-medium text-ink-900">{meta.value}</dd>
+                  <dd className="mt-1.5 text-sm font-medium text-[#0B1B3F]">{meta.value}</dd>
                 </div>
               ))}
             </dl>
@@ -141,7 +143,7 @@ export default function ProjectDetailPage({
         {/* System block diagram */}
         {project.flow && project.flow.length > 0 ? (
           <section data-reveal className="mt-14 sm:mt-16">
-            <h2 className="mb-5 font-mono text-xs uppercase tracking-[0.18em] text-ink-400">
+            <h2 className="mb-5 font-mono text-xs uppercase tracking-[0.18em] text-[#64748B]">
               <span className={style.text} aria-hidden="true">
                 {"// "}
               </span>
@@ -155,33 +157,44 @@ export default function ProjectDetailPage({
         <section className="mt-14 grid grid-cols-1 gap-8 sm:mt-16 lg:grid-cols-12">
           <div className={`space-y-6 ${hasRightNarrative ? "lg:col-span-6" : "lg:col-span-12"}`}>
             {project.problem ? (
-              <div data-reveal className="glass relative p-6">
+              <div
+                data-reveal
+                className="relative border border-[#E2E8F0] bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(30,64,175,0.15)]"
+              >
                 <CornerBrackets tone="neutral" size="sm" />
-                <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-ink-400">{sheet.problem}</h2>
-                <p className="mt-3 text-base leading-relaxed text-ink-600">{project.problem}</p>
+                <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-[#64748B]">
+                  {sheet.problem}
+                </h2>
+                <p className="mt-3 text-base leading-relaxed text-[#334155]">{project.problem}</p>
               </div>
             ) : null}
 
-            <div data-reveal className="glass relative p-6">
+            <div
+              data-reveal
+              className="relative border border-[#E2E8F0] bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(30,64,175,0.15)]"
+            >
               <CornerBrackets tone={project.family} size="sm" />
-              <h2 className={`font-mono text-xs uppercase tracking-[0.18em] ${style.text}`}>
+              <h2 className={`font-mono text-xs font-medium uppercase tracking-[0.18em] ${style.text}`}>
                 {sheet.solution}
               </h2>
-              <p className="mt-3 text-base leading-relaxed text-ink-700">{project.solution}</p>
+              <p className="mt-3 text-base leading-relaxed text-[#334155]">{project.solution}</p>
             </div>
           </div>
 
           {hasRightNarrative ? (
             <div className="space-y-6 lg:col-span-6">
               {project.contributions && project.contributions.length > 0 ? (
-                <div data-reveal className="glass relative p-6">
+                <div
+                  data-reveal
+                  className="relative border border-[#E2E8F0] bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(30,64,175,0.15)]"
+                >
                   <CornerBrackets tone="neutral" size="sm" />
-                  <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-ink-400">
+                  <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-[#64748B]">
                     {sheet.contributions}
                   </h2>
                   <ol className="mt-4 space-y-3">
                     {project.contributions.map((step, idx) => (
-                      <li key={step} className="flex items-start gap-3 text-sm leading-relaxed text-ink-700 sm:text-base">
+                      <li key={step} className="flex items-start gap-3 text-sm leading-relaxed text-[#334155] sm:text-base">
                         <span className={`mt-0.5 font-mono text-xs font-medium ${style.text}`}>
                           {String(idx + 1).padStart(2, "0")}
                         </span>
@@ -193,12 +206,15 @@ export default function ProjectDetailPage({
               ) : null}
 
               {project.outcome ? (
-                <div data-reveal className={`glass relative border p-6 ${style.border}`}>
+                <div
+                  data-reveal
+                  className={`relative border bg-[#F5F8FF] p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(30,64,175,0.15)] ${style.border}`}
+                >
                   <CornerBrackets tone={project.family} size="md" />
-                  <h2 className={`font-mono text-xs uppercase tracking-[0.18em] ${style.text}`}>
+                  <h2 className={`font-mono text-xs font-medium uppercase tracking-[0.18em] ${style.text}`}>
                     {sheet.outcome}
                   </h2>
-                  <p className="mt-3 font-display text-lg font-semibold leading-snug text-ink-900 sm:text-xl">
+                  <p className="mt-3 font-display text-lg font-semibold leading-snug text-[#0B1B3F] sm:text-xl">
                     {project.outcome}
                   </p>
                 </div>
@@ -210,7 +226,7 @@ export default function ProjectDetailPage({
         {/* Technologies */}
         {project.stack && project.stack.length > 0 ? (
           <section data-reveal className="mt-14 sm:mt-16">
-            <h2 className="mb-4 font-mono text-xs uppercase tracking-[0.18em] text-ink-400">
+            <h2 className="mb-4 font-mono text-xs uppercase tracking-[0.18em] text-[#64748B]">
               <span className={style.text} aria-hidden="true">
                 {"// "}
               </span>
@@ -220,7 +236,7 @@ export default function ProjectDetailPage({
               {project.stack.map((tech) => (
                 <li
                   key={tech}
-                  className={`border bg-white/[0.03] px-3.5 py-2 font-mono text-xs text-ink-800 ${style.border}`}
+                  className={`border bg-[#F5F8FF] px-3.5 py-2 font-mono text-xs text-[#0B1B3F] ${style.border}`}
                 >
                   {tech}
                 </li>
@@ -232,7 +248,7 @@ export default function ProjectDetailPage({
         {/* Gallery */}
         {project.gallery.length > 0 ? (
           <section data-reveal className="mt-14 sm:mt-16">
-            <h2 className="mb-5 font-mono text-xs uppercase tracking-[0.18em] text-ink-400">
+            <h2 className="mb-5 font-mono text-xs uppercase tracking-[0.18em] text-[#64748B]">
               <span className={style.text} aria-hidden="true">
                 {"// "}
               </span>
@@ -256,7 +272,7 @@ export default function ProjectDetailPage({
         {/* Demo video */}
         {project.video ? (
           <section data-reveal className="mt-14 sm:mt-16">
-            <h2 className="mb-5 font-mono text-xs uppercase tracking-[0.18em] text-ink-400">
+            <h2 className="mb-5 font-mono text-xs uppercase tracking-[0.18em] text-[#64748B]">
               <span className={style.text} aria-hidden="true">
                 {"// "}
               </span>
@@ -276,11 +292,11 @@ export default function ProjectDetailPage({
         {/* Bottom navigation: next project + back to list */}
         <nav
           aria-label={nextLabel}
-          className="mt-16 flex flex-col justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center"
+          className="mt-16 flex flex-col justify-between gap-4 border-t border-[#E2E8F0] pt-8 sm:flex-row sm:items-center"
         >
           <Link
             href={`/ingenieur/${params.lang}/#projets`}
-            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-ink-500 transition-colors hover:text-signal"
+            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#475569] transition-colors hover:text-[#2563EB]"
           >
             <ArrowLeft size={14} aria-hidden="true" />
             <span>{backLabel}</span>
@@ -288,14 +304,14 @@ export default function ProjectDetailPage({
 
           <Link
             href={`/ingenieur/${params.lang}/projets/${nextProject.slug}/`}
-            className={`group glass relative flex items-center justify-between gap-4 border p-4 transition-all hover:-translate-y-0.5 sm:min-w-[320px] ${FAMILY_STYLES[nextProject.family].hoverBorder}`}
+            className={`group relative flex items-center justify-between gap-4 border border-[#E2E8F0] bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(30,64,175,0.15)] transition-all hover:-translate-y-0.5 sm:min-w-[320px] ${FAMILY_STYLES[nextProject.family].hoverBorder}`}
           >
             <CornerBrackets tone={nextProject.family} size="sm" />
             <div className="min-w-0">
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-400">
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#64748B]">
                 {nextLabel} · {nextRefCode}
               </p>
-              <p className="mt-1 truncate font-display text-base font-bold text-ink-900">
+              <p className="mt-1 truncate font-display text-base font-bold text-[#0B1B3F]">
                 {nextProject.title}
               </p>
             </div>

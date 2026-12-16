@@ -17,37 +17,40 @@ export function EducationSection({ education, placeholderText }: EducationSectio
         <SectionHead num="04" label={education.label} title={education.title} />
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div data-reveal className="glass relative p-6 sm:p-8 lg:col-span-7">
+          <div
+            data-reveal
+            className="relative border border-[#E2E8F0] bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(30,64,175,0.15)] sm:p-8 lg:col-span-7"
+          >
             <CornerBrackets tone="iot" size="md" />
 
             <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.14em]">
-              <span className="text-signal">{degree.period}</span>
-              <span className="text-ink-400">DEG-01</span>
+              <span className="font-medium text-[#2563EB]">{degree.period}</span>
+              <span className="text-[#64748B]">DEG-01</span>
             </div>
 
-            <h3 className="mt-3 font-display text-2xl font-bold tracking-[-0.03em] text-ink-900 sm:text-3xl">
+            <h3 className="mt-3 font-display text-2xl font-bold tracking-[-0.03em] text-[#0B1B3F] sm:text-3xl">
               {degree.title}
             </h3>
-            <p className="mt-1.5 font-mono text-xs uppercase tracking-[0.1em] text-ink-400">{degree.school}</p>
+            <p className="mt-1.5 font-mono text-xs uppercase tracking-[0.1em] text-[#64748B]">{degree.school}</p>
 
-            <ul className="mt-5 space-y-2 text-sm text-ink-700 sm:text-base">
+            <ul className="mt-5 space-y-2 text-sm text-[#334155] sm:text-base">
               {degree.details.map((detail) => (
                 <li key={detail} className="flex items-start gap-2.5">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-signal" aria-hidden="true" />
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#2563EB]" aria-hidden="true" />
                   <span>{detail}</span>
                 </li>
               ))}
             </ul>
 
             <div className="mt-6">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-400">
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#64748B]">
                 {degree.coursesTitle}
               </p>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {degree.courses.map((course) => (
                   <li
                     key={course}
-                    className="border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs font-medium text-ink-700"
+                    className="border border-[#E2E8F0] bg-[#F5F8FF] px-2.5 py-1 text-xs font-medium text-[#334155]"
                   >
                     {course}
                   </li>
@@ -66,26 +69,32 @@ export function EducationSection({ education, placeholderText }: EducationSectio
             </div>
           </div>
 
-          <div data-reveal data-reveal-delay="0.1" className="glass relative flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
+          <div
+            data-reveal
+            data-reveal-delay="0.1"
+            className="relative flex flex-col justify-between border border-[#E2E8F0] bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(30,64,175,0.15)] sm:p-8 lg:col-span-5"
+          >
             <CornerBrackets tone="neutral" size="sm" />
 
             <div>
-              <div className="flex items-center justify-between border-b border-white/10 pb-3 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-400">
+              <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3 font-mono text-[11px] uppercase tracking-[0.16em] text-[#64748B]">
                 <span>{certsTitle}</span>
-                <span className="text-signal">{String(certs.length).padStart(2, "0")} CERT</span>
+                <span className="font-medium text-[#2563EB]">
+                  {String(certs.length).padStart(2, "0")} CERT
+                </span>
               </div>
 
-              <ol className="mt-4 divide-y divide-white/[0.08]">
+              <ol className="mt-4 divide-y divide-[#E2E8F0]">
                 {certs.map((cert, idx) => (
                   <li key={`${cert.title}-${cert.year}`} className="py-4 first:pt-2 last:pb-0">
                     <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em]">
-                      <span className="text-signal">CERT-0{idx + 1}</span>
-                      <span className="text-ink-400">{cert.year}</span>
+                      <span className="font-medium text-[#2563EB]">CERT-0{idx + 1}</span>
+                      <span className="text-[#64748B]">{cert.year}</span>
                     </div>
-                    <h4 className="mt-1.5 font-display text-base font-semibold leading-snug text-ink-900 sm:text-lg">
+                    <h4 className="mt-1.5 font-display text-base font-semibold leading-snug text-[#0B1B3F] sm:text-lg">
                       {cert.title}
                     </h4>
-                    <p className="mt-1 font-mono text-xs text-ink-500">{cert.issuer}</p>
+                    <p className="mt-1 font-mono text-xs text-[#64748B]">{cert.issuer}</p>
                   </li>
                 ))}
               </ol>

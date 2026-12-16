@@ -1,27 +1,87 @@
-/* Technical blueprint / datasheet aesthetic for /ingenieur/[lang]/ */
+/* Technical blueprint / datasheet aesthetic for /ingenieur/[lang]/ (light theme) */
+
+body:has(.eng-light) {
+  background: #fff;
+  color: #334155;
+}
+
+.eng-light ::selection {
+  background-color: #dbeafe;
+  color: #0b1b3f;
+}
 
 .eng-grid-overlay {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, rgba(37, 99, 235, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.06) 1px, transparent 1px);
   background-size: 32px 32px;
   mask-image: radial-gradient(ellipse 88% 82% at 50% 42%, #000 45%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 88% 82% at 50% 42%, #000 45%, transparent 100%);
 }
 
-.eng-placeholder-bg {
-  background-color: #090b10;
+.eng-grid-overlay-dark {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.eng-placeholder-bg {
+  background-color: #f5f8ff;
+  background-image:
+    linear-gradient(to right, rgba(37, 99, 235, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.07) 1px, transparent 1px),
     repeating-linear-gradient(
       -45deg,
-      rgba(255, 255, 255, 0.018) 0px,
-      rgba(255, 255, 255, 0.018) 1px,
+      rgba(37, 99, 235, 0.04) 0px,
+      rgba(37, 99, 235, 0.04) 1px,
       transparent 1px,
       transparent 14px
     );
   background-size: 24px 24px, 24px 24px, auto;
+}
+
+.eng-placeholder-bg-dark {
+  background-color: rgba(11, 27, 63, 0.42);
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.035) 0px,
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px,
+      transparent 14px
+    );
+  background-size: 24px 24px, 24px 24px, auto;
+}
+
+@keyframes engPulseDot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(37, 99, 235, 0);
+  }
+}
+
+@keyframes engPulseDotLight {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(147, 197, 253, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(147, 197, 253, 0);
+  }
+}
+
+.eng-pulse-dot {
+  animation: engPulseDot 2s ease-in-out infinite;
+}
+
+.eng-pulse-dot-light {
+  animation: engPulseDotLight 2s ease-in-out infinite;
 }
 
 @keyframes engFlowDash {
@@ -39,7 +99,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .eng-flow-line {
+  .eng-flow-line,
+  .eng-pulse-dot,
+  .eng-pulse-dot-light {
     animation: none;
   }
 }

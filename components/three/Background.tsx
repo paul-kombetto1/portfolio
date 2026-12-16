@@ -7,7 +7,9 @@ const ParticleField = dynamic(() => import("@/components/three/ParticleField").t
   ssr: false,
 });
 
-export function Background() {
+/** `light`: blue particles on white, without the dark vignette and glows. */
+export function Background({ light = false }: { light?: boolean }) {
+  if (light) return <ParticleField light colorA="#60A5FA" colorB="#1D4ED8" />;
   return (
     <>
       <ParticleField />
