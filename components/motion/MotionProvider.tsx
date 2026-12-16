@@ -14,6 +14,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
  *   data-split             headline split into words that slide up
  *   data-scrub             paragraph whose words light up as you scroll through it
  *   data-count="15.21"     number that counts up (keeps decimals and the comma of the text)
+ *   data-count-group=" "   with data-count: thousands separator for whole numbers ("1 153")
  *   data-parallax="0.15"   element drifts vertically with scroll
  *
  * <html class="js-motion"> is set by an inline script so hidden states apply before paint;
@@ -201,6 +202,7 @@ export function MotionProvider() {
         const target = parseFloat(raw.replace(",", "."));
         const decimals = (raw.split(/[.,]/)[1] ?? "").length;
         const comma = raw.includes(",");
+        const group = el.dataset.countGroup;
         const obj = { v: 0 };
         el.textContent = "0";
         gsap.to(obj, {
@@ -210,7 +212,8 @@ export function MotionProvider() {
           scrollTrigger: { trigger: el, start: "top 90%", once: true },
           onUpdate: () => {
             const s = obj.v.toFixed(decimals);
-            el.textContent = comma ? s.replace(".", ",") : s;
+            if (group) el.textContent = s.replace(/\B(?=(\d{3})+(?!\d))/g, group);
+            else el.textContent = comma ? s.replace(".", ",") : s;
           },
         });
       });
