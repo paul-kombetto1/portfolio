@@ -4,7 +4,7 @@ const fr: EngDictionary = {
   meta: {
     title: "Paul KOMBETTO · Consultant-formateur en IA et transformation digitale",
     description:
-      "Portfolio de Paul KOMBETTO, consultant-formateur en IA et transformation digitale : intelligence artificielle, automatisation, IoT et développement, en quatorze projets.",
+      "Portfolio de Paul KOMBETTO, consultant-formateur en IA et transformation digitale : intelligence artificielle, automatisation, IoT et développement, en dix-huit projets.",
   },
   nav: {
     brand: "PK / consultant",
@@ -31,7 +31,7 @@ const fr: EngDictionary = {
     ctaContact: "Me contacter",
     stats: [
       { value: "3+", label: "ans d'expérience en IA" },
-      { value: "14", label: "projets en IA, IoT, automatisation et développement" },
+      { value: "18+", label: "projets en IA, IoT, automatisation et développement" },
       { value: "Top 10", label: "École d'Été sur l'IA (EEIA) 2024" },
       { value: "3e prix", label: "Benin Multimodal AI Hackathon 2024" },
     ],
@@ -43,12 +43,12 @@ const fr: EngDictionary = {
     label: "Projets",
     title: "Mes *projets*",
     countLabel: "projets, quatre domaines",
-    intro: "Quatorze projets répartis en quatre domaines. Chaque fiche présente le problème, la solution, mon rôle et les technologies.",
+    intro: "Une sélection de dix-huit projets répartis en quatre domaines. Chaque fiche présente le problème, la solution, mon rôle et les technologies.",
     groups: [
       { family: "ai", title: "Intelligence artificielle", intro: "Vision par ordinateur, traitement de la langue et analyse de données, appliqués à des besoins concrets." },
       { family: "auto", title: "Automatisation IA", intro: "Des processus d'entreprise qui tournent seuls, avec Zapier, Make et Claude." },
       { family: "iot", title: "IoT & systèmes embarqués", intro: "Des capteurs, des microcontrôleurs et des systèmes qui agissent sur le terrain." },
-      { family: "dev", title: "Développement web", intro: "Des applications pour organiser, informer et financer." },
+      { family: "dev", title: "Développement web", intro: "Des sites et des applications pour présenter, apprendre, organiser et financer." },
     ],
     familyLabels: { ai: "Intelligence artificielle", iot: "IoT & embarqué", dev: "Développement web", auto: "Automatisation IA" },
     openLabel: "Voir le projet",
@@ -252,6 +252,59 @@ const fr: EngDictionary = {
 
       /* ---------------- Développement ---------------- */
       {
+        slug: "site-kiriwi",
+        family: "dev",
+        title: "Site de l'agence Kiriwi",
+        tagline: "Le site bilingue d'une agence d'automatisation et d'agents IA.",
+        setting: "Kiriwi · automatisation et agents IA",
+        year: "2026",
+        role: "Conception et réalisation du site",
+        problem:
+          "L'automatisation et les agents IA restent abstraits pour beaucoup d'entreprises. Le site devait montrer à quoi ils servent, métier par métier, et donner envie de prendre rendez-vous.",
+        solution:
+          "Un site en français et en anglais, avec des schémas animés, une démonstration, un explorateur par métier et des fiches qui expliquent chaque système. Un petit assistant répond aux questions, et un formulaire de six champs permet de réserver un diagnostic.",
+        contributions: [
+          "Structure des pages et parcours du visiteur jusqu'à la réservation",
+          "Schémas animés et explorateur sur six métiers",
+          "Assistant de questions-réponses, à partir de réponses écrites à l'avance",
+          "Version anglaise complète",
+        ],
+        stack: ["HTML / CSS", "JavaScript", "Site bilingue", "GitHub Pages"],
+        outcome: "Le site est en ligne en français et en anglais.",
+        cover: { src: "/media/ingenieur/projets/kiriwi-accueil.jpg", alt: "Page d'accueil du site Kiriwi", label: "L'accueil" },
+        gallery: [
+          { src: "/media/ingenieur/projets/kiriwi-systemes.jpg", alt: "Page qui présente les systèmes construits", label: "Les systèmes" },
+          { src: "/media/ingenieur/projets/kiriwi-diagnostic.jpg", alt: "Formulaire de réservation d'un diagnostic", label: "La réservation" },
+        ],
+      },
+      {
+        slug: "simulateur-examen",
+        family: "dev",
+        title: "Plateforme de préparation à un examen",
+        tagline: "Apprendre, s'entraîner et passer des examens blancs en conditions réelles.",
+        setting: "Projet personnel",
+        year: "2026",
+        role: "Conception et réalisation",
+        problem:
+          "Relire un cours ne suffit pas pour réussir un examen chronométré. Il faut s'entraîner au bon rythme, comprendre ses erreurs et y revenir au bon moment.",
+        solution:
+          "Deux applications web complémentaires. La première fait apprendre le cours en leçons courtes, avec des exercices interactifs. La seconde simule l'examen : 40 questions, un chronomètre, puis une correction détaillée qui renvoie aux notions à revoir.",
+        contributions: [
+          "27 leçons en 5 parties, avec exercices et quiz récapitulatifs",
+          "20 simulations de 40 questions, plus un mode qui crée de nouvelles questions à chaque lancement",
+          "Correction expliquée et score par matière",
+          "Révision espacée : les erreurs reviennent après un, deux, puis quatre jours",
+        ],
+        stack: ["JavaScript", "HTML / CSS", "Révision espacée", "GitHub Pages"],
+        flow: ["Leçons", "Exercices", "Examen blanc", "Correction", "Révision des erreurs"],
+        outcome: "Une préparation complète, du cours à l'examen blanc, utilisable dans le navigateur sans créer de compte.",
+        cover: { src: "/media/ingenieur/projets/examen-question.jpg", alt: "Une question de l'examen blanc avec le chronomètre et la grille de progression", label: "L'examen blanc" },
+        gallery: [
+          { src: "/media/ingenieur/projets/examen-resultats.jpg", alt: "Exemple de résultat avec le score par matière et les notions à revoir", label: "Un exemple de résultat" },
+          { src: "/media/ingenieur/projets/examen-lecons.jpg", alt: "Liste des parties du cours avec la progression", label: "Les leçons" },
+        ],
+      },
+      {
         slug: "emplois-du-temps-ifri",
         family: "dev",
         title: "Gestion des emplois du temps de l'IFRI",
@@ -287,6 +340,57 @@ const fr: EngDictionary = {
         gallery: [
           { src: "/media/ingenieur/projets/eco-detection.jpg", alt: "Problèmes détectés par l'IA sur les réseaux sociaux", label: "La détection par l'IA", illustration: true },
           { src: "/media/ingenieur/projets/eco-projet.jpg", alt: "Fiche d'un projet en cours de financement", label: "Une fiche projet", illustration: true },
+        ],
+      },
+      {
+        slug: "portfolio-bilingue",
+        family: "dev",
+        title: "Ce portfolio, en français et en anglais",
+        tagline: "Le site que vous êtes en train de visiter.",
+        setting: "Projet personnel",
+        year: "2026",
+        role: "Conception et réalisation",
+        problem:
+          "Présenter des projets très différents, de l'IA à l'IoT, à des personnes qui n'ont que quelques minutes et pas toujours un profil technique.",
+        solution:
+          "Un site qui range les projets en quatre domaines et donne à chacun une fiche construite sur le même plan : le problème, la solution, mon rôle et le résultat. Il existe en deux langues et s'adapte au téléphone.",
+        contributions: [
+          "Architecture du contenu et identité visuelle",
+          "Une fiche par projet, générée à partir d'un contenu structuré",
+          "Versions française et anglaise",
+          "Mise en ligne automatique à chaque modification",
+        ],
+        stack: ["Next.js", "TypeScript", "Tailwind CSS", "GSAP", "GitHub Actions"],
+        flow: ["Contenu FR et EN", "Next.js", "Pages statiques", "GitHub Actions", "En ligne"],
+        outcome: "Un site rapide, facile à mettre à jour et disponible en deux langues.",
+        cover: { src: "/media/ingenieur/projets/portfolio-accueil.jpg", alt: "Page d'accueil du portfolio", label: "L'accueil" },
+        gallery: [
+          { src: "/media/ingenieur/projets/portfolio-projets.jpg", alt: "Section des projets rangés par domaine", label: "Les projets par domaine" },
+          { src: "/media/ingenieur/projets/portfolio-mobile.jpg", alt: "Le portfolio sur téléphone", label: "Sur téléphone" },
+        ],
+      },
+      {
+        slug: "site-narratif-anniversaire",
+        family: "dev",
+        title: "Site narratif pour un anniversaire",
+        tagline: "Un cadeau numérique : une histoire à parcourir, en images et en musique.",
+        setting: "Projet privé",
+        role: "Conception et réalisation",
+        problem:
+          "Offrir un message d'anniversaire plus marquant qu'une carte ou qu'un simple texto.",
+        solution:
+          "Une petite expérience web qui se découvre au défilement, comme une histoire en plusieurs scènes, avec des animations, de la musique et des gestes à faire à l'écran. Le contenu reste privé : les images de cette page sont des illustrations.",
+        contributions: [
+          "Découpage du récit en scènes",
+          "Animations liées au défilement et interactions tactiles",
+          "Musique synchronisée avec le parcours",
+          "Conception pensée d'abord pour le téléphone",
+        ],
+        stack: ["HTML / CSS", "JavaScript", "Animation", "Audio"],
+        outcome: "Une expérience personnelle, offerte sous la forme d'un simple lien.",
+        cover: { src: "/media/ingenieur/projets/celebration-scene.jpg", alt: "Illustration d'une scène étoilée avec une enveloppe et un lecteur de musique", label: "Une scène du récit", illustration: true },
+        gallery: [
+          { src: "/media/ingenieur/projets/celebration-mobile.jpg", alt: "Illustration de trois scènes sur téléphone", label: "Le récit sur téléphone", illustration: true },
         ],
       },
       /* ---------------- Automatisation IA ---------------- */

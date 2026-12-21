@@ -4,7 +4,7 @@ const en: EngDictionary = {
   meta: {
     title: "Paul KOMBETTO · AI & Digital Transformation Consultant and Trainer",
     description:
-      "Portfolio of Paul KOMBETTO, AI and digital transformation consultant and trainer: artificial intelligence, automation, IoT and software, in fourteen projects.",
+      "Portfolio of Paul KOMBETTO, AI and digital transformation consultant and trainer: artificial intelligence, automation, IoT and software, in eighteen projects.",
   },
   nav: {
     brand: "PK / consultant",
@@ -31,7 +31,7 @@ const en: EngDictionary = {
     ctaContact: "Contact me",
     stats: [
       { value: "3+", label: "years of experience in AI" },
-      { value: "14", label: "projects in AI, IoT, automation and software" },
+      { value: "18+", label: "projects in AI, IoT, automation and software" },
       { value: "Top 10", label: "AI Summer School (EEIA) 2024" },
       { value: "3rd prize", label: "Benin Multimodal AI Hackathon 2024" },
     ],
@@ -43,12 +43,12 @@ const en: EngDictionary = {
     label: "Projects",
     title: "My *projects*",
     countLabel: "projects, four fields",
-    intro: "Fourteen projects across four areas. Each page covers the problem, the solution, my role and the technology.",
+    intro: "A selection of eighteen projects across four areas. Each page covers the problem, the solution, my role and the technology.",
     groups: [
       { family: "ai", title: "Artificial intelligence", intro: "Computer vision, language processing and data analysis applied to real needs." },
       { family: "auto", title: "AI automation", intro: "Business processes that run on their own, with Zapier, Make and Claude." },
       { family: "iot", title: "IoT & embedded systems", intro: "Sensors, microcontrollers and systems that act in the field." },
-      { family: "dev", title: "Web development", intro: "Applications to organise, inform and fund." },
+      { family: "dev", title: "Web development", intro: "Websites and applications to present, learn, organise and fund." },
     ],
     familyLabels: { ai: "Artificial intelligence", iot: "IoT & embedded", dev: "Web development", auto: "AI automation" },
     openLabel: "View project",
@@ -243,6 +243,59 @@ const en: EngDictionary = {
 
       /* ---------------- Software ---------------- */
       {
+        slug: "site-kiriwi",
+        family: "dev",
+        title: "Kiriwi agency website",
+        tagline: "The bilingual website of an automation and AI agent agency.",
+        setting: "Kiriwi · automation and AI agents",
+        year: "2026",
+        role: "Website design and build",
+        problem:
+          "Automation and AI agents remain abstract for many businesses. The site had to show what they are for, industry by industry, and encourage visitors to book a call.",
+        solution:
+          "A website in French and English with animated diagrams, a demo, an industry explorer and pages that explain each system. A small assistant answers questions, and a six-field form lets visitors book an assessment.",
+        contributions: [
+          "Page structure and visitor journey through to booking",
+          "Animated diagrams and an explorer covering six industries",
+          "Question-and-answer assistant based on pre-written answers",
+          "Complete English version",
+        ],
+        stack: ["HTML / CSS", "JavaScript", "Bilingual site", "GitHub Pages"],
+        outcome: "The site is live in French and English.",
+        cover: { src: "/media/ingenieur/projets/kiriwi-accueil-en.jpg", alt: "Kiriwi website home page", label: "The home page" },
+        gallery: [
+          { src: "/media/ingenieur/projets/kiriwi-systemes-en.jpg", alt: "Page presenting the systems built", label: "The systems" },
+          { src: "/media/ingenieur/projets/kiriwi-diagnostic-en.jpg", alt: "Form to book an assessment", label: "Booking" },
+        ],
+      },
+      {
+        slug: "simulateur-examen",
+        family: "dev",
+        title: "Exam preparation platform",
+        tagline: "Learn, practise and take mock exams under real conditions.",
+        setting: "Personal project",
+        year: "2026",
+        role: "Design and build",
+        problem:
+          "Rereading a course is not enough to pass a timed exam. You need to practise at the right pace, understand your mistakes and return to them at the right time.",
+        solution:
+          "Two complementary web apps. The first teaches the course in short lessons with interactive exercises. The second simulates the exam: 40 questions, a timer, then a detailed correction that points to the topics to review.",
+        contributions: [
+          "27 lessons in 5 parts, with exercises and recap quizzes",
+          "20 mock exams of 40 questions, plus a mode that creates new questions at every launch",
+          "Explained corrections and a score per subject",
+          "Spaced repetition: mistakes come back after one, two, then four days",
+        ],
+        stack: ["JavaScript", "HTML / CSS", "Spaced repetition", "GitHub Pages"],
+        flow: ["Lessons", "Exercises", "Mock exam", "Correction", "Review of mistakes"],
+        outcome: "Complete preparation, from the course to the mock exam, usable in the browser without an account.",
+        cover: { src: "/media/ingenieur/projets/examen-question.jpg", alt: "A mock exam question with the timer and progress grid", label: "The mock exam (French interface)" },
+        gallery: [
+          { src: "/media/ingenieur/projets/examen-resultats.jpg", alt: "Sample result with the score per subject and topics to review", label: "A sample result (French interface)" },
+          { src: "/media/ingenieur/projets/examen-lecons.jpg", alt: "List of course parts with progress", label: "The lessons (French interface)" },
+        ],
+      },
+      {
         slug: "emplois-du-temps-ifri",
         family: "dev",
         title: "IFRI timetable management",
@@ -273,6 +326,57 @@ const en: EngDictionary = {
         gallery: [
           { src: "/media/ingenieur/projets/eco-detection-en.jpg", alt: "Issues detected by the AI on social media", label: "AI detection", illustration: true },
           { src: "/media/ingenieur/projets/eco-projet-en.jpg", alt: "Page of a project being funded", label: "A project page", illustration: true },
+        ],
+      },
+      {
+        slug: "portfolio-bilingue",
+        family: "dev",
+        title: "This portfolio, in French and English",
+        tagline: "The website you are visiting right now.",
+        setting: "Personal project",
+        year: "2026",
+        role: "Design and build",
+        problem:
+          "Presenting very different projects, from AI to IoT, to people who only have a few minutes and may not have a technical background.",
+        solution:
+          "A site that sorts projects into four fields and gives each one a page built on the same outline: the problem, the solution, my role and the outcome. It comes in two languages and adapts to phones.",
+        contributions: [
+          "Content architecture and visual identity",
+          "One page per project, generated from structured content",
+          "French and English versions",
+          "Automatic publishing with every change",
+        ],
+        stack: ["Next.js", "TypeScript", "Tailwind CSS", "GSAP", "GitHub Actions"],
+        flow: ["FR and EN content", "Next.js", "Static pages", "GitHub Actions", "Live"],
+        outcome: "A fast site, easy to update and available in two languages.",
+        cover: { src: "/media/ingenieur/projets/portfolio-accueil-en.jpg", alt: "Portfolio home page", label: "The home page" },
+        gallery: [
+          { src: "/media/ingenieur/projets/portfolio-projets-en.jpg", alt: "Projects section sorted by field", label: "Projects by field" },
+          { src: "/media/ingenieur/projets/portfolio-mobile-en.jpg", alt: "The portfolio on a phone", label: "On a phone" },
+        ],
+      },
+      {
+        slug: "site-narratif-anniversaire",
+        family: "dev",
+        title: "Storytelling website for a birthday",
+        tagline: "A digital gift: a story to scroll through, with visuals and music.",
+        setting: "Private project",
+        role: "Design and build",
+        problem:
+          "Offering a birthday message more memorable than a card or a simple text.",
+        solution:
+          "A small web experience that unfolds as you scroll, like a story in several scenes, with animations, music and on-screen gestures. The content remains private: the images on this page are illustrations.",
+        contributions: [
+          "Breaking the story down into scenes",
+          "Scroll-driven animations and touch interactions",
+          "Music synchronised with the journey",
+          "Designed for phones first",
+        ],
+        stack: ["HTML / CSS", "JavaScript", "Animation", "Audio"],
+        outcome: "A personal experience, offered as a simple link.",
+        cover: { src: "/media/ingenieur/projets/celebration-scene.jpg", alt: "Illustration of a starry scene with an envelope and a music player", label: "A scene from the story", illustration: true },
+        gallery: [
+          { src: "/media/ingenieur/projets/celebration-mobile.jpg", alt: "Illustration of three scenes on phones", label: "The story on a phone", illustration: true },
         ],
       },
       /* ---------------- AI automation ---------------- */

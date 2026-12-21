@@ -14,7 +14,7 @@ function bentoGridClass(count: number): string {
   if (count === 5) return "grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-6 lg:gap-x-8 lg:gap-y-14";
   if (count === 3) return "grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-8";
   if (count === 4 || count === 2) return "grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-2 lg:gap-x-8 lg:gap-y-14";
-  return "grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8";
+  return "grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-14";
 }
 
 export function ProjectExplorer({ lang, projects }: ProjectExplorerProps) {
