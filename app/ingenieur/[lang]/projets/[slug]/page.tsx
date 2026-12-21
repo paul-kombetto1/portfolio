@@ -133,6 +133,7 @@ export default function ProjectDetailPage({
             ratio="16/10"
             placeholderText={sheet.placeholder}
             illustrationText={sheet.illustrationText}
+            framed
             rounded="3xl"
             priority
           />
@@ -276,6 +277,7 @@ export default function ProjectDetailPage({
                     ratio="16/10"
                     placeholderText={sheet.placeholder}
                     illustrationText={sheet.illustrationText}
+            framed
                     rounded="2xl"
                     className={isOddLast ? "md:col-span-2" : undefined}
                   />
@@ -301,6 +303,7 @@ export default function ProjectDetailPage({
               ratio="16/9"
               placeholderText={sheet.placeholder}
               illustrationText={sheet.illustrationText}
+            framed
               rounded="2xl"
               video
             />

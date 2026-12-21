@@ -12,7 +12,9 @@ export interface MediaFrameProps {
   video?: boolean;
   priority?: boolean;
   showCaption?: boolean;
-  rounded?: "2xl" | "3xl";
+  /** Visible blue outline, used for everything that belongs to a project. */
+  framed?: boolean;
+  rounded?: "none" | "2xl" | "3xl";
   className?: string;
 }
 
@@ -24,7 +26,8 @@ const RATIO_CLASSES: Record<MediaRatio, string> = {
   "4/5": "aspect-[4/5]",
 };
 
-const ROUNDED_CLASSES: Record<"2xl" | "3xl", string> = {
+const ROUNDED_CLASSES: Record<"none" | "2xl" | "3xl", string> = {
+  none: "",
   "2xl": "rounded-2xl",
   "3xl": "rounded-3xl",
 };
@@ -37,6 +40,7 @@ export function MediaFrame({
   video = false,
   priority = false,
   showCaption = true,
+  framed = false,
   rounded = "2xl",
   className = "",
 }: MediaFrameProps) {
@@ -46,7 +50,7 @@ export function MediaFrame({
   return (
     <figure className={`min-w-0 ${className}`}>
       <div
-        className={`group/frame relative w-full overflow-hidden ${radiusClass} border border-[#E6EBF2] bg-white ${RATIO_CLASSES[ratio]}`}
+        className={`group/frame relative w-full overflow-hidden ${radiusClass} ${framed ? "border-2 border-[#2563EB]/60" : rounded === "none" ? "" : "border border-[#E6EBF2]"} bg-white ${RATIO_CLASSES[ratio]}`}
       >
         {media.src ? (
           <>

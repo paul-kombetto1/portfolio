@@ -31,15 +31,16 @@ export function ProjectCard({
     <Link
       href={`/ingenieur/${lang}/projets/${project.slug}/`}
       aria-label={`${project.title} — ${openLabel}`}
-      className="group flex h-full flex-col rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]"
+      className="group flex h-full flex-col overflow-hidden rounded-3xl border-2 border-[#2563EB]/60 bg-white shadow-[0_12px_32px_-20px_rgba(37,99,235,0.35)] transition-[border-color,box-shadow] duration-300 hover:border-[#2563EB] hover:shadow-[0_28px_56px_-24px_rgba(37,99,235,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]"
     >
-      <div className="relative rounded-2xl shadow-[0_1px_2px_rgba(10,22,51,0.04)] transition-shadow duration-500 group-hover:shadow-[0_24px_48px_-24px_rgba(30,58,138,0.25)]">
+      <div className="relative border-b-2 border-[#2563EB]/60 transition-colors duration-300 group-hover:border-[#2563EB]">
         <MediaFrame
           media={{ ...project.cover, credit: undefined }}
           ratio="16/10"
           placeholderText={placeholderText}
           illustrationText={illustrationText}
           showCaption={false}
+          rounded="none"
         />
 
         <span
@@ -50,7 +51,7 @@ export function ProjectCard({
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col pt-5">
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
         <div className="flex flex-wrap items-center gap-2 text-[13px] text-[#64748B]">
           <span className={`h-2 w-2 shrink-0 rounded-full ${style.dot}`} aria-hidden="true" />
           <span>{familyLabel}</span>
