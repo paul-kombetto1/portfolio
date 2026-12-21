@@ -30,10 +30,10 @@ const fr: EngDictionary = {
     ctaProjects: "Voir les projets",
     ctaContact: "Me contacter",
     stats: [
+      { value: "3+", label: "ans d'expérience en IA" },
       { value: "14", label: "projets en IA, IoT, automatisation et développement" },
       { value: "Top 10", label: "École d'Été sur l'IA (EEIA) 2024" },
       { value: "3e prix", label: "Benin Multimodal AI Hackathon 2024" },
-      { value: "1 153", label: "élèves initiés à l'IA à Sèmè City" },
     ],
     portrait: { src: "/media/main/paul-portrait-close.jpg", alt: "Portrait de Paul KOMBETTO", label: "Paul KOMBETTO" },
     orgsLabel: "Ils ont jalonné mon parcours",
