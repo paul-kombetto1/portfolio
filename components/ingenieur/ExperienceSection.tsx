@@ -27,6 +27,7 @@ export function ExperienceSection({ experience, placeholderText }: ExperienceSec
               num="03"
               label={experience.label}
               title={experience.title}
+              intro={experience.intro}
               className="mb-0"
             />
           </div>
@@ -41,7 +42,7 @@ export function ExperienceSection({ experience, placeholderText }: ExperienceSec
               >
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-[160px_1fr] sm:gap-8">
                   <div className="sm:pt-1">
-                    <p className="font-sans text-[14px] text-[#64748B]">{item.period}</p>
+                    <p className="font-serif text-2xl italic leading-tight text-[#2563EB]">{item.period}</p>
                     <span className="mt-2 inline-block rounded-full border border-[#E6EBF2] bg-white px-3 py-0.5 text-xs text-[#64748B]">
                       {item.place}
                     </span>
@@ -52,6 +53,10 @@ export function ExperienceSection({ experience, placeholderText }: ExperienceSec
                       {item.role}
                     </h3>
                     <p className="mt-1 text-[15px] font-medium text-[#2563EB]">{item.org}</p>
+
+                    {item.story ? (
+                      <p className="mt-4 text-[17px] leading-relaxed text-[#334155]">{item.story}</p>
+                    ) : null}
 
                     <ul className="mt-5 space-y-2.5 text-[16px] leading-relaxed text-[#475569]">
                       {item.points.map((point) => (

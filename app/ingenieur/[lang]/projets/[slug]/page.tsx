@@ -174,6 +174,30 @@ export default function ProjectDetailPage({
             </p>
           </section>
 
+          {project.highlights && project.highlights.length > 0 ? (
+            <section
+              data-reveal
+              className="grid grid-cols-1 gap-4 py-10 lg:grid-cols-12 lg:gap-12"
+            >
+              <h2 className="font-eng text-2xl font-semibold tracking-[-0.03em] text-[#0A1633] lg:col-span-4">
+                {sheet.highlights}
+              </h2>
+              <ol className="space-y-3.5 lg:col-span-8">
+                {project.highlights.map((step, idx) => (
+                  <li
+                    key={step}
+                    className="flex items-start gap-3.5 text-[17px] leading-relaxed text-[#475569]"
+                  >
+                    <span className="mt-1 font-mono text-xs font-medium text-[#2563EB]">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ) : null}
+
           {project.contributions && project.contributions.length > 0 ? (
             <section
               data-reveal

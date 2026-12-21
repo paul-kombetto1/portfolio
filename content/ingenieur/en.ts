@@ -11,7 +11,7 @@ const en: EngDictionary = {
     links: [
       { label: "Projects", href: "#projets" },
       { label: "Skills", href: "#competences" },
-      { label: "Experience", href: "#experience" },
+      { label: "Journey", href: "#experience" },
       { label: "Education", href: "#formation" },
       { label: "Awards", href: "#distinctions" },
       { label: "Contact", href: "#contact" },
@@ -60,6 +60,7 @@ const en: EngDictionary = {
       role: "My role",
       problem: "The problem",
       solution: "The solution",
+      highlights: "How it works",
       contributions: "What I did",
       stack: "Technology",
       flow: "System diagram",
@@ -106,6 +107,14 @@ const en: EngDictionary = {
         family: "iot",
         title: "Smart home",
         tagline: "A house whose lights and door run on their own.",
+        setting: "Home automation · connected devices",
+        problem: "At home, lights get left on, we look for the switch in the dark and open the door with our hands full. These small actions come back every day, and a simple system can handle them.",
+        highlights: [
+          "Sensors track what is happening in the house",
+          "The microcontroller decides what to activate, following rules set in advance",
+          "The lights and the door respond automatically",
+        ],
+        outcome: "A home that responds to the people in it, with no switch to look for.",
         solution:
           "A home automation system that runs the house equipment: automatic lighting, automatic door and the other comfort features of a connected home.",
         flow: ["Sensors", "Microcontroller", "Lights · door"],
@@ -120,6 +129,14 @@ const en: EngDictionary = {
         family: "iot",
         title: "Environmental monitoring",
         tagline: "Measuring environmental factors directly in the field.",
+        setting: "Environmental monitoring · field sensors",
+        problem: "You cannot protect an environment you do not measure. Occasional manual readings miss most of what changes between two visits.",
+        highlights: [
+          "Sensors are placed directly in the environment being observed",
+          "The microcontroller collects readings such as temperature and air quality",
+          "The readings are then used to analyse how the environment changes",
+        ],
+        outcome: "Measurements taken in the field, to understand an environment through data.",
         solution:
           "A sensor system set up outdoors that records environmental conditions such as temperature and air quality, to better understand the surroundings.",
         flow: ["Sensors", "Microcontroller", "Readings", "Analysis"],
@@ -134,6 +151,13 @@ const en: EngDictionary = {
         family: "iot",
         title: "Automatic plant watering",
         tagline: "Watering at the right time, with no one stepping in.",
+        problem: "Too much watering wastes water, and watering too late damages the crop. Checking every plant also takes time that farmers do not always have.",
+        highlights: [
+          "A sensor measures the need for water",
+          "The microcontroller compares the reading with the set threshold",
+          "The pump starts only when it is needed",
+        ],
+        outcome: "Water arrives at the right time, without waste or constant supervision.",
         setting: "AI/IoT Club, IFRI-UAC",
         solution:
           "An agritech system that triggers watering automatically according to the plants' needs, saving the farmer water and time.",
@@ -172,6 +196,7 @@ const en: EngDictionary = {
         family: "ai",
         title: "AI assistant for public services",
         tagline: "Answering Beninese citizens' questions about administrative procedures.",
+        outcome: "People ask in their own words and get an answer backed by documents.",
         setting: "Africa TechUp Tour · data & AI bootcamp",
         year: "2024",
         role: "Data pipeline",
@@ -213,6 +238,14 @@ const en: EngDictionary = {
         family: "ai",
         title: "Buyer behaviour analysis",
         tagline: "Using data to understand what makes customers buy.",
+        setting: "Marketing · data analysis",
+        problem: "Businesses collect purchase data, yet often speak to all their customers in the same way because they do not know who buys what, and why.",
+        highlights: [
+          "Purchase data is cleaned and prepared",
+          "The machine learning model brings out similar behaviours",
+          "The results are turned into buyer profiles that are easy to understand",
+        ],
+        outcome: "Buyer profiles that can support marketing decisions.",
         solution:
           "A marketing data analysis backed by a machine learning model, to identify buyer profiles and purchasing behaviour.",
         stack: ["Data analysis", "Machine learning"],
@@ -228,6 +261,14 @@ const en: EngDictionary = {
         family: "ai",
         title: "Route optimisation with a genetic algorithm",
         tagline: "Finding the shortest route that goes through every point.",
+        setting: "Optimisation · rounds and travel",
+        highlights: [
+          "The search starts from a population of possible routes",
+          "The shortest ones are selected, then combined",
+          "Small mutations avoid getting stuck on an average solution",
+          "The best route improves from one generation to the next",
+        ],
+        outcome: "A short route, found without testing every combination. The same principle applies to deliveries or site visits.",
         problem:
           "Visiting a set of points while travelling the shortest possible distance is the travelling salesman problem, which quickly becomes impossible to solve by testing every option.",
         solution:
@@ -300,6 +341,8 @@ const en: EngDictionary = {
         family: "dev",
         title: "IFRI timetable management",
         tagline: "A web app to schedule the institute's classes.",
+        problem: "In an institute, every class depends on a room, a teacher and a student group. Without a shared tool, scheduling takes a long time and information travels poorly.",
+        outcome: "One place to build and consult timetables.",
         setting: "IFRI-UAC",
         role: "Project manager",
         solution: "A web application that centralises how IFRI timetables are built and consulted.",
@@ -316,6 +359,13 @@ const en: EngDictionary = {
         family: "dev",
         title: "Crowdfunding platform for eco-friendly projects",
         tagline: "AI spots a city's problems and turns them into projects people can fund.",
+        highlights: [
+          "The AI analyses social media posts and trends",
+          "It spots the problems that keep coming up in the city",
+          "Each problem becomes a project shown on the platform",
+          "Citizens choose the ones they want to fund",
+        ],
+        outcome: "A direct path from a problem reported online to a project residents can fund.",
         setting: "Climate and ecotourism hackathon · team project",
         problem: "Many of a city's environmental problems are reported on social media without ever becoming concrete projects.",
         solution:
@@ -479,14 +529,29 @@ const en: EngDictionary = {
     ],
   },
   experience: {
-    label: "Experience",
-    title: "Professional *experience*",
+    label: "Journey",
+    title: "My professional *journey*",
+    intro: "From electronic prototypes to AI consulting: each step taught me to connect technology with the needs of the people who use it.",
     items: [
+      {
+        role: "Independent AI & Digital Transformation Consultant",
+        org: "Self-employed",
+        place: "Cotonou",
+        period: "Since 2025",
+        story: "I help organisations and businesses move from curiosity about AI to practical uses. I start from the way they work, identify what AI can really improve, then support the rollout until their teams can run it on their own.",
+        points: [
+          "Advisory: needs analysis, priorities and choice of suitable tools",
+          "Training: hands-on AI for teams, with cases drawn from their own work",
+          "Automation: connected processes with Zapier, Make and Claude",
+          "Custom solutions: AI assistants, web applications and connected systems",
+        ],
+      },
       {
         role: "AI Consultant & Trainer",
         org: "Sèmè City Development Agency",
         place: "Benin",
-        period: "October 2026 — present",
+        period: "Since 2026",
+        story: "The agency introduces artificial intelligence in schools. I work as a consultant to make the subject concrete for students and to give teachers reference points they can reuse.",
         points: [
           "Introducing school students to artificial intelligence and its uses",
           "Raising teachers' awareness of AI",
@@ -505,7 +570,8 @@ const en: EngDictionary = {
         role: "Applied AI & Growth Officer",
         org: "Tout-Talent",
         place: "Cotonou",
-        period: "March — June 2025",
+        period: "2025",
+        story: "Between the technical team and the decision-makers, someone has to speak both languages. That was my role: read the data, understand the architecture, then say clearly what needed to be decided.",
         points: [
           "Analysed user and product data to find growth drivers",
           "Turned technical architectures into clear recommendations for decision-makers",
@@ -515,7 +581,8 @@ const en: EngDictionary = {
         role: "Embedded Systems & AI Apprentice",
         org: "Benin Excellence",
         place: "Abomey-Calavi",
-        period: "July — August 2024",
+        period: "2024",
+        story: "My first steps between hardware and AI. I learned to start from a real problem, build a prototype and test it until it worked.",
         points: [
           "Prototyped embedded systems with Arduino and Python, from wiring to testing",
           "Applied machine learning algorithms to engineering problems",

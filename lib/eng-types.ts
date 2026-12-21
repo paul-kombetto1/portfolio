@@ -32,6 +32,7 @@ export interface EngProject {
   role?: string;
   problem?: string;
   solution: string;
+  highlights?: string[];
   contributions?: string[];
   stack?: string[];
   /** Block-diagram steps, left to right. */
@@ -61,6 +62,7 @@ export interface EngExperience {
   org: string;
   place: string;
   period: string;
+  story?: string;
   points: string[];
   metrics?: EngStat[];
   media?: EngMedia;
@@ -132,6 +134,7 @@ export interface EngDictionary {
       role: string;
       problem: string;
       solution: string;
+      highlights: string;
       contributions: string;
       stack: string;
       flow: string;
@@ -145,7 +148,7 @@ export interface EngDictionary {
     items: EngProject[];
   };
   skills: { label: string; title: string; groups: { title: string; items: string[] }[] };
-  experience: { label: string; title: string; items: EngExperience[] };
+  experience: { label: string; title: string; intro?: string; items: EngExperience[] };
   education: {
     label: string;
     title: string;

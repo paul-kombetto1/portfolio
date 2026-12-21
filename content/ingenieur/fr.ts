@@ -11,7 +11,7 @@ const fr: EngDictionary = {
     links: [
       { label: "Projets", href: "#projets" },
       { label: "Compétences", href: "#competences" },
-      { label: "Expérience", href: "#experience" },
+      { label: "Parcours", href: "#experience" },
       { label: "Formation", href: "#formation" },
       { label: "Distinctions", href: "#distinctions" },
       { label: "Contact", href: "#contact" },
@@ -60,6 +60,7 @@ const fr: EngDictionary = {
       role: "Mon rôle",
       problem: "Le problème",
       solution: "La solution",
+      highlights: "Comment ça marche",
       contributions: "Ce que j'ai fait",
       stack: "Technologies",
       flow: "Schéma du système",
@@ -107,6 +108,14 @@ const fr: EngDictionary = {
         family: "iot",
         title: "Maison intelligente",
         tagline: "Une maison dont l'éclairage et la porte se pilotent tout seuls.",
+        setting: "Domotique · objets connectés",
+        problem: "À la maison, on oublie une lumière allumée, on cherche l'interrupteur dans le noir, on ouvre la porte les mains pleines. Ces gestes se répètent tous les jours alors qu'un système simple peut s'en charger.",
+        highlights: [
+          "Des capteurs suivent ce qui se passe dans la maison",
+          "Le microcontrôleur décide quoi activer, selon des règles définies à l'avance",
+          "L'éclairage et la porte réagissent automatiquement",
+        ],
+        outcome: "Une maison qui réagit à ses occupants, sans interrupteur à chercher.",
         solution:
           "Un système domotique qui automatise les équipements de la maison : éclairage automatique, porte automatique et les autres fonctions de confort d'une maison connectée.",
         flow: ["Capteurs", "Microcontrôleur", "Lumière · porte"],
@@ -121,6 +130,14 @@ const fr: EngDictionary = {
         family: "iot",
         title: "Surveillance de l'environnement",
         tagline: "Mesurer les facteurs environnementaux directement en milieu naturel.",
+        setting: "Suivi environnemental · capteurs de terrain",
+        problem: "On ne peut pas protéger un milieu que l'on ne mesure pas. Des relevés faits à la main, de temps en temps, laissent passer l'essentiel de ce qui change entre deux visites.",
+        highlights: [
+          "Les capteurs sont placés directement dans le milieu à observer",
+          "Le microcontrôleur collecte les mesures, comme la température et l'état de l'air",
+          "Les relevés servent ensuite à analyser l'évolution du milieu",
+        ],
+        outcome: "Des mesures prises sur le terrain pour comprendre un milieu à partir de données.",
         solution:
           "Un système de capteurs installé en milieu naturel, qui relève les conditions de l'environnement comme la température et l'état de l'air, pour mieux comprendre le milieu.",
         flow: ["Capteurs", "Microcontrôleur", "Mesures", "Analyse"],
@@ -135,6 +152,13 @@ const fr: EngDictionary = {
         family: "iot",
         title: "Arrosage automatique des plantes",
         tagline: "Arroser au bon moment, sans intervention humaine.",
+        problem: "Arroser trop gaspille l'eau, arroser trop tard abîme la culture. Et surveiller chaque plante demande une présence que l'agriculteur n'a pas toujours.",
+        highlights: [
+          "Un capteur mesure le besoin en eau",
+          "Le microcontrôleur compare la mesure au seuil fixé",
+          "La pompe se déclenche seulement quand c'est nécessaire",
+        ],
+        outcome: "L'eau arrive au bon moment, sans gaspillage et sans surveillance permanente.",
         setting: "Club IA/IoT de l'IFRI-UAC",
         solution:
           "Un système agritech qui déclenche automatiquement l'arrosage selon les besoins des plantes, pour économiser l'eau et le temps de l'agriculteur.",
@@ -173,6 +197,7 @@ const fr: EngDictionary = {
         family: "ai",
         title: "Assistant IA pour les services publics",
         tagline: "Répondre aux questions des usagers béninois sur les démarches administratives.",
+        outcome: "L'usager pose sa question avec ses mots et reçoit une réponse appuyée sur des documents.",
         setting: "Africa TechUp Tour · bootcamp data & IA",
         year: "2024",
         role: "Pipeline de données",
@@ -222,6 +247,14 @@ const fr: EngDictionary = {
         family: "ai",
         title: "Analyse du comportement des acheteurs",
         tagline: "Comprendre, à partir des données, ce qui pousse les clients à acheter.",
+        setting: "Marketing · analyse de données",
+        problem: "Une entreprise accumule des données d'achat, mais s'adresse souvent à tous ses clients de la même façon, faute de savoir qui achète quoi, et pourquoi.",
+        highlights: [
+          "Les données d'achat sont nettoyées et préparées",
+          "Le modèle de machine learning fait ressortir les comportements qui se ressemblent",
+          "Les résultats sont traduits en profils d'acheteurs compréhensibles",
+        ],
+        outcome: "Des profils d'acheteurs sur lesquels appuyer des décisions marketing.",
         solution:
           "Une analyse de données marketing complétée par un modèle de machine learning, pour identifier des profils et des comportements d'achat.",
         stack: ["Analyse de données", "Machine learning"],
@@ -237,6 +270,14 @@ const fr: EngDictionary = {
         family: "ai",
         title: "Optimisation de parcours par algorithme génétique",
         tagline: "Trouver le chemin le plus court qui passe par tous les points.",
+        setting: "Optimisation · tournées et déplacements",
+        highlights: [
+          "On part d'une population de parcours possibles",
+          "Les plus courts sont sélectionnés, puis croisés entre eux",
+          "De petites mutations évitent de rester bloqué sur une solution moyenne",
+          "Le meilleur parcours s'améliore de génération en génération",
+        ],
+        outcome: "Un parcours court, trouvé sans tester toutes les combinaisons. Le même principe s'applique à des livraisons ou à des visites.",
         problem:
           "Passer par une série de points en parcourant la plus petite distance possible : c'est le problème du voyageur de commerce, qui devient vite impossible à résoudre en testant toutes les possibilités.",
         solution:
@@ -309,6 +350,8 @@ const fr: EngDictionary = {
         family: "dev",
         title: "Gestion des emplois du temps de l'IFRI",
         tagline: "Une application web pour planifier les cours de l'institut.",
+        problem: "Dans un institut, chaque cours dépend d'une salle, d'un enseignant et d'une promotion. Sans outil commun, la planification devient longue et l'information circule mal.",
+        outcome: "Un seul endroit pour créer et consulter les emplois du temps.",
         setting: "IFRI-UAC",
         role: "Chef de projet",
         solution:
@@ -329,6 +372,13 @@ const fr: EngDictionary = {
         family: "dev",
         title: "Plateforme de financement de projets écoresponsables",
         tagline: "Quand l'IA repère les problèmes d'une ville et les transforme en projets à financer.",
+        highlights: [
+          "L'IA analyse les publications et les tendances des réseaux sociaux",
+          "Elle repère les problèmes qui reviennent dans la ville",
+          "Chaque problème devient un projet présenté sur la plateforme",
+          "Les citoyens choisissent ceux qu'ils veulent financer",
+        ],
+        outcome: "Un chemin direct entre un problème signalé en ligne et un projet que les habitants peuvent financer.",
         setting: "Hackathon climat et écotourisme · en équipe",
         problem:
           "Beaucoup de problèmes environnementaux d'une ville sont signalés sur les réseaux sociaux sans jamais devenir des projets concrets.",
@@ -493,14 +543,29 @@ const fr: EngDictionary = {
     ],
   },
   experience: {
-    label: "Expérience",
-    title: "Expérience *professionnelle*",
+    label: "Parcours",
+    title: "Mon parcours *professionnel*",
+    intro: "Du prototype électronique au conseil en intelligence artificielle : chaque étape m'a appris à relier la technique aux besoins des personnes qui l'utilisent.",
     items: [
+      {
+        role: "Consultant indépendant en IA et transformation digitale",
+        org: "Activité indépendante",
+        place: "Cotonou",
+        period: "Depuis 2025",
+        story: "J'aide les organisations et les entreprises à passer de la curiosité pour l'IA à des usages concrets. Je pars de leur façon de travailler, je repère ce que l'IA peut vraiment améliorer, puis j'accompagne la mise en place jusqu'à ce que les équipes soient autonomes.",
+        points: [
+          "Conseil : analyse des besoins, choix des priorités et des outils adaptés",
+          "Formation : prise en main de l'IA par les équipes, avec des cas tirés de leur métier",
+          "Automatisation : processus connectés avec Zapier, Make et Claude",
+          "Solutions sur mesure : assistants IA, applications web et systèmes connectés",
+        ],
+      },
       {
         role: "Consultant et formateur en IA",
         org: "Agence de Développement de Sèmè City",
         place: "Bénin",
-        period: "Octobre 2026 — aujourd'hui",
+        period: "Depuis 2026",
+        story: "L'agence fait découvrir l'intelligence artificielle dans les établissements scolaires. J'interviens comme consultant pour rendre le sujet concret aux élèves, et pour donner aux enseignants des repères qu'ils peuvent réutiliser.",
         points: [
           "Initiation des élèves à l'intelligence artificielle et à ses usages",
           "Sensibilisation des enseignants à l'IA",
@@ -519,7 +584,8 @@ const fr: EngDictionary = {
         role: "Chargé de l'IA appliquée et de la croissance",
         org: "Tout-Talent",
         place: "Cotonou",
-        period: "Mars — juin 2025",
+        period: "2025",
+        story: "Entre l'équipe technique et les décideurs, il faut quelqu'un qui parle les deux langues. J'ai tenu ce rôle : lire les données, comprendre l'architecture, puis dire clairement ce qu'il y avait à décider.",
         points: [
           "Analyse des données utilisateurs et produit pour repérer les leviers de croissance",
           "Traduction des architectures techniques en recommandations claires pour les décideurs",
@@ -529,7 +595,8 @@ const fr: EngDictionary = {
         role: "Apprenti systèmes embarqués et IA",
         org: "Benin Excellence",
         place: "Abomey-Calavi",
-        period: "Juillet — août 2024",
+        period: "2024",
+        story: "Mes premiers pas entre le matériel et l'IA. J'y ai appris à partir d'un problème réel, à construire un prototype et à le tester jusqu'à ce qu'il fonctionne.",
         points: [
           "Prototypage de systèmes embarqués avec Arduino et Python, du câblage aux tests",
           "Mise en œuvre d'algorithmes de machine learning sur des problèmes d'ingénierie",
