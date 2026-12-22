@@ -62,8 +62,11 @@ export function CreaHero({
       .map((rawWord) => parseAccentText(rawWord));
   }, [dict.hero.title]);
 
-  const ribbonTop = useMemo(() => orbitMedia.slice(0, 8), [orbitMedia]);
-  const ribbonBottom = useMemo(() => orbitMedia.slice(7, 15), [orbitMedia]);
+  const [ribbonTop, ribbonMid, ribbonBottom] = useMemo(() => {
+    const pool = orbitMedia.slice(0, 36);
+    const size = Math.max(1, Math.ceil(pool.length / 3));
+    return [pool.slice(0, size), pool.slice(size, size * 2), pool.slice(size * 2)];
+  }, [orbitMedia]);
 
   // Decide whether to mount Three.js (desktop fine-pointer, WebGL, no saveData, no reduced-motion)
   useEffect(() => {
@@ -195,45 +198,51 @@ export function CreaHero({
           </div>
         )}
 
-        {/* Mobile / fallback visual stage with opposing ribbons behind portrait */}
+        {/* Mobile / fallback visual stage with dense miniature ribbons flanking shoulders & chest */}
         {!enable3D && (
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-4 bottom-48 flex flex-col justify-center gap-3.5 overflow-hidden opacity-90 lg:inset-0"
+            className="pointer-events-none absolute inset-x-0 top-4 bottom-48 flex flex-col justify-end gap-2 overflow-hidden pb-6 opacity-90 sm:pb-10 lg:inset-0 lg:pb-[14%]"
+            style={{
+              WebkitMaskImage:
+                "radial-gradient(ellipse 24% 72% at 50% 15%, transparent 0%, rgba(0,0,0,0.08) 54%, rgba(0,0,0,0.85) 86%, #000 100%)",
+              maskImage:
+                "radial-gradient(ellipse 24% 72% at 50% 15%, transparent 0%, rgba(0,0,0,0.08) 54%, rgba(0,0,0,0.85) 86%, #000 100%)",
+            }}
           >
-            <div className="crea-ribbon-track-left gap-3.5">
-              {[...ribbonTop, ...ribbonTop].map((item, i) => (
-                <div
-                  key={`top-${item.id}-${i}`}
-                  className="h-24 w-24 shrink-0 overflow-hidden rounded-2xl border border-[#DBEAFE] bg-white shadow-sm sm:h-32 sm:w-32"
-                >
-                  <img
-                    src={asset(item.thumb)}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-              ))}
-            </div>
-
-            <div className="crea-ribbon-track-right gap-3.5">
-              {[...ribbonBottom, ...ribbonBottom].map((item, i) => (
-                <div
-                  key={`bot-${item.id}-${i}`}
-                  className="h-24 w-24 shrink-0 overflow-hidden rounded-2xl border border-[#DBEAFE] bg-white shadow-sm sm:h-32 sm:w-32"
-                >
-                  <img
-                    src={asset(item.thumb)}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-              ))}
-            </div>
+            {[
+              { id: "top", items: ribbonTop, track: "crea-ribbon-track-left", duration: "42s" },
+              { id: "mid", items: ribbonMid, track: "crea-ribbon-track-right", duration: "48s" },
+              { id: "bot", items: ribbonBottom, track: "crea-ribbon-track-left", duration: "54s" },
+            ].map((row) => (
+              <div
+                key={row.id}
+                className={row.track}
+                style={{ animationDuration: row.duration }}
+              >
+                {[...row.items, ...row.items].map((item, i) => {
+                  const ratio =
+                    item.width && item.height
+                      ? Math.min(1.55, Math.max(0.7, item.width / item.height))
+                      : 1;
+                  return (
+                    <div
+                      key={`${row.id}-${item.id}-${i}`}
+                      style={{ aspectRatio: `${ratio}` }}
+                      className="mr-2 h-9 shrink-0 overflow-hidden rounded-md border border-[#DBEAFE]/90 bg-white shadow-[0_2px_6px_-2px_rgba(15,23,42,0.14)] sm:h-[42px]"
+                    >
+                      <img
+                        src={asset(item.thumb)}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                  );
+                })}
+              </div>
+            ))}
           </div>
         )}
 
@@ -279,7 +288,7 @@ export function CreaHero({
                 alt={dict.hero.portraitAlt}
                 width={portraitMedia?.width ?? 1200}
                 height={portraitMedia?.height ?? 1200}
-                className="crea-portrait-blend max-h-[340px] w-auto object-contain object-bottom sm:max-h-[420px] lg:h-[94%] lg:max-h-full"
+                className="max-h-[340px] w-auto object-contain object-bottom sm:max-h-[420px] lg:h-[94%] lg:max-h-full"
               />
             </div>
 

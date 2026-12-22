@@ -74,8 +74,8 @@ export function getCaseBySlug(
 }
 
 /**
- * Curated selection of 15 varied visual creations across all 4 brands
- * for the 3D Hero Orbit ring (and mobile dual ribbons).
+ * Curated lead selection across all 4 brands for the 3D Hero Orbit halo
+ * (and mobile / fallback miniature ribbons), followed by the remaining visuals.
  */
 const ORBIT_PREFERRED_IDS: string[] = [
   "gavel-2025-03-15_1",
@@ -95,24 +95,55 @@ const ORBIT_PREFERRED_IDS: string[] = [
   "liam-presence-geographique",
 ];
 
-export function getOrbitMedia(): CreaMedia[] {
+const ORBIT_MAX_ITEMS = 48;
+
+export function getOrbitMedia(limit = ORBIT_MAX_ITEMS): CreaMedia[] {
   const picked: CreaMedia[] = [];
   const used = new Set<string>();
 
   for (const id of ORBIT_PREFERRED_IDS) {
+    if (picked.length >= limit) break;
     const found = MEDIA_MAP.get(id);
-    if (found && found.kind === "image" && found.id !== "portrait") {
+    if (
+      found &&
+      found.kind === "image" &&
+      found.id !== "portrait" &&
+      found.cat !== "portrait" &&
+      !used.has(found.id)
+    ) {
       picked.push(found);
       used.add(found.id);
     }
   }
 
-  if (picked.length < 15) {
+  if (picked.length < limit) {
+    // Interleave remaining eligible images across brands so every brand is evenly represented
+    const byOrg = new Map<string, CreaMedia[]>();
     for (const item of CREA_MEDIA) {
-      if (picked.length >= 15) break;
-      if (item.kind === "image" && item.id !== "portrait" && item.cat !== "portrait" && !used.has(item.id)) {
-        picked.push(item);
-        used.add(item.id);
+      if (
+        item.kind === "image" &&
+        item.id !== "portrait" &&
+        item.cat !== "portrait" &&
+        !used.has(item.id)
+      ) {
+        const bucket = byOrg.get(item.org) ?? [];
+        bucket.push(item);
+        byOrg.set(item.org, bucket);
+      }
+    }
+
+    const queues = Array.from(byOrg.values());
+    let added = true;
+    while (picked.length < limit && added) {
+      added = false;
+      for (const queue of queues) {
+        if (picked.length >= limit) break;
+        const next = queue.shift();
+        if (next && !used.has(next.id)) {
+          picked.push(next);
+          used.add(next.id);
+          added = true;
+        }
       }
     }
   }

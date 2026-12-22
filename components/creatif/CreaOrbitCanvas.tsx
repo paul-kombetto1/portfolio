@@ -17,20 +17,24 @@ type CreaOrbitCanvasProps = {
 const CARD_VERTEX_SHADER = /* glsl */ `
   uniform float uCurveRadius;
   uniform float uHover;
+  uniform vec2 uCardSize;
   varying vec2 vUv;
-  varying float vWorldZ;
+  varying vec3 vWorldPos;
 
   void main() {
     vUv = uv;
-    vec3 pos = position;
-    pos.xy *= (1.0 + uHover * 0.065);
+    float hoverScale = 1.0 + uHover * 0.22;
+    vec2 scaled = position.xy * uCardSize * hoverScale;
 
-    float theta = pos.x / uCurveRadius;
-    pos.x = sin(theta) * uCurveRadius;
-    pos.z += (cos(theta) - 1.0) * uCurveRadius + uHover * 0.14;
+    float theta = scaled.x / uCurveRadius;
+    vec3 pos = vec3(
+      (sin(theta) * uCurveRadius) / uCardSize.x,
+      scaled.y / uCardSize.y,
+      position.z + (cos(theta) - 1.0) * uCurveRadius + uHover * 0.12
+    );
 
     vec4 worldPosition = modelMatrix * vec4(pos, 1.0);
-    vWorldZ = worldPosition.z;
+    vWorldPos = worldPosition.xyz;
     gl_Position = projectionMatrix * viewMatrix * worldPosition;
   }
 `;
@@ -41,7 +45,7 @@ const CARD_FRAGMENT_SHADER = /* glsl */ `
   uniform float uHover;
   uniform float uAspect;
   varying vec2 vUv;
-  varying float vWorldZ;
+  varying vec3 vWorldPos;
 
   float sdRoundedBox(vec2 p, vec2 b, float r) {
     vec2 q = abs(p) - b + r;
@@ -51,25 +55,42 @@ const CARD_FRAGMENT_SHADER = /* glsl */ `
   void main() {
     vec2 centered = (vUv - 0.5) * vec2(uAspect, 1.0);
     vec2 halfSize = vec2(uAspect * 0.5, 0.5);
-    float d = sdRoundedBox(centered, halfSize - 0.008, uRadius);
+    float d = sdRoundedBox(centered, halfSize - 0.012, uRadius);
 
-    if (d > 0.004) discard;
-    float edgeAlpha = 1.0 - smoothstep(-0.01, 0.004, d);
+    if (d > 0.008) discard;
+    float edgeAlpha = 1.0 - smoothstep(-0.022, 0.008, d);
 
     // Texture is uploaded as sRGB and sampled in linear space
     vec4 tex = texture2D(uTexture, vUv);
     vec3 color = tex.rgb;
 
     // Subtle atmospheric softening for cards rotating behind Paul (linear values)
-    float backFactor = smoothstep(0.5, -2.5, vWorldZ);
+    float backFactor = smoothstep(0.5, -2.5, vWorldPos.z);
     color = mix(color, vec3(0.89, 0.93, 1.0), backFactor * 0.28);
 
     // Crisp hairline border that turns electric blue (#2563EB) on hover (linear values)
-    float borderMask = smoothstep(-0.032, -0.006, d);
+    float borderMask = smoothstep(-0.052, -0.010, d);
     vec3 borderColor = mix(vec3(0.71, 0.82, 0.99), vec3(0.018, 0.125, 0.831), uHover);
     color = mix(color, borderColor, borderMask * (0.55 + uHover * 0.45));
 
-    gl_FragColor = vec4(color, edgeAlpha);
+    // Keep Paul's face and upper body clearly visible by fading cards passing in front of center
+    float frontFactor = smoothstep(0.0, 0.55, vWorldPos.z);
+    float projScale = 7.2 / max(1.0, 7.2 - vWorldPos.z);
+    float projX = vWorldPos.x * projScale;
+    float projY = (vWorldPos.y - 0.05) * projScale + 0.05;
+
+    float centerMask = 1.0 - smoothstep(0.65, 1.65, abs(projX));
+    float bodyMask = smoothstep(-2.15, -0.55, projY);
+    float faceMask = smoothstep(-0.30, 0.25, projY);
+
+    float frontCenter = frontFactor * centerMask;
+    float minOpacity = mix(0.22, 0.14, faceMask);
+    float portraitFade = mix(1.0, minOpacity, frontCenter * bodyMask);
+    float finalAlpha = edgeAlpha * mix(portraitFade, max(portraitFade, 0.65), uHover);
+
+    if (finalAlpha < 0.01) discard;
+
+    gl_FragColor = vec4(color, finalAlpha);
     #include <colorspace_fragment>
   }
 `;
@@ -90,24 +111,13 @@ const PORTRAIT_FRAGMENT_SHADER = /* glsl */ `
     // Sampled in linear space from SRGBColorSpace texture — no lighting, no contrast alteration
     vec4 tex = texture2D(uTexture, vUv);
 
-    // Convert to sRGB only for keying out the pure white studio background
-    vec3 srgb = pow(max(tex.rgb, vec3(0.0)), vec3(1.0 / 2.2));
-    float srgbLuma = dot(srgb, vec3(0.299, 0.587, 0.114));
-
-    // Preserve light-grey shirt and natural skin tones; discard only near-pure white backdrop
-    float subjectMask = 1.0 - smoothstep(0.93, 0.985, srgbLuma);
-    float alpha = tex.a * subjectMask;
-
-    // Softly blend the very bottom edge into white
+    // Softly fade the very bottom edge using only the texture's real alpha channel
     float bottomFade = smoothstep(0.0, 0.04, vUv.y);
-    alpha *= bottomFade;
+    float alpha = tex.a * bottomFade;
 
-    if (alpha < 0.08) discard;
+    if (alpha < 0.02) discard;
 
-    // Keep exact original linear color, blending only the anti-aliased edge toward white
-    vec3 finalLinear = mix(vec3(1.0), tex.rgb, clamp(alpha, 0.0, 1.0));
-
-    gl_FragColor = vec4(finalLinear, 1.0);
+    gl_FragColor = vec4(tex.rgb, alpha);
     #include <colorspace_fragment>
   }
 `;
@@ -177,7 +187,8 @@ export default function CreaOrbitCanvas({
       },
       vertexShader: PORTRAIT_VERTEX_SHADER,
       fragmentShader: PORTRAIT_FRAGMENT_SHADER,
-      transparent: false,
+      transparent: true,
+      blending: THREE.NormalBlending,
       depthWrite: true,
       depthTest: true,
       toneMapped: false,
@@ -218,32 +229,53 @@ export default function CreaOrbitCanvas({
       },
     );
 
-    // 2. Tilted 3D cylinder ring (~12 deg) centered on the portrait
+    // 2. Three interleaved 3D rings of miniature thumbnails forming a light halo around shoulders & sides
     const ringTiltGroup = new THREE.Group();
-    const baseTiltZ = THREE.MathUtils.degToRad(-11.5);
-    const baseTiltX = THREE.MathUtils.degToRad(9.0);
+    const baseTiltZ = THREE.MathUtils.degToRad(-10.0);
+    const baseTiltX = THREE.MathUtils.degToRad(10.5);
     ringTiltGroup.rotation.z = baseTiltZ;
     ringTiltGroup.rotation.x = baseTiltX;
-    ringTiltGroup.position.set(0, -0.18, 0);
+    ringTiltGroup.position.set(0, -0.24, 0);
     scene.add(ringTiltGroup);
 
-    const ringSpinGroup = new THREE.Group();
-    ringTiltGroup.add(ringSpinGroup);
+    const ringConfigs = [
+      { radius: 2.2, yOffset: -0.42, angleOffset: 0, waveAmp: 0.1, waveFreq: 1.7, cardH: 0.27, speed: 1.0 },
+      { radius: 2.46, yOffset: 0.04, angleOffset: Math.PI / 12, waveAmp: 0.12, waveFreq: 1.9, cardH: 0.28, speed: 0.88 },
+      { radius: 2.72, yOffset: 0.52, angleOffset: Math.PI / 24, waveAmp: 0.11, waveFreq: 1.5, cardH: 0.27, speed: 0.78 },
+    ] as const;
 
-    const radius = 2.65;
-    const count = orbitMedia.length;
+    const ringSpinGroups = ringConfigs.map((cfg) => {
+      const group = new THREE.Group();
+      ringTiltGroup.add(group);
+      return { group, speed: cfg.speed };
+    });
+
+    // Share one unit plane geometry across all miniature cards
+    const sharedCardGeo = new THREE.PlaneGeometry(1, 1, 8, 2);
+    disposables.push(() => sharedCardGeo.dispose());
+
+    const maxAnisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+    const ringCount = ringConfigs.length;
+    const totalCards = orbitMedia.length;
     const cards: CardEntry[] = [];
 
     orbitMedia.forEach((media, index) => {
-      const angle = (index / count) * Math.PI * 2;
-      const ratio = media.width && media.height ? Math.min(1.35, Math.max(0.75, media.width / media.height)) : 1;
-      const cardH = 0.82;
+      const ringIdx = index % ringCount;
+      const slotIndex = Math.floor(index / ringCount);
+      const ringSlots = Math.max(1, Math.ceil((totalCards - ringIdx) / ringCount));
+      const ring = ringConfigs[ringIdx];
+
+      const angle = (slotIndex / ringSlots) * Math.PI * 2 + ring.angleOffset;
+      const ratio =
+        media.width && media.height ? Math.min(1.55, Math.max(0.68, media.width / media.height)) : 1;
+      const cardH = ring.cardH;
       const cardW = cardH * ratio;
 
-      const geo = new THREE.PlaneGeometry(cardW, cardH, 16, 4);
       const tex = loader.load(asset(media.thumb), (loaded) => {
         loaded.colorSpace = THREE.SRGBColorSpace;
-        loaded.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+        loaded.minFilter = THREE.LinearMipmapLinearFilter;
+        loaded.magFilter = THREE.LinearFilter;
+        loaded.anisotropy = maxAnisotropy;
         loaded.needsUpdate = true;
       });
       tex.colorSpace = THREE.SRGBColorSpace;
@@ -251,29 +283,30 @@ export default function CreaOrbitCanvas({
       const mat = new THREE.ShaderMaterial({
         uniforms: {
           uTexture: { value: tex },
-          uCurveRadius: { value: radius },
-          uRadius: { value: 0.085 },
+          uCurveRadius: { value: ring.radius },
+          uRadius: { value: 0.095 },
           uHover: { value: 0 },
           uAspect: { value: ratio },
+          uCardSize: { value: new THREE.Vector2(cardW, cardH) },
         },
         vertexShader: CARD_VERTEX_SHADER,
         fragmentShader: CARD_FRAGMENT_SHADER,
         transparent: true,
-        depthWrite: true,
+        depthWrite: false,
         depthTest: true,
         toneMapped: false,
         side: THREE.DoubleSide,
       });
 
-      const mesh = new THREE.Mesh(geo, mat);
-      const waveY = Math.sin(index * 1.35) * 0.16;
-      mesh.position.set(Math.sin(angle) * radius, waveY, Math.cos(angle) * radius);
+      const mesh = new THREE.Mesh(sharedCardGeo, mat);
+      const waveY = ring.yOffset + Math.sin(slotIndex * ring.waveFreq + ringIdx * 2.1) * ring.waveAmp;
+      mesh.scale.set(cardW, cardH, 1);
+      mesh.position.set(Math.sin(angle) * ring.radius, waveY, Math.cos(angle) * ring.radius);
       mesh.rotation.y = angle;
-      ringSpinGroup.add(mesh);
+      ringSpinGroups[ringIdx].group.add(mesh);
 
       cards.push({ mesh, media, hoverCurrent: 0 });
       disposables.push(() => {
-        geo.dispose();
         mat.dispose();
         tex.dispose();
       });
@@ -354,10 +387,13 @@ export default function CreaOrbitCanvas({
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
-      // Smoothly couple rotation velocity to Lenis scroll speed
+      // Smoothly couple rotation velocity to Lenis scroll speed across the 3 interleaved rings
       const clampedVel = Math.max(-45, Math.min(45, creaScrollPhysics.velocity));
       smoothedScrollBoost += (clampedVel * 0.045 - smoothedScrollBoost) * 0.08;
-      ringSpinGroup.rotation.y += dt * (0.17 + smoothedScrollBoost);
+      const spinDelta = dt * (0.16 + smoothedScrollBoost);
+      for (const ring of ringSpinGroups) {
+        ring.group.rotation.y += spinDelta * ring.speed;
+      }
 
       // Gentle pointer-reactive tilt
       mouseSmoothX += (mouseTargetX - mouseSmoothX) * 0.055;

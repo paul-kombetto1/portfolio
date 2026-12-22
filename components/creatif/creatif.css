@@ -105,11 +105,6 @@ body:has(.crea-root) {
   background-size: 180px 180px;
 }
 
-/* Portrait multiply blend onto studio white */
-.crea-portrait-blend {
-  mix-blend-mode: multiply;
-}
-
 /* Hero word reveal mask */
 .crea-word-mask {
   display: inline-block;
