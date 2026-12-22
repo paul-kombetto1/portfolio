@@ -1,0 +1,279 @@
+/* Creative "ORBIT" studio styling — strictly scoped to .crea-root / .crea-* */
+
+body:has(.crea-root) {
+  background-color: #ffffff;
+  color: #475569;
+  font-family: var(--font-crea-sans), system-ui, -apple-system, sans-serif;
+}
+
+.crea-root {
+  --crea-bg: #ffffff;
+  --crea-blue: #2563eb;
+  --crea-blue-deep: #1d4ed8;
+  --crea-blue-soft: #dbeafe;
+  --crea-blue-tint: #eff6ff;
+  --crea-ink: #0f172a;
+  --crea-body: #475569;
+  --crea-line: #e2e8f0;
+  font-family: var(--font-crea-sans), system-ui, -apple-system, sans-serif;
+  color: var(--crea-body);
+  background-color: var(--crea-bg);
+}
+
+.crea-root ::selection {
+  background-color: #dbeafe;
+  color: #0f172a;
+}
+
+.crea-root a:focus-visible,
+.crea-root button:focus-visible,
+.crea-root [tabindex]:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+/* Typography utilities */
+.crea-display {
+  font-family: var(--font-crea-display), sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.crea-serif {
+  font-family: var(--font-crea-serif), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.crea-sans {
+  font-family: var(--font-crea-sans), system-ui, sans-serif;
+}
+
+.crea-mono {
+  font-family: var(--font-crea-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Monumental outlined blue numerals */
+.crea-outline-num {
+  font-family: var(--font-crea-display), sans-serif;
+  font-weight: 800;
+  color: transparent;
+  -webkit-text-stroke: 1.5px #2563eb;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  user-select: none;
+}
+
+.crea-outline-num-soft {
+  font-family: var(--font-crea-display), sans-serif;
+  font-weight: 800;
+  color: transparent;
+  -webkit-text-stroke: 1.25px #bfdbfe;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  user-select: none;
+}
+
+/* Architectural studio grid */
+.crea-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(226, 232, 240, 0.7) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 232, 240, 0.7) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.crea-grid-blue {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Subtle paper grain overlay */
+.crea-grain {
+  position: relative;
+}
+
+.crea-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Portrait multiply blend onto studio white */
+.crea-portrait-blend {
+  mix-blend-mode: multiply;
+}
+
+/* Hero word reveal mask */
+.crea-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.crea-word-inner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Fallback mobile / low-power dual opposing ribbons */
+@keyframes creaRibbonLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes creaRibbonRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.crea-ribbon-track-left {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: creaRibbonLeft 34s linear infinite;
+}
+
+.crea-ribbon-track-right {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: creaRibbonRight 38s linear infinite;
+}
+
+.crea-ribbon-paused .crea-ribbon-track-left,
+.crea-ribbon-paused .crea-ribbon-track-right {
+  animation-play-state: paused;
+}
+
+/* Scroll cue animation */
+@keyframes creaScrollLine {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 0;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 1;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    opacity: 0;
+  }
+}
+
+.crea-scroll-line {
+  animation: creaScrollLine 2.1s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* 3D tilt visual card */
+.crea-tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+  will-change: transform;
+}
+
+/* Contact giant email animated underline */
+.crea-email-link {
+  position: relative;
+  display: inline-block;
+}
+
+.crea-email-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 3px;
+  background-color: #ffffff;
+  transform: scaleX(0.22);
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.crea-email-link:hover::after,
+.crea-email-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Custom studio cursor (desktop pointer: fine only) */
+.crea-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 120;
+  pointer-events: none;
+  transform: translate3d(-100px, -100px, 0);
+  will-change: transform;
+}
+
+.crea-cursor-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-family: var(--font-crea-mono), monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  transition:
+    width 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    color 0.2s ease,
+    opacity 0.2s ease,
+    border-color 0.2s ease;
+}
+
+@media (pointer: coarse), (hover: none) {
+  .crea-cursor {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crea-cursor {
+    display: none !important;
+  }
+
+  .crea-ribbon-track-left,
+  .crea-ribbon-track-right,
+  .crea-scroll-line {
+    animation: none !important;
+  }
+
+  .crea-tilt-card {
+    transform: none !important;
+    transition: none !important;
+  }
+}

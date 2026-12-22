@@ -15,9 +15,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...content_fr.leadership.experiences.map((e) => `/leadership/experiences/${e.slug}`),
   ];
 
-  return LANGS.flatMap((lang) =>
+  const mainUrls = LANGS.flatMap((lang) =>
     staticPaths.map((path) => ({
       url: `${BASE_URL}/${lang}${path}`,
     })),
   );
+
+  return [
+    ...mainUrls,
+    { url: `${BASE_URL}/creatif/fr/` },
+    { url: `${BASE_URL}/creatif/en/` },
+  ];
 }
