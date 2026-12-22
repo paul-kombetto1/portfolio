@@ -4,15 +4,15 @@ const en: CreaDictionary = {
   meta: {
     title: "Paul KOMBETTO · Digital marketing, strategy and creative",
     description:
-      "Marketing and creative portfolio of Paul KOMBETTO: content strategy, positioning, B2B prospecting and visual design for brands and communities.",
+      "Marketing and creative portfolio of Paul KOMBETTO: content strategy, positioning, B2B prospecting, and visual and video content for brands and communities.",
   },
   nav: {
     brand: "PK / creative",
     links: [
+      { label: "What I do", href: "#expertise" },
       { label: "Method", href: "#method" },
       { label: "Case studies", href: "#work" },
-      { label: "Work", href: "#gallery" },
-      { label: "Skills", href: "#skills" },
+      { label: "Work", href: "#creation" },
       { label: "About", href: "#about" },
       { label: "Contact", href: "#contact" },
     ],
@@ -30,6 +30,41 @@ const en: CreaDictionary = {
     ctaContact: "Get in touch",
     scrollHint: "Scroll",
     portraitAlt: "Black and white portrait of Paul KOMBETTO",
+  },
+  expertise: {
+    eyebrow: "What I do",
+    title: "Think the brand. Make it visible. Help it grow.",
+    intro:
+      "A brand needs three things: knowing what to say, showing it consistently, and turning attention into results. I do all three.",
+    pillars: [
+      {
+        num: "01",
+        title: "Shape the strategy",
+        text: "I clarify what the brand should say, to whom, on which channels and how often.",
+        items: ["Brand positioning", "Content strategy", "Editorial planning", "Storytelling", "Data analysis", "A/B testing"],
+      },
+      {
+        num: "02",
+        title: "Create the content",
+        text: "I make what carries the message, with an identity people recognise at first glance.",
+        items: ["Visual identity", "Posters and posts", "Carousels", "Short videos", "Job offers", "Copywriting"],
+      },
+      {
+        num: "03",
+        title: "Grow the brand",
+        text: "I connect what we publish to results: sign-ups, leads, meetings.",
+        items: [
+          "LinkedIn and Facebook page management",
+          "B2B prospecting",
+          "CRM and sales follow-up",
+          "Public relations",
+          "Public speaking",
+          "Team coordination",
+        ],
+      },
+    ],
+    toolsLabel: "My tools",
+    tools: ["Canva", "AI tools", "Microsoft Office", "Google Workspace", "Trello", "Slack"],
   },
   stats: {
     title: "Results, not just visuals.",
@@ -81,15 +116,19 @@ const en: CreaDictionary = {
   cases: {
     eyebrow: "Case studies",
     title: "Four brands, four ways to get known.",
-    intro: "For each one: the starting challenge, the strategy, the results and the published visuals.",
+    intro: "A short summary of each assignment. Open the full case study to see the challenge, the strategy, the results and every visual.",
     labels: {
       context: "Context",
       challenge: "Challenge",
       strategy: "Strategy",
       results: "Results",
       lesson: "What I took away",
-      carousel: "Anatomy of a carousel",
-      slide: "Slide",
+      readMore: "Read the full case study",
+      back: "Back to case studies",
+      visuals: "Visuals created",
+      videos: "Videos",
+      next: "Next case study",
+      role: "My role",
     },
     items: [
       {
@@ -100,6 +139,10 @@ const en: CreaDictionary = {
         role: "Vice-President of Public Relations",
         title: "Keeping a community alive, every week.",
         tagline: "Public speaking and leadership club affiliated with Toastmasters, in Abomey-Calavi.",
+        summary:
+          "Making very busy students want to come every week. One poster per session, a thank-you after every meeting and a single identity kept the page alive all year.",
+        headlineResult: 0,
+        coverIds: ["gavel-2025-03-15_1", "gavel-2025-07-24_1"],
         context:
           "The Gavel Club Ganiatou Sambaou brings together students who want to learn public speaking and leadership. The club lives through its sessions: no audience, no club.",
         challenge:
@@ -116,14 +159,6 @@ const en: CreaDictionary = {
         ],
         lesson: "Consistency beats a one-off splash.",
         extra: "I also led one of the club's training sessions: \"The art of listening, the invisible key to captivate and convince your audience\".",
-        featuredIds: [
-          "gavel-2025-03-15_1",
-          "gavel-2025-07-24_1",
-          "gavel-2025-07-12_1",
-          "gavel-2025-04-08_1",
-          "gavel-2025-03-08_1",
-          "gavel-2025-09-11_1",
-        ],
       },
       {
         slug: "tout-talent",
@@ -133,6 +168,10 @@ const en: CreaDictionary = {
         role: "AI & Tech Applied Growth Intern",
         title: "Making tech recruitment easy to understand.",
         tagline: "Recruitment platform dedicated to IT and digital marketing profiles, in Cotonou.",
+        summary:
+          "Speaking to two audiences at once: recruiters and talents. Messages that start from the recruiter's pain, job offers in one fixed format, and carousels that tell a problem, then its solution.",
+        headlineResult: 0,
+        coverIds: ["tt-2025-04-09_1", "tt-2025-04-14_1"],
         context:
           "Tout-Talent speaks to two audiences at once: companies hiring tech profiles, and talents looking for a job.",
         challenge:
@@ -149,19 +188,6 @@ const en: CreaDictionary = {
           { value: "18", label: "posts in two months, including two videos" },
         ],
         lesson: "When you talk about the customer's pain, they listen.",
-        featuredIds: ["tt-2025-04-09_1", "tt-2025-03-19_2", "tt-2025-04-14_1", "tt-2025-05-05_1", "tt-2025-04-02_1", "tt-solution"],
-        carousel: {
-          slideIds: ["tt-carousel-1", "tt-carousel-2", "tt-carousel-3", "tt-carousel-4", "tt-carousel-5"],
-          title: "\"3 frustrations of IT recruiters\"",
-          intro: "A carousel built like a conversation: name the problem, unpack it, then bring the answer. The slides are in French, as published.",
-          notes: [
-            { title: "The hook", text: "Name the recruiter's pain on the very first image, so they recognise themselves." },
-            { title: "Problem 1", text: "Too many off-target applications: a concrete, numbered fact every recruiter has lived." },
-            { title: "Problem 2", text: "Weeks lost for a single profile: we show what the problem costs." },
-            { title: "Problem 3", text: "The best talents do not reply: the frustration goes up a notch." },
-            { title: "The solution", text: "Tout-Talent only arrives now, with pre-vetted talents and a clear call to action." },
-          ],
-        },
       },
       {
         slug: "liam-partners",
@@ -171,6 +197,10 @@ const en: CreaDictionary = {
         role: "Content creation and brand identity",
         title: "Introducing an international business firm.",
         tagline: "A firm connecting companies, investors and project owners between Africa and the rest of the world.",
+        summary:
+          "Making it clear on LinkedIn who the firm is and why people should trust it. The brand told one visual at a time: the mission, the services, the team, then the call for partners.",
+        headlineResult: 0,
+        coverIds: ["liam-notre-mission", "liam-nos-services"],
         context:
           "LIAM Partners supports companies, investors, project owners and distributors, with one vision: to make Africa a global business hub.",
         challenge:
@@ -186,14 +216,6 @@ const en: CreaDictionary = {
           { value: "1", label: "consistent visual identity, from the first visual to the last" },
         ],
         lesson: "Before selling, a brand must clearly say who it is.",
-        featuredIds: [
-          "liam-notre-mission",
-          "liam-notre-vision",
-          "liam-nos-services",
-          "liam-notre-equipe",
-          "liam-positionnement-marque",
-          "liam-presence-geographique",
-        ],
       },
       {
         slug: "kawa-services",
@@ -203,6 +225,10 @@ const en: CreaDictionary = {
         role: "Growth Management Intern",
         title: "Explaining B2B software without jargon.",
         tagline: "Custom digital solutions for businesses, including FluidPay, for staff and payroll management.",
+        summary:
+          "Making payroll software appealing. Starting from the teams' real problems rather than from features, explaining the product step by step, and connecting content to prospecting.",
+        headlineResult: 1,
+        coverIds: ["kawa-2026-09-17_1", "kawa-2026-09-07_1"],
         context:
           "KAWA SERVICES builds custom digital solutions. FluidPay, its staff and payroll management solution, is designed for small and medium businesses.",
         challenge:
@@ -218,36 +244,94 @@ const en: CreaDictionary = {
           { value: "B2B", label: "content connected to a prospecting approach" },
         ],
         lesson: "Content gets attention. Relationships create opportunities.",
-        featuredIds: ["kawa-2026-09-17_1", "kawa-2026-09-07_1", "kawa-2026-09-10_1", "kawa-2026-09-15_fluidpay_1", "kawa-2026-09-22_1"],
-        carousel: {
-          slideIds: ["kawa-carousel-1", "kawa-carousel-2", "kawa-carousel-3", "kawa-carousel-4", "kawa-carousel-5", "kawa-carousel-6"],
-          title: "\"How FluidPay works\"",
-          intro: "A product explained as a journey: each slide answers a single question. The slides are in French, as published.",
-          notes: [
-            { title: "The promise", text: "Say straight away what changes: monthly payroll, from start to finish." },
-            { title: "Prepare", text: "Everything starts in one place: site, assignment, attendance." },
-            { title: "Approve", text: "Internal control without chasing people: approval levels, signatories." },
-            { title: "Pay", text: "Payment goes out right away, through Mobile Money. Not tomorrow, now." },
-            { title: "Track", text: "Every transaction stays visible: full history, traceability." },
-            { title: "The close", text: "From the first need to the last record, then the invitation to discover FluidPay." },
-          ],
-        },
       },
     ],
   },
-  gallery: {
+  creation: {
     eyebrow: "Work",
-    title: "What I have created.",
-    intro: "Posters, posts, carousels and short videos, published for brands and communities. Filter, click, zoom in.",
-    all: "All",
-    categories: {
-      events: "Events",
-      moments: "Moments",
-      recruitment: "Recruitment",
-      brand: "Brand messages",
-      identity: "Brand identity",
-      carousel: "Carousels",
-      video: "Videos",
+    title: "What I create.",
+    intro: "What was published, and what gets prepared before every post.",
+    publishedLabel: "Published",
+    behindLabel: "The work behind it",
+    behindIntro:
+      "What you don't see on a page, but what makes it work. These drafts show my working formats; the brands and figures are fictional.",
+    sampleBadge: "Fictional example",
+    visuals: {
+      title: "Visual design",
+      text: "Event posters, brand posts, job offers and carousel slides, published for four brands. Most are in French, as published.",
+      all: "All brands",
+      more: "Show all visuals",
+      less: "Show less",
+    },
+    videos: {
+      title: "Video",
+      text: "Short reels and spots to announce an event, present an offer or get a message across.",
+    },
+    carousels: {
+      title: "Carousels",
+      text: "A carousel is built like a conversation. Each slide has one job, and makes you want to swipe to the next.",
+      steps: [
+        { num: "01", title: "The hook", text: "Name the reader's pain on the very first slide, so they recognise themselves." },
+        { num: "02", title: "The problem", text: "Unpack it with a concrete fact they have already lived." },
+        { num: "03", title: "What it costs", text: "Show the time, money or opportunities lost." },
+        { num: "04", title: "The solution", text: "Bring the brand in only now, as the expected answer." },
+        { num: "05", title: "The action", text: "End with a clear call: sign up, get in touch, find out more." },
+      ],
+    },
+    calendar: {
+      title: "Editorial calendar",
+      text: "One planned publishing week: a channel, a format and a goal for every topic.",
+      brand: "Typical week · Fictional brand",
+      headers: ["Day", "Channel", "Format", "Topic", "Goal"],
+      rows: [
+        { day: "Monday", channel: "LinkedIn", format: "Quote", topic: "The line that kicks off the week", goal: "Visibility" },
+        { day: "Tuesday", channel: "Facebook", format: "Poster", topic: "Saturday's workshop announcement", goal: "Sign-ups" },
+        { day: "Wednesday", channel: "LinkedIn", format: "Carousel", topic: "3 mistakes beginners make", goal: "Engagement" },
+        { day: "Thursday", channel: "Facebook", format: "Short video", topic: "A client tells their before / after", goal: "Trust" },
+        { day: "Friday", channel: "LinkedIn", format: "Text post", topic: "Behind the scenes with the team", goal: "Closeness" },
+        { day: "Saturday", channel: "Facebook", format: "Photos", topic: "Thank you to the workshop participants", goal: "Loyalty" },
+      ],
+    },
+    persona: {
+      title: "Persona",
+      text: "Before writing, I describe the person we are talking to: what they want, what blocks them, what makes them decide.",
+      name: "HR manager, 30",
+      fields: [
+        { label: "Their goal", value: "Hire a reliable tech profile, fast." },
+        { label: "Their frustration", value: "Dozens of off-target applications to sort." },
+        { label: "Where they get information", value: "LinkedIn, professional WhatsApp groups." },
+        { label: "What makes them decide", value: "Concrete proof and a quick contact." },
+        { label: "Key message", value: "\"Vetted profiles, in a few days.\"" },
+      ],
+    },
+    brief: {
+      title: "Campaign brief",
+      text: "One page to align everyone before creating: what we want to achieve, with whom, and how we will know it worked.",
+      campaign: "\"Back to school\" campaign · Fictional brand",
+      fields: [
+        { label: "Goal", value: "Fill the seats of the back-to-school training." },
+        { label: "Audience", value: "Young graduates looking for a first job." },
+        { label: "Key message", value: "An in-demand skill, in six weeks." },
+        { label: "Proof", value: "Testimonials from past participants." },
+        { label: "Formats", value: "1 poster, 1 carousel, 2 short videos." },
+        { label: "Call to action", value: "Sign up before the deadline." },
+        { label: "Metric", value: "Number of sign-ups." },
+      ],
+    },
+    dashboard: {
+      title: "Results tracking",
+      text: "Every month, I look at what works and what does not, then I adjust the plan.",
+      period: "Monthly review · Fictional figures",
+      kpis: [
+        { label: "Reach", value: "12,400", trend: "+18%" },
+        { label: "Engagement rate", value: "6.2%", trend: "+1.4 pt" },
+        { label: "Link clicks", value: "540", trend: "+22%" },
+        { label: "Sign-ups", value: "87", trend: "+31%" },
+      ],
+      keepLabel: "Keep",
+      keep: "\"Problem, then solution\" carousels: they get the most saves.",
+      adjustLabel: "Adjust",
+      adjust: "Post videos in the evening rather than in the morning.",
     },
     orgs: {
       gavel: "Gavel Club",
@@ -256,43 +340,10 @@ const en: CreaDictionary = {
       kawa: "KAWA SERVICES",
       autre: "Personal work",
     },
-    more: "Show more work",
     close: "Close",
     prev: "Previous",
     next: "Next",
     videoLabel: "Video",
-  },
-  skills: {
-    eyebrow: "Skills",
-    title: "Think like a strategist. Deliver like a creative.",
-    intro: "Marketing that works needs both: knowing where to go, and knowing how to build what gets you there.",
-    groups: [
-      {
-        title: "Strategy and business",
-        items: [
-          "Brand positioning",
-          "Content strategy",
-          "Editorial planning",
-          "Storytelling",
-          "B2B prospecting",
-          "CRM and sales follow-up",
-          "Data analysis",
-          "A/B testing",
-        ],
-      },
-      {
-        title: "Creative",
-        items: ["Visual identity", "Posters and posts", "Carousels", "Short videos", "Job offers", "Copywriting"],
-      },
-      {
-        title: "Communication",
-        items: ["Public speaking", "Session facilitation", "Public relations", "Team coordination"],
-      },
-      {
-        title: "Tools",
-        items: ["Canva", "AI tools", "Microsoft Office", "Google Workspace", "Trello", "Slack"],
-      },
-    ],
   },
   about: {
     eyebrow: "About",
@@ -307,16 +358,6 @@ const en: CreaDictionary = {
       "Digital Marketing, FORCE-N Senegal (UN-CHK), 2025",
       "Community Management, 2024",
       "B.Sc. in Embedded Systems and IoT, IFRI-UAC, 2025",
-    ],
-  },
-  services: {
-    eyebrow: "What I do",
-    title: "What I can do for your brand.",
-    items: [
-      { title: "Content strategy", text: "Clarify the message, choose the topics, the channels and the publishing rhythm." },
-      { title: "Visual design", text: "Posts, carousels, event posters, job offers, short videos." },
-      { title: "Page management", text: "LinkedIn and Facebook, with an identity people recognise." },
-      { title: "From content to prospecting", text: "Connect what you publish to business opportunities, all the way to the meeting." },
     ],
   },
   contact: {

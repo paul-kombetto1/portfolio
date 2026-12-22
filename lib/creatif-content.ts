@@ -1,4 +1,4 @@
-import type { CreaCategory, CreaDictionary, CreaLang, CreaOrgId } from "@/lib/creatif-types";
+import type { CreaCase, CreaCategory, CreaDictionary, CreaLang, CreaOrgId } from "@/lib/creatif-types";
 import { CREA_MEDIA, type CreaMedia } from "@/content/creatif/media";
 import fr from "@/content/creatif/fr";
 import en from "@/content/creatif/en";
@@ -30,6 +30,47 @@ export function getPortraitMedia(): CreaMedia | undefined {
 
 export function getGalleryMedia(): CreaMedia[] {
   return CREA_MEDIA.filter((item) => item.id !== "portrait" && item.cat !== "portrait");
+}
+
+export function getVisualsMedia(): CreaMedia[] {
+  return CREA_MEDIA.filter(
+    (item) => item.kind === "image" && item.id !== "portrait" && item.cat !== "portrait",
+  );
+}
+
+export function getVideosMedia(): CreaMedia[] {
+  return CREA_MEDIA.filter((item) => item.kind === "video");
+}
+
+export function getOrgMedia(org: CreaOrgId): { images: CreaMedia[]; videos: CreaMedia[] } {
+  const images: CreaMedia[] = [];
+  const videos: CreaMedia[] = [];
+
+  for (const item of CREA_MEDIA) {
+    if (item.org !== org || item.id === "portrait" || item.cat === "portrait") continue;
+    if (item.kind === "video") {
+      videos.push(item);
+    } else {
+      images.push(item);
+    }
+  }
+
+  return { images, videos };
+}
+
+export function getCaseSlugs(): string[] {
+  return fr.cases.items.map((item) => item.slug);
+}
+
+export function getCaseBySlug(
+  lang: CreaLang,
+  slug: string,
+): { item: CreaCase; index: number; next: CreaCase } | undefined {
+  const items = getCreaDictionary(lang).cases.items;
+  const index = items.findIndex((c) => c.slug === slug);
+  if (index === -1) return undefined;
+  const next = items[(index + 1) % items.length];
+  return { item: items[index], index, next };
 }
 
 /**
@@ -95,21 +136,19 @@ export function isCreaCategory(cat: string): cat is CreaCategory {
   );
 }
 
-export function formatMediaAlt(item: CreaMedia, dict: CreaDictionary, lang: CreaLang): string {
-  const orgLabel = isCreaOrgId(item.org) ? dict.gallery.orgs[item.org] : item.org;
-  const catLabel = isCreaCategory(item.cat) ? dict.gallery.categories[item.cat] : item.cat;
-  if (lang === "fr") {
-    return `Création pour ${orgLabel}, ${catLabel}, ${item.year}`;
-  }
-  return `Creative work for ${orgLabel}, ${catLabel}, ${item.year}`;
-}
-
 export function getOrgLabel(item: CreaMedia, dict: CreaDictionary): string {
-  return isCreaOrgId(item.org) ? dict.gallery.orgs[item.org] : item.org;
+  return isCreaOrgId(item.org) ? dict.creation.orgs[item.org] : item.org;
 }
 
-export function getCatLabel(item: CreaMedia, dict: CreaDictionary): string {
-  return isCreaCategory(item.cat) ? dict.gallery.categories[item.cat] : item.cat;
+export function formatMediaAlt(item: CreaMedia, dict: CreaDictionary, lang: CreaLang): string {
+  const orgLabel = getOrgLabel(item, dict);
+  if (item.kind === "video") {
+    return `${dict.creation.videoLabel} · ${orgLabel} · ${item.year}`;
+  }
+  if (lang === "fr") {
+    return `Création pour ${orgLabel}, ${item.year}`;
+  }
+  return `Creative work for ${orgLabel}, ${item.year}`;
 }
 
 export type AccentSegment = {

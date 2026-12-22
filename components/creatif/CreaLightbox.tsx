@@ -6,7 +6,7 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import type { CreaDictionary, CreaLang } from "@/lib/creatif-types";
 import type { CreaMedia } from "@/content/creatif/media";
 import { asset } from "@/lib/asset";
-import { formatMediaAlt, getCatLabel, getOrgLabel } from "@/lib/creatif-content";
+import { formatMediaAlt, getOrgLabel } from "@/lib/creatif-content";
 import { pauseCreaScroll } from "./crea-scroll-store";
 
 type CreaLightboxProps = {
@@ -112,8 +112,12 @@ export function CreaLightbox({
               </span>
               <span className="text-[#CBD5E1]">·</span>
               <span className="text-[#2563EB]">{currentItem.year}</span>
-              <span className="text-[#CBD5E1]">·</span>
-              <span>{getCatLabel(currentItem, dict)}</span>
+              {currentItem.kind === "video" && (
+                <>
+                  <span className="text-[#CBD5E1]">·</span>
+                  <span>{dict.creation.videoLabel}</span>
+                </>
+              )}
             </div>
 
             <div className="flex items-center gap-3">
@@ -123,10 +127,10 @@ export function CreaLightbox({
               <button
                 type="button"
                 onClick={onClose}
-                aria-label={dict.gallery.close}
+                aria-label={dict.creation.close}
                 className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1] bg-white px-4 py-2 text-xs font-semibold text-[#0F172A] transition-colors hover:border-[#2563EB] hover:bg-[#2563EB] hover:text-white"
               >
-                <span>{dict.gallery.close}</span>
+                <span>{dict.creation.close}</span>
                 <X className="h-4 w-4" />
               </button>
             </div>
@@ -141,7 +145,7 @@ export function CreaLightbox({
               <button
                 type="button"
                 onClick={goPrev}
-                aria-label={dict.gallery.prev}
+                aria-label={dict.creation.prev}
                 className="absolute left-0 z-10 hidden h-12 w-12 items-center justify-center rounded-full border border-[#DBEAFE] bg-white/95 text-[#0F172A] shadow-sm transition-colors hover:border-[#2563EB] hover:bg-[#2563EB] hover:text-white md:inline-flex"
               >
                 <ChevronLeft className="h-5 w-5" />
@@ -184,7 +188,7 @@ export function CreaLightbox({
               <button
                 type="button"
                 onClick={goNext}
-                aria-label={dict.gallery.next}
+                aria-label={dict.creation.next}
                 className="absolute right-0 z-10 hidden h-12 w-12 items-center justify-center rounded-full border border-[#DBEAFE] bg-white/95 text-[#0F172A] shadow-sm transition-colors hover:border-[#2563EB] hover:bg-[#2563EB] hover:text-white md:inline-flex"
               >
                 <ChevronRight className="h-5 w-5" />
@@ -205,7 +209,7 @@ export function CreaLightbox({
                   className="inline-flex items-center gap-1.5 rounded-full border border-[#CBD5E1] bg-white px-4 py-2 text-xs font-semibold text-[#0F172A] transition-colors hover:border-[#2563EB] hover:text-[#2563EB]"
                 >
                   <ChevronLeft className="h-4 w-4" />
-                  <span>{dict.gallery.prev}</span>
+                  <span>{dict.creation.prev}</span>
                 </button>
                 <span className="crea-mono text-xs font-semibold text-[#2563EB]">
                   {String(currentIndex + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
@@ -215,7 +219,7 @@ export function CreaLightbox({
                   onClick={goNext}
                   className="inline-flex items-center gap-1.5 rounded-full border border-[#CBD5E1] bg-white px-4 py-2 text-xs font-semibold text-[#0F172A] transition-colors hover:border-[#2563EB] hover:text-[#2563EB]"
                 >
-                  <span>{dict.gallery.next}</span>
+                  <span>{dict.creation.next}</span>
                   <ChevronRight className="h-4 w-4" />
                 </button>
               </div>

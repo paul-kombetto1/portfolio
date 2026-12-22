@@ -297,7 +297,7 @@ export function CreaHero({
           {/* Right column: scroll hint */}
           <div className="order-3 hidden lg:pointer-events-auto lg:col-span-4 lg:flex lg:flex-col lg:items-end lg:justify-end lg:pb-8">
             <a
-              href="#stats"
+              href="#expertise"
               className="crea-mono inline-flex flex-col items-end gap-3 rounded-2xl border border-[#E2E8F0] bg-white/85 px-4 py-3.5 text-[11px] font-medium uppercase tracking-[0.18em] text-[#475569] backdrop-blur-md transition-colors hover:border-[#2563EB] hover:text-[#2563EB]"
             >
               <span>{dict.hero.scrollHint}</span>

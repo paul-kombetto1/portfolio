@@ -255,6 +255,34 @@ body:has(.crea-root) {
     border-color 0.2s ease;
 }
 
+/* Dense miniature thumbnail grid (4 mobile, 6 tablet, 8 desktop, 10 at >=1440px) */
+.crea-thumb-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+@media (min-width: 640px) {
+  .crea-thumb-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .crea-thumb-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .crea-thumb-grid {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
+
 @media (pointer: coarse), (hover: none) {
   .crea-cursor {
     display: none !important;

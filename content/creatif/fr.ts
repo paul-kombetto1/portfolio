@@ -4,15 +4,15 @@ const fr: CreaDictionary = {
   meta: {
     title: "Paul KOMBETTO · Marketing digital, stratégie et création",
     description:
-      "Portfolio marketing et création de Paul KOMBETTO : stratégie de contenu, positionnement, prospection B2B et création de visuels pour des marques et des communautés.",
+      "Portfolio marketing et création de Paul KOMBETTO : stratégie de contenu, positionnement, prospection B2B et création de visuels et de vidéos pour des marques et des communautés.",
   },
   nav: {
     brand: "PK / création",
     links: [
+      { label: "Ce que je fais", href: "#expertise" },
       { label: "Méthode", href: "#method" },
       { label: "Études de cas", href: "#work" },
-      { label: "Créations", href: "#gallery" },
-      { label: "Compétences", href: "#skills" },
+      { label: "Créations", href: "#creation" },
       { label: "À propos", href: "#about" },
       { label: "Contact", href: "#contact" },
     ],
@@ -30,6 +30,41 @@ const fr: CreaDictionary = {
     ctaContact: "Me contacter",
     scrollHint: "Faites défiler",
     portraitAlt: "Portrait en noir et blanc de Paul KOMBETTO",
+  },
+  expertise: {
+    eyebrow: "Ce que je fais",
+    title: "Penser la marque. La rendre visible. La faire grandir.",
+    intro:
+      "Une marque a besoin de trois choses : savoir quoi dire, le montrer avec régularité, et transformer l'attention en résultats. Je fais les trois.",
+    pillars: [
+      {
+        num: "01",
+        title: "Penser la stratégie",
+        text: "Je clarifie ce que la marque doit dire, à qui, sur quels canaux et à quel rythme.",
+        items: ["Positionnement de marque", "Stratégie de contenu", "Plan éditorial", "Storytelling", "Analyse de données", "A/B testing"],
+      },
+      {
+        num: "02",
+        title: "Créer le contenu",
+        text: "Je fabrique ce qui porte le message, avec une identité qu'on reconnaît au premier regard.",
+        items: ["Identité visuelle", "Affiches et posts", "Carrousels", "Vidéos courtes", "Offres d'emploi", "Rédaction"],
+      },
+      {
+        num: "03",
+        title: "Faire grandir la marque",
+        text: "Je relie ce qu'on publie aux résultats : inscriptions, prospects, rendez-vous.",
+        items: [
+          "Animation de pages LinkedIn et Facebook",
+          "Prospection B2B",
+          "CRM et suivi commercial",
+          "Relations publiques",
+          "Prise de parole en public",
+          "Coordination d'équipe",
+        ],
+      },
+    ],
+    toolsLabel: "Mes outils",
+    tools: ["Canva", "Outils d'IA", "Microsoft Office", "Google Workspace", "Trello", "Slack"],
   },
   stats: {
     title: "Des résultats, pas seulement des visuels.",
@@ -81,16 +116,19 @@ const fr: CreaDictionary = {
   cases: {
     eyebrow: "Études de cas",
     title: "Quatre marques, quatre façons de se faire connaître.",
-    intro:
-      "Pour chacune : le défi de départ, la stratégie, les résultats et les visuels publiés.",
+    intro: "Le résumé de chaque mission. Ouvrez l'étude complète pour voir le défi, la stratégie, les résultats et tous les visuels.",
     labels: {
       context: "Le contexte",
       challenge: "Le défi",
       strategy: "La stratégie",
       results: "Les résultats",
       lesson: "Ce que j'en retiens",
-      carousel: "Anatomie d'un carrousel",
-      slide: "Slide",
+      readMore: "Voir l'étude de cas complète",
+      back: "Retour aux études de cas",
+      visuals: "Les visuels créés",
+      videos: "Les vidéos",
+      next: "Étude de cas suivante",
+      role: "Mon rôle",
     },
     items: [
       {
@@ -101,6 +139,10 @@ const fr: CreaDictionary = {
         role: "Vice-Président Relations publiques",
         title: "Faire vivre une communauté chaque semaine.",
         tagline: "Club d'art oratoire et de leadership affilié à Toastmasters, à Abomey-Calavi.",
+        summary:
+          "Donner envie à des étudiants très occupés de venir chaque semaine. Une affiche par séance, un merci après chaque rendez-vous et une identité unique ont fait vivre la page toute l'année.",
+        headlineResult: 0,
+        coverIds: ["gavel-2025-03-15_1", "gavel-2025-07-24_1"],
         context:
           "Le Gavel Club Ganiatou Sambaou réunit des étudiants qui veulent apprendre à prendre la parole en public et à diriger. Le club vit de ses séances : sans public, il n'y a pas de club.",
         challenge:
@@ -117,14 +159,6 @@ const fr: CreaDictionary = {
         ],
         lesson: "La régularité vaut plus qu'un coup d'éclat.",
         extra: "J'ai aussi animé l'une des formations du club : « L'art d'écouter, la clé invisible pour captiver et convaincre son auditoire ».",
-        featuredIds: [
-          "gavel-2025-03-15_1",
-          "gavel-2025-07-24_1",
-          "gavel-2025-07-12_1",
-          "gavel-2025-04-08_1",
-          "gavel-2025-03-08_1",
-          "gavel-2025-09-11_1",
-        ],
       },
       {
         slug: "tout-talent",
@@ -134,6 +168,10 @@ const fr: CreaDictionary = {
         role: "AI & Tech Applied Growth Intern",
         title: "Rendre le recrutement IT simple à comprendre.",
         tagline: "Plateforme de recrutement dédiée aux profils IT et marketing digital, à Cotonou.",
+        summary:
+          "Parler à deux publics à la fois : les recruteurs et les talents. Des messages qui partent de la douleur du recruteur, des offres d'emploi au format fixe et des carrousels qui racontent un problème puis sa solution.",
+        headlineResult: 0,
+        coverIds: ["tt-2025-04-09_1", "tt-2025-04-14_1"],
         context:
           "Tout-Talent parle à deux publics à la fois : les entreprises qui recrutent des profils tech, et les talents qui cherchent un poste.",
         challenge:
@@ -150,19 +188,6 @@ const fr: CreaDictionary = {
           { value: "18", label: "publications en deux mois, dont deux vidéos" },
         ],
         lesson: "Quand on parle de la douleur du client, il écoute.",
-        featuredIds: ["tt-2025-04-09_1", "tt-2025-03-19_2", "tt-2025-04-14_1", "tt-2025-05-05_1", "tt-2025-04-02_1", "tt-solution"],
-        carousel: {
-          slideIds: ["tt-carousel-1", "tt-carousel-2", "tt-carousel-3", "tt-carousel-4", "tt-carousel-5"],
-          title: "« 3 frustrations des recruteurs IT »",
-          intro: "Un carrousel construit comme une conversation : on nomme le problème, on le détaille, puis on apporte la réponse.",
-          notes: [
-            { title: "L'accroche", text: "Nommer la douleur du recruteur dès la première image, pour qu'il se reconnaisse." },
-            { title: "Problème 1", text: "Trop de candidatures hors sujet : un fait concret, chiffré, que tout recruteur a vécu." },
-            { title: "Problème 2", text: "Des semaines perdues pour un seul profil : on montre ce que le problème coûte." },
-            { title: "Problème 3", text: "Les meilleurs talents ne répondent pas : la frustration monte d'un cran." },
-            { title: "La solution", text: "Tout-Talent arrive seulement maintenant, avec des talents pré-validés et un appel à l'action clair." },
-          ],
-        },
       },
       {
         slug: "liam-partners",
@@ -172,6 +197,10 @@ const fr: CreaDictionary = {
         role: "Création de contenu et identité de marque",
         title: "Présenter un cabinet d'affaires international.",
         tagline: "Cabinet qui met en relation entreprises, investisseurs et porteurs de projets entre l'Afrique et le reste du monde.",
+        summary:
+          "Faire comprendre sur LinkedIn qui est le cabinet et pourquoi lui faire confiance. La marque racontée un visuel à la fois : la mission, les services, l'équipe, puis l'appel à partenaires.",
+        headlineResult: 0,
+        coverIds: ["liam-notre-mission", "liam-nos-services"],
         context:
           "LIAM Partners accompagne des entreprises, des investisseurs, des porteurs de projets et des distributeurs, avec une vision : faire de l'Afrique un carrefour d'affaires mondial.",
         challenge:
@@ -187,14 +216,6 @@ const fr: CreaDictionary = {
           { value: "1", label: "identité visuelle cohérente, du premier au dernier visuel" },
         ],
         lesson: "Avant de vendre, une marque doit dire clairement qui elle est.",
-        featuredIds: [
-          "liam-notre-mission",
-          "liam-notre-vision",
-          "liam-nos-services",
-          "liam-notre-equipe",
-          "liam-positionnement-marque",
-          "liam-presence-geographique",
-        ],
       },
       {
         slug: "kawa-services",
@@ -204,6 +225,10 @@ const fr: CreaDictionary = {
         role: "Growth Management Intern",
         title: "Expliquer un logiciel B2B sans jargon.",
         tagline: "Solutions digitales sur mesure pour les entreprises, dont FluidPay, pour la gestion des collaborateurs et de la paie.",
+        summary:
+          "Rendre attirant un logiciel de paie. Partir des problèmes concrets des équipes plutôt que des fonctionnalités, expliquer le produit étape par étape et relier le contenu à la prospection.",
+        headlineResult: 1,
+        coverIds: ["kawa-2026-09-17_1", "kawa-2026-09-07_1"],
         context:
           "KAWA SERVICES conçoit des solutions digitales sur mesure. FluidPay, sa solution de gestion des collaborateurs et de la paie, s'adresse aux PME.",
         challenge:
@@ -219,36 +244,94 @@ const fr: CreaDictionary = {
           { value: "B2B", label: "un contenu relié à une démarche de prospection" },
         ],
         lesson: "Le contenu attire l'attention. La relation crée l'opportunité.",
-        featuredIds: ["kawa-2026-09-17_1", "kawa-2026-09-07_1", "kawa-2026-09-10_1", "kawa-2026-09-15_fluidpay_1", "kawa-2026-09-22_1"],
-        carousel: {
-          slideIds: ["kawa-carousel-1", "kawa-carousel-2", "kawa-carousel-3", "kawa-carousel-4", "kawa-carousel-5", "kawa-carousel-6"],
-          title: "« Comment FluidPay marche »",
-          intro: "Un produit expliqué comme un parcours : chaque slide répond à une seule question.",
-          notes: [
-            { title: "La promesse", text: "Dire tout de suite ce qui change : le paiement mensuel, du début à la fin." },
-            { title: "Préparer", text: "Tout part d'un seul endroit : chantier, mission, présence." },
-            { title: "Valider", text: "Le contrôle interne sans relances : niveaux d'approbation, signataires." },
-            { title: "Payer", text: "Le paiement part tout de suite, en Mobile Money. Pas demain, maintenant." },
-            { title: "Suivre", text: "Chaque transaction reste visible : historique complet, traçabilité." },
-            { title: "La conclusion", text: "Du premier besoin à la dernière trace, puis l'invitation à découvrir FluidPay." },
-          ],
-        },
       },
     ],
   },
-  gallery: {
+  creation: {
     eyebrow: "Créations",
-    title: "Ce que j'ai créé.",
-    intro: "Affiches, posts, carrousels et vidéos courtes, publiés pour des marques et des communautés. Filtrez, cliquez, agrandissez.",
-    all: "Tout",
-    categories: {
-      events: "Événements",
-      moments: "Moments",
-      recruitment: "Recrutement",
-      brand: "Messages de marque",
-      identity: "Identité de marque",
-      carousel: "Carrousels",
-      video: "Vidéos",
+    title: "Ce que je crée.",
+    intro: "Ce qui a été publié, et ce qui se prépare avant chaque publication.",
+    publishedLabel: "Publié",
+    behindLabel: "Le travail derrière",
+    behindIntro:
+      "Ce qu'on ne voit pas sur une page, mais qui fait qu'elle marche. Ces ébauches montrent mes formats de travail ; les marques et les chiffres sont fictifs.",
+    sampleBadge: "Exemple fictif",
+    visuals: {
+      title: "Création visuelle",
+      text: "Affiches d'événements, posts de marque, offres d'emploi et slides de carrousels, publiés pour quatre marques.",
+      all: "Toutes les marques",
+      more: "Voir tous les visuels",
+      less: "Réduire",
+    },
+    videos: {
+      title: "Création vidéo",
+      text: "Reels et spots courts pour annoncer un événement, présenter une offre ou faire passer un message.",
+    },
+    carousels: {
+      title: "Carrousels",
+      text: "Un carrousel se construit comme une conversation. Chaque slide a un seul rôle, et donne envie de passer à la suivante.",
+      steps: [
+        { num: "01", title: "L'accroche", text: "Nommer la douleur du lecteur dès la première slide, pour qu'il se reconnaisse." },
+        { num: "02", title: "Le problème", text: "Le détailler avec un fait concret qu'il a déjà vécu." },
+        { num: "03", title: "Ce que ça coûte", text: "Montrer le temps, l'argent ou les occasions perdus." },
+        { num: "04", title: "La solution", text: "Amener la marque seulement maintenant, comme la réponse attendue." },
+        { num: "05", title: "L'action", text: "Finir par un appel clair : s'inscrire, écrire, découvrir." },
+      ],
+    },
+    calendar: {
+      title: "Calendrier éditorial",
+      text: "Une semaine de publication planifiée : un canal, un format et un objectif pour chaque sujet.",
+      brand: "Semaine type · Marque fictive",
+      headers: ["Jour", "Canal", "Format", "Sujet", "Objectif"],
+      rows: [
+        { day: "Lundi", channel: "LinkedIn", format: "Citation", topic: "La phrase qui lance la semaine", goal: "Visibilité" },
+        { day: "Mardi", channel: "Facebook", format: "Affiche", topic: "Annonce de l'atelier de samedi", goal: "Inscriptions" },
+        { day: "Mercredi", channel: "LinkedIn", format: "Carrousel", topic: "3 erreurs que font les débutants", goal: "Engagement" },
+        { day: "Jeudi", channel: "Facebook", format: "Vidéo courte", topic: "Un client raconte son avant / après", goal: "Confiance" },
+        { day: "Vendredi", channel: "LinkedIn", format: "Post texte", topic: "Les coulisses de l'équipe", goal: "Proximité" },
+        { day: "Samedi", channel: "Facebook", format: "Photos", topic: "Merci aux participants de l'atelier", goal: "Fidélisation" },
+      ],
+    },
+    persona: {
+      title: "Persona",
+      text: "Avant d'écrire, je décris la personne à qui l'on parle : ce qu'elle veut, ce qui la bloque, ce qui la décide.",
+      name: "Responsable RH, 30 ans",
+      fields: [
+        { label: "Son objectif", value: "Recruter vite un profil technique fiable." },
+        { label: "Sa frustration", value: "Des dizaines de candidatures hors sujet à trier." },
+        { label: "Où elle s'informe", value: "LinkedIn, groupes WhatsApp professionnels." },
+        { label: "Ce qui la décide", value: "Une preuve concrète et un contact rapide." },
+        { label: "Le message clé", value: "« Des profils vérifiés, en quelques jours. »" },
+      ],
+    },
+    brief: {
+      title: "Brief de campagne",
+      text: "Une page pour aligner tout le monde avant de créer : ce qu'on veut obtenir, auprès de qui, et comment on saura que ça a marché.",
+      campaign: "Campagne « Rentrée » · Marque fictive",
+      fields: [
+        { label: "Objectif", value: "Remplir les places de la formation de rentrée." },
+        { label: "Cible", value: "Jeunes diplômés qui cherchent un premier emploi." },
+        { label: "Message clé", value: "Une compétence recherchée, en six semaines." },
+        { label: "Preuve", value: "Témoignages d'anciens participants." },
+        { label: "Formats", value: "1 affiche, 1 carrousel, 2 vidéos courtes." },
+        { label: "Appel à l'action", value: "S'inscrire avant la date limite." },
+        { label: "Indicateur", value: "Nombre d'inscriptions." },
+      ],
+    },
+    dashboard: {
+      title: "Suivi des résultats",
+      text: "Chaque mois, je regarde ce qui marche et ce qui ne marche pas, puis j'ajuste le plan.",
+      period: "Bilan mensuel · Chiffres fictifs",
+      kpis: [
+        { label: "Portée", value: "12 400", trend: "+18 %" },
+        { label: "Taux d'engagement", value: "6,2 %", trend: "+1,4 pt" },
+        { label: "Clics vers le lien", value: "540", trend: "+22 %" },
+        { label: "Inscriptions", value: "87", trend: "+31 %" },
+      ],
+      keepLabel: "On garde",
+      keep: "Les carrousels « problème puis solution » : ce sont eux qui génèrent le plus d'enregistrements.",
+      adjustLabel: "On ajuste",
+      adjust: "Publier les vidéos le soir plutôt que le matin.",
     },
     orgs: {
       gavel: "Gavel Club",
@@ -257,50 +340,10 @@ const fr: CreaDictionary = {
       kawa: "KAWA SERVICES",
       autre: "Création personnelle",
     },
-    more: "Voir plus de créations",
     close: "Fermer",
     prev: "Précédent",
     next: "Suivant",
     videoLabel: "Vidéo",
-  },
-  skills: {
-    eyebrow: "Compétences",
-    title: "Penser comme un stratège. Livrer comme un créatif.",
-    intro: "Le marketing qui marche demande les deux : savoir où aller, et savoir fabriquer ce qui y mène.",
-    groups: [
-      {
-        title: "Stratégie et business",
-        items: [
-          "Positionnement de marque",
-          "Stratégie de contenu",
-          "Plan éditorial",
-          "Storytelling",
-          "Prospection B2B",
-          "CRM et suivi commercial",
-          "Analyse de données",
-          "A/B testing",
-        ],
-      },
-      {
-        title: "Création",
-        items: [
-          "Identité visuelle",
-          "Affiches et posts",
-          "Carrousels",
-          "Vidéos courtes",
-          "Offres d'emploi",
-          "Rédaction",
-        ],
-      },
-      {
-        title: "Communication",
-        items: ["Prise de parole en public", "Animation de séances", "Relations publiques", "Coordination d'équipe"],
-      },
-      {
-        title: "Outils",
-        items: ["Canva", "Outils d'IA", "Microsoft Office", "Google Workspace", "Trello", "Slack"],
-      },
-    ],
   },
   about: {
     eyebrow: "À propos",
@@ -315,16 +358,6 @@ const fr: CreaDictionary = {
       "Digital Marketing, FORCE-N Sénégal (UN-CHK), 2025",
       "Community Management, 2024",
       "Licence en systèmes embarqués et IoT, IFRI-UAC, 2025",
-    ],
-  },
-  services: {
-    eyebrow: "Ce que je fais",
-    title: "Ce que je peux faire pour votre marque.",
-    items: [
-      { title: "Stratégie de contenu", text: "Clarifier le message, choisir les sujets, les canaux et le rythme de publication." },
-      { title: "Création de visuels", text: "Posts, carrousels, affiches d'événements, offres d'emploi, vidéos courtes." },
-      { title: "Animation de pages", text: "LinkedIn et Facebook, avec une identité que l'on reconnaît." },
-      { title: "Du contenu à la prospection", text: "Relier ce qu'on publie aux opportunités commerciales, jusqu'au rendez-vous." },
     ],
   },
   contact: {

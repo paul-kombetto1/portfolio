@@ -1,12 +1,16 @@
 // Types du portfolio « Marketing & Création » (espace /creatif/[lang]/).
 // Les textes vivent dans content/creatif/fr.ts et en.ts ; les médias dans content/creatif/media.ts.
+//
+// Ordre de la page d'accueil :
+//   hero → expertise (+ stats) → method → cases (résumés) → creation → about → contact
+// Chaque étude de cas a sa page complète : /creatif/[lang]/cas/[slug]/
 
 export type CreaLang = "fr" | "en";
 
 /** Organisations, dans l'ordre chronologique d'arrivée (pas de dates affichées, seulement les années). */
 export type CreaOrgId = "gavel" | "touttalent" | "liam" | "kawa" | "autre";
 
-/** Filtres de la galerie. */
+/** Catégories techniques des médias (media.ts). Elles ne sont plus affichées comme filtres. */
 export type CreaCategory =
   | "events"
   | "moments"
@@ -20,16 +24,7 @@ export type CreaStat = { value: string; label: string; source: string };
 
 export type CreaStep = { num: string; title: string; text: string };
 
-export type CreaSlideNote = { title: string; text: string };
-
-export type CreaCarousel = {
-  /** Identifiants des slides dans content/creatif/media.ts, dans l'ordre. */
-  slideIds: string[];
-  title: string;
-  intro: string;
-  /** Une annotation par slide, même ordre que slideIds. */
-  notes: CreaSlideNote[];
-};
+export type CreaPillar = { num: string; title: string; text: string; items: string[] };
 
 export type CreaCase = {
   slug: string;
@@ -39,22 +34,28 @@ export type CreaCase = {
   role: string;
   title: string;
   tagline: string;
+  /** Résumé de deux phrases maximum, affiché sur l'accueil. */
+  summary: string;
+  /** Le résultat mis en avant sur la carte de l'accueil (index dans results). */
+  headlineResult: number;
+  /** Deux visuels miniatures pour la carte de l'accueil. */
+  coverIds: [string, string];
   context: string;
   challenge: string;
   /** La stratégie, en étapes courtes. */
   strategy: string[];
-  /** Les résultats mis en avant (chiffre + libellé). */
+  /** Les résultats (chiffre + libellé). */
   results: { value: string; label: string }[];
   lesson: string;
-  /** Visuels phares de l'étude (identifiants média). */
-  featuredIds: string[];
-  carousel?: CreaCarousel;
   extra?: string;
 };
 
-export type CreaSkillGroup = { title: string; items: string[] };
+/** Une ligne de l'ébauche de calendrier éditorial (données fictives). */
+export type CreaCalendarRow = { day: string; channel: string; format: string; topic: string; goal: string };
 
-export type CreaService = { title: string; text: string };
+export type CreaField = { label: string; value: string };
+
+export type CreaKpi = { label: string; value: string; trend: string };
 
 export type CreaDictionary = {
   meta: { title: string; description: string };
@@ -76,25 +77,70 @@ export type CreaDictionary = {
     scrollHint: string;
     portraitAlt: string;
   };
-  stats: { title: string; items: CreaStat[] };
-  method: { eyebrow: string; title: string; intro: string; steps: CreaStep[] };
-  cases: { eyebrow: string; title: string; intro: string; labels: CaseLabels; items: CreaCase[] };
-  gallery: {
+  /** Ce que je fais : remplace les anciennes sections « Compétences » et « Services ». */
+  expertise: {
     eyebrow: string;
     title: string;
     intro: string;
-    all: string;
-    categories: Record<CreaCategory, string>;
+    pillars: CreaPillar[];
+    toolsLabel: string;
+    tools: string[];
+  };
+  stats: { title: string; items: CreaStat[] };
+  method: { eyebrow: string; title: string; intro: string; steps: CreaStep[] };
+  cases: {
+    eyebrow: string;
+    title: string;
+    intro: string;
+    labels: {
+      context: string;
+      challenge: string;
+      strategy: string;
+      results: string;
+      lesson: string;
+      readMore: string;
+      back: string;
+      visuals: string;
+      videos: string;
+      next: string;
+      role: string;
+    };
+    items: CreaCase[];
+  };
+  creation: {
+    eyebrow: string;
+    title: string;
+    intro: string;
+    /** Groupe 1 : ce qui a été publié. */
+    publishedLabel: string;
+    /** Groupe 2 : le travail de l'ombre, montré en ébauches. */
+    behindLabel: string;
+    behindIntro: string;
+    /** Mention affichée sur chaque ébauche. */
+    sampleBadge: string;
+    visuals: { title: string; text: string; all: string; more: string; less: string };
+    videos: { title: string; text: string };
+    carousels: { title: string; text: string; steps: CreaStep[] };
+    calendar: { title: string; text: string; brand: string; headers: string[]; rows: CreaCalendarRow[] };
+    persona: { title: string; text: string; name: string; fields: CreaField[] };
+    brief: { title: string; text: string; campaign: string; fields: CreaField[] };
+    dashboard: {
+      title: string;
+      text: string;
+      period: string;
+      kpis: CreaKpi[];
+      keepLabel: string;
+      keep: string;
+      adjustLabel: string;
+      adjust: string;
+    };
     orgs: Record<CreaOrgId, string>;
-    more: string;
     close: string;
     prev: string;
     next: string;
     videoLabel: string;
   };
-  skills: { eyebrow: string; title: string; intro: string; groups: CreaSkillGroup[] };
   about: { eyebrow: string; title: string; paragraphs: string[]; signature: string; education: string[] };
-  services: { eyebrow: string; title: string; items: CreaService[] };
   contact: {
     eyebrow: string;
     title: string;
@@ -106,14 +152,4 @@ export type CreaDictionary = {
     ctaEmail: string;
     footer: string;
   };
-};
-
-export type CaseLabels = {
-  context: string;
-  challenge: string;
-  strategy: string;
-  results: string;
-  lesson: string;
-  carousel: string;
-  slide: string;
 };

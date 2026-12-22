@@ -8,13 +8,12 @@ import { CreaLoader } from "./CreaLoader";
 import { CreaCursor } from "./CreaCursor";
 import { CreaNav } from "./CreaNav";
 import { CreaHero } from "./CreaHero";
+import { CreaExpertise } from "./CreaExpertise";
 import { CreaStats } from "./CreaStats";
 import { CreaMethod } from "./CreaMethod";
 import { CreaCaseStudies } from "./CreaCaseStudies";
-import { CreaGallery } from "./CreaGallery";
-import { CreaSkills } from "./CreaSkills";
+import { CreaCreation } from "./CreaCreation";
 import { CreaAbout } from "./CreaAbout";
-import { CreaServices } from "./CreaServices";
 import { CreaContact } from "./CreaContact";
 import { CreaLightbox } from "./CreaLightbox";
 
@@ -86,27 +85,21 @@ export function CreaExperience({
           revealReady={heroRevealReady}
           onSelectMedia={handleSelectOrbitMedia}
         />
+        <CreaExpertise expertise={dict.expertise} />
         <CreaStats stats={dict.stats} />
         <CreaMethod method={dict.method} />
-        <CreaCaseStudies
-          lang={lang}
-          dict={dict}
-          mediaById={mediaById}
-          onOpenLightbox={handleOpenLightbox}
-        />
-        <CreaGallery
+        <CreaCaseStudies lang={lang} dict={dict} mediaById={mediaById} />
+        <CreaCreation
           lang={lang}
           dict={dict}
           media={galleryMedia}
           onOpenLightbox={handleOpenLightbox}
         />
-        <CreaSkills skills={dict.skills} />
         <CreaAbout
           about={dict.about}
           portraitAlt={dict.hero.portraitAlt}
           portraitMedia={portraitMedia}
         />
-        <CreaServices services={dict.services} />
         <CreaContact contact={dict.contact} />
       </main>
 
