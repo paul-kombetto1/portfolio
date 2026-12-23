@@ -31,17 +31,6 @@ export function PersoStory({ story }: { story: PersoDictionary["story"] }) {
             ))}
           </div>
         </div>
-        <dl className="mt-20 grid gap-4 sm:grid-cols-3">
-          {story.facts.map((f, i) => (
-            <div key={f.label} className="pp-card p-7" data-reveal data-reveal-delay={String(i * 0.08)}>
-              <dt className="sr-only">{f.label}</dt>
-              <dd>
-                <span className="pp-num block text-[2.75rem] md:text-[3.5rem]">{f.value}</span>
-                <span className="mt-3 block text-[0.95rem] font-medium">{f.label}</span>
-              </dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   );

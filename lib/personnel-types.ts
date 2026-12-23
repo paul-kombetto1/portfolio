@@ -57,10 +57,12 @@ export type PersoDictionary = {
     intro: string;
     ctaStory: string;
     ctaContact: string;
+    /** Chiffres d'accroche : les mêmes que l'en-tête du portfolio ingénieur. */
+    stats: PersoStat[];
     portrait: PersoPhoto;
     tags: string[];
   };
-  story: { eyebrow: string; title: string; paragraphs: string[]; quote: string; photo: PersoPhoto; facts: PersoStat[] };
+  story: { eyebrow: string; title: string; paragraphs: string[]; quote: string; photo: PersoPhoto };
   sides: { eyebrow: string; title: string; intro: string; items: PersoSide[] };
   leadership: { eyebrow: string; title: string; intro: string; items: PersoRole[]; mentorsTitle: string; mentors: string[] };
   events: { eyebrow: string; title: string; intro: string; kinds: Record<PersoEvent["kind"], string>; items: PersoEvent[] };

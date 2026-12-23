@@ -17,10 +17,10 @@ export function PersoHero({ hero }: { hero: PersoDictionary["hero"] }) {
           <h1 id="pp-hero-title" className="pp-h1 mt-3" data-reveal data-reveal-delay="0.1">
             <Accent text={hero.title} underline />
           </h1>
-          <p className="pp-lede mt-6 max-w-xl" data-reveal data-reveal-delay="0.2">
+          <p className="pp-lede mt-5 max-w-xl" data-reveal data-reveal-delay="0.2">
             {hero.intro}
           </p>
-          <div className="mt-8 flex flex-wrap gap-3" data-reveal data-reveal-delay="0.3">
+          <div className="mt-7 flex flex-wrap gap-3" data-reveal data-reveal-delay="0.3">
             <a href="#story" className="pp-btn pp-btn-primary">
               {hero.ctaStory}
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -31,13 +31,17 @@ export function PersoHero({ hero }: { hero: PersoDictionary["hero"] }) {
               {hero.ctaContact}
             </a>
           </div>
-          <ul className="mt-8 flex flex-wrap gap-2" data-reveal data-reveal-delay="0.4">
-            {hero.tags.map((t) => (
-              <li key={t} className="pp-pill">
-                {t}
-              </li>
+          <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-[#E3E9F5] pt-6 sm:grid-cols-4" data-reveal data-reveal-delay="0.4">
+            {hero.stats.map((s) => (
+              <div key={s.label}>
+                <dt className="sr-only">{s.label}</dt>
+                <dd>
+                  <span className="pp-num block text-[1.9rem] text-[#2554E8] md:text-[2.2rem]">{s.value}</span>
+                  <span className="mt-2 block text-[0.82rem] leading-snug">{s.label}</span>
+                </dd>
+              </div>
             ))}
-          </ul>
+          </dl>
         </div>
 
         <div className="order-1 lg:order-2" data-reveal>

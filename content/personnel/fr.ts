@@ -28,6 +28,12 @@ const fr: PersoDictionary = {
       "Ingénieur en systèmes embarqués et IoT, je construis des solutions, je les fais comprendre, et je m'engage pour que les jeunes de mon pays aient leur place dans ce qui se construit.",
     ctaStory: "Découvrir mon histoire",
     ctaContact: "Me contacter",
+    stats: [
+      { value: "3+", label: "ans d'expérience en IA" },
+      { value: "18+", label: "projets en IA, IoT, automatisation et développement" },
+      { value: "Top 10", label: "École d'Été sur l'IA (EEIA) 2024" },
+      { value: "3e prix", label: "Benin Multimodal AI Hackathon 2024" },
+    ],
     portrait: { src: "/media/personnel/portrait-nb.webp", alt: "Portrait en noir et blanc de Paul KOMBETTO" },
     tags: ["Bénin", "IoT et IA", "Marketing", "Leadership", "Agritech"],
   },
@@ -36,17 +42,12 @@ const fr: PersoDictionary = {
     title: "Tout est parti d'une question : comment aider mes parents ?",
     paragraphs: [
       "J'ai grandi dans le nord du Bénin, dans une famille d'agriculteurs. Chaque année, mes parents donnaient tout à leurs champs, et chaque année la récolte était plus petite que leurs efforts. La pluie qui manque, les maladies des plantes, des problèmes découverts trop tard.",
-      "J'ai pu faire des études grâce au soutien d'une fondation humanitaire. J'ai choisi les systèmes embarqués et l'IoT à l'IFRI, à l'Université d'Abomey-Calavi. Pour mon mémoire, j'ai conçu seul une serre connectée pour les petits producteurs, notée 17,5 sur 20 par le jury.",
+      "J'ai pu faire des études grâce au soutien d'une fondation humanitaire. J'ai choisi les systèmes embarqués et l'IoT à l'IFRI, à l'Université d'Abomey-Calavi. Pour mon mémoire, j'ai conçu seul une serre connectée pour les petits producteurs.",
       "En chemin, j'ai compris qu'une bonne solution ne suffit pas : il faut qu'on la comprenne et qu'on ait envie de l'adopter. C'est pour ça que je travaille aussi la communication et le marketing, et que je m'engage dans des associations où l'on apprend à rassembler.",
       "Aujourd'hui, je partage mon temps entre la technologie, la communication et la transmission. Et je garde le même cap : bâtir un jour au Bénin un lieu où agriculteurs, ingénieurs et investisseurs travaillent ensemble.",
     ],
     quote: "Une technologie n'a d'impact que si ceux qui en ont besoin peuvent l'utiliser.",
     photo: { src: "/media/personnel/portrait-couleur.webp", alt: "Paul KOMBETTO en chemise, portrait en couleur" },
-    facts: [
-      { value: "17,5/20", label: "note de mon mémoire de licence" },
-      { value: "10", label: "conférences, séminaires et forums" },
-      { value: "5", label: "distinctions et sélections" },
-    ],
   },
   sides: {
     eyebrow: "Ce que je fais",
@@ -167,6 +168,8 @@ const fr: PersoDictionary = {
     },
     items: [
       { name: "Week-Eco by Ecolotrip", place: "Kpalimé, Togo", year: "2025", kind: "travel", note: "J'y ai présenté ma serre connectée à la foire aux projets, devant des centaines de jeunes engagés pour le climat." },
+      { name: "SENIA, Salon de l'entrepreneuriat numérique et de l'IA", place: "Cotonou", year: "Plusieurs éditions", kind: "tech" },
+      { name: "Soutenance du mémoire devant jury", place: "IFRI-UAC, Abomey-Calavi", year: "2025", kind: "tech", note: "La serre connectée présentée et défendue devant le jury." },
       { name: "Est'Co, AIESEC in Benin", place: "Bénin", year: "2025", kind: "conference" },
       { name: "National Training Seminar, AIESEC in Nigeria", place: "Benue, Nigeria", year: "2024", kind: "travel", note: "Six jours de séminaire national de leadership, hors de mon pays." },
       { name: "UNLEASH Hack Benin", place: "Cotonou", year: "2024", kind: "hackathon", note: "Un hackathon sur le numérique au service de l'agripreneuriat des jeunes, où j'ai pitché." },
@@ -185,20 +188,20 @@ const fr: PersoDictionary = {
     items: [
       {
         title: "3e prix, Benin Multimodal AI Hackathon",
-        org: "ASIN Bénin et lablab.ai",
+        org: "SENIA 2024 · ASIN Bénin · lablab.ai",
         year: "2024",
         note: "Plus de 2 000 participants et 180 équipes.",
         photo: { src: "/media/personnel/hackathon-3e-prix.jpg", alt: "Remise du 3e prix du Benin Multimodal AI Hackathon" },
       },
       {
-        title: "2e prix, DICDAY Challenge",
-        org: "Bénin",
+        title: "2e prix, concours de programmation DICDAY",
+        org: "DICDAY Challenge",
         year: "2024",
         photo: { src: "/media/personnel/dicday.jpg", alt: "Distinction au DICDAY Challenge 2024" },
       },
       {
         title: "Top 10 des meilleurs participants, École d'été sur l'IA (EEIA)",
-        org: "Fondation Vallet et Bénin Excellence",
+        org: "EEIA · Fondation Vallet",
         year: "2024",
         note: "Quatre semaines intensives, avec des participants de 12 pays africains.",
         photo: { src: "/media/personnel/eeia.jpg", alt: "Distinction de l'École d'été sur l'intelligence artificielle 2024" },

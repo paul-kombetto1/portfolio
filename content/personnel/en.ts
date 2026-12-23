@@ -28,6 +28,12 @@ const en: PersoDictionary = {
       "An engineer in embedded systems and IoT, I build solutions, I make them understood, and I work so that young people in my country have their place in what is being built.",
     ctaStory: "Read my story",
     ctaContact: "Get in touch",
+    stats: [
+      { value: "3+", label: "years of experience in AI" },
+      { value: "18+", label: "projects in AI, IoT, automation and software" },
+      { value: "Top 10", label: "AI Summer School (EEIA) 2024" },
+      { value: "3rd prize", label: "Benin Multimodal AI Hackathon 2024" },
+    ],
     portrait: { src: "/media/personnel/portrait-nb.webp", alt: "Black and white portrait of Paul KOMBETTO" },
     tags: ["Benin", "IoT and AI", "Marketing", "Leadership", "Agritech"],
   },
@@ -36,17 +42,12 @@ const en: PersoDictionary = {
     title: "It all started with one question: how can I help my parents?",
     paragraphs: [
       "I grew up in northern Benin, in a farming family. Every year my parents gave everything to their fields, and every year the harvest was smaller than their effort. Missing rain, crop diseases, problems discovered too late.",
-      "I was able to study thanks to the support of a humanitarian foundation. I chose embedded systems and IoT at IFRI, University of Abomey-Calavi. For my thesis, I designed, alone, a connected greenhouse for smallholder farmers, graded 17.5 out of 20 by the jury.",
+      "I was able to study thanks to the support of a humanitarian foundation. I chose embedded systems and IoT at IFRI, University of Abomey-Calavi. For my thesis, I designed, alone, a connected greenhouse for smallholder farmers.",
       "Along the way, I understood that a good solution is not enough: people need to understand it and want to adopt it. That is why I also work on communication and marketing, and why I volunteer in organisations where you learn to bring people together.",
       "Today, I share my time between technology, communication and teaching. And I keep the same direction: one day, to build a place in Benin where farmers, engineers and investors work together.",
     ],
     quote: "Technology only has an impact if the people who need it can use it.",
     photo: { src: "/media/personnel/portrait-couleur.webp", alt: "Colour portrait of Paul KOMBETTO in a shirt" },
-    facts: [
-      { value: "17.5/20", label: "grade of my bachelor's thesis" },
-      { value: "10", label: "conferences, seminars and forums" },
-      { value: "5", label: "awards and selections" },
-    ],
   },
   sides: {
     eyebrow: "What I do",
@@ -167,6 +168,8 @@ const en: PersoDictionary = {
     },
     items: [
       { name: "Week-Eco by Ecolotrip", place: "Kpalimé, Togo", year: "2025", kind: "travel", note: "I presented my connected greenhouse at the project fair, in front of hundreds of young climate activists." },
+      { name: "SENIA, Digital Entrepreneurship and AI Fair", place: "Cotonou", year: "Several editions", kind: "tech" },
+      { name: "Bachelor's thesis defence before a jury", place: "IFRI-UAC, Abomey-Calavi", year: "2025", kind: "tech", note: "The connected greenhouse, presented and defended before the jury." },
       { name: "Est'Co, AIESEC in Benin", place: "Benin", year: "2025", kind: "conference" },
       { name: "National Training Seminar, AIESEC in Nigeria", place: "Benue, Nigeria", year: "2024", kind: "travel", note: "Six days of national leadership seminar, outside my country." },
       { name: "UNLEASH Hack Benin", place: "Cotonou", year: "2024", kind: "hackathon", note: "A hackathon on digital solutions for youth agripreneurship, where I pitched." },
@@ -185,20 +188,20 @@ const en: PersoDictionary = {
     items: [
       {
         title: "3rd Prize, Benin Multimodal AI Hackathon",
-        org: "ASIN Bénin and lablab.ai",
+        org: "SENIA 2024 · ASIN Benin · lablab.ai",
         year: "2024",
         note: "More than 2,000 participants and 180 teams.",
         photo: { src: "/media/personnel/hackathon-3e-prix.jpg", alt: "3rd prize award at the Benin Multimodal AI Hackathon" },
       },
       {
-        title: "2nd Prize, DICDAY Challenge",
-        org: "Benin",
+        title: "2nd Prize, DICDAY programming contest",
+        org: "DICDAY Challenge",
         year: "2024",
         photo: { src: "/media/personnel/dicday.jpg", alt: "Award at the DICDAY Challenge 2024" },
       },
       {
         title: "Top 10 Best Participants, AI Summer School (EEIA)",
-        org: "Fondation Vallet and Bénin Excellence",
+        org: "EEIA · Fondation Vallet",
         year: "2024",
         note: "Four intensive weeks, with participants from 12 African countries.",
         photo: { src: "/media/personnel/eeia.jpg", alt: "AI Summer School 2024 award" },
