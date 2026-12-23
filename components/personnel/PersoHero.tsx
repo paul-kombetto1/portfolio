@@ -14,7 +14,42 @@ function Corners() {
   );
 }
 
-export function PersoHero({ hero }: { hero: PersoDictionary["hero"] }) {
+const TIMING = [
+  { delay: 0.9, dur: 0.8 },
+  { delay: 1.9, dur: 1.0 },
+];
+
+/** Small terminal window on the portrait: the two sides type themselves in on load. */
+function Terminal({ sides }: { sides: [string, string] }) {
+  return (
+    <div className="pp-term" aria-label={sides.join(" · ")} role="img">
+      <div className="pp-term-bar" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+      </div>
+      {sides.map((text, i) => (
+        <p key={text} className="pp-term-line" aria-hidden="true">
+          <span className="pp-term-prompt">{`0${i + 1} >`}</span>
+          <span
+            className={`pp-term-type${i === sides.length - 1 ? " is-last" : ""}`}
+            style={
+              {
+                "--pp-n": Array.from(text).length,
+                "--pp-dur": `${TIMING[i].dur}s`,
+                "--pp-delay": `${TIMING[i].delay}s`,
+              } as React.CSSProperties
+            }
+          >
+            {text}
+          </span>
+        </p>
+      ))}
+    </div>
+  );
+}
+
+export function PersoHero({ hero, sides }: { hero: PersoDictionary["hero"]; sides: [string, string] }) {
   return (
     <section id="top" className="pp-hero pp-dark pp-grid" aria-labelledby="pp-hero-title">
       <div className="pp-hero-glow" aria-hidden="true" />
@@ -68,6 +103,7 @@ export function PersoHero({ hero }: { hero: PersoDictionary["hero"] }) {
               fetchPriority="high"
               decoding="async"
             />
+            <Terminal sides={sides} />
           </div>
         </div>
       </div>

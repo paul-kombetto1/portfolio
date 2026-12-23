@@ -15,7 +15,7 @@ export default function HomePage({ params }: { params: { lang: string } }) {
   const d = getPersoDictionary(params.lang);
   return (
     <>
-      <PersoHero hero={d.hero} />
+      <PersoHero hero={d.hero} sides={d.splash.sides} />
       <PersoStory story={d.story} />
       <PersoSides sides={d.sides} />
       <PersoLeadership leadership={d.leadership} />

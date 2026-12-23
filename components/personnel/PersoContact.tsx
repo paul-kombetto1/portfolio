@@ -33,7 +33,7 @@ export function PersoContact({ contact }: { contact: PersoDictionary["contact"] 
               <span className="text-[0.9rem] font-semibold text-white/80">{contact.interestsLabel}</span>
               <ul className="flex flex-wrap gap-2">
                 {contact.interests.map((it) => (
-                  <li key={it} className="rounded-full bg-white px-3 py-1 text-[0.82rem] font-semibold text-[var(--pp-deep)]">
+                  <li key={it} className="rounded-full bg-white px-3 py-1 text-[0.82rem] font-semibold text-[#16307A]">
                     {it}
                   </li>
                 ))}

@@ -8,7 +8,7 @@ export function PersoBeliefs({ beliefs }: { beliefs: PersoDictionary["beliefs"] 
         <SectionHead eyebrow={beliefs.eyebrow} title={beliefs.title} />
         <div className="mt-14 grid gap-5 md:grid-cols-2">
           {beliefs.items.map((b, i) => (
-            <figure key={b.title} className="pp-belief !bg-white" data-reveal data-reveal-delay={String((i % 2) * 0.1)}>
+            <figure key={b.title} className="pp-belief" data-reveal data-reveal-delay={String((i % 2) * 0.1)}>
               <span className="pp-quote-mark !text-[4.5rem]" aria-hidden="true">
                 “
               </span>
