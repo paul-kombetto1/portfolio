@@ -1,40 +1,30 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { LANGS, getDictionary, isLang } from "@/lib/content";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
+import { PERSO_LANGS, getPersoDictionary, isPersoLang } from "@/lib/personnel-content";
 import { SetHtmlLang } from "@/components/layout/SetHtmlLang";
-import { Background } from "@/components/three/Background";
 import { MotionProvider } from "@/components/motion/MotionProvider";
-import { SoundToggle } from "@/components/home/SoundToggle";
+import { PersoHeader } from "@/components/personnel/PersoHeader";
+import "@/components/personnel/personnel.css";
 
 export function generateStaticParams() {
-  return LANGS.map((lang) => ({ lang }));
+  return PERSO_LANGS.map((lang) => ({ lang }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { lang: string };
-}): Promise<Metadata> {
-  if (!isLang(params.lang)) return {};
-  const dict = getDictionary(params.lang);
+export async function generateMetadata({ params }: { params: { lang: string } }): Promise<Metadata> {
+  if (!isPersoLang(params.lang)) return {};
+  const dict = getPersoDictionary(params.lang);
   return {
-    title: `${dict.meta.title} · ${dict.profile.name}`,
+    title: dict.meta.title,
     description: dict.meta.description,
-    alternates: {
-      languages: { fr: "/fr", en: "/en" },
-    },
+    alternates: { languages: { fr: "/fr/", en: "/en/" } },
     openGraph: {
       title: dict.meta.title,
       description: dict.meta.description,
       locale: params.lang === "fr" ? "fr_FR" : "en_US",
       images: [
         {
-          url: "https://paul-kombetto1.github.io/portfolio/media/main/paul-portrait-close.jpg",
-          width: 760,
-          height: 950,
-          alt: "Paul KOMBETTO",
+          url: "https://paul-kombetto1.github.io/portfolio/media/personnel/portrait-nb.webp",
+          alt: dict.hero.portrait.alt,
         },
       ],
       type: "website",
@@ -42,27 +32,15 @@ export async function generateMetadata({
   };
 }
 
-export default function LangLayout({
-  children,
-  params,
-}: {
-  children: React.ReactNode;
-  params: { lang: string };
-}) {
-  if (!isLang(params.lang)) notFound();
-  const dict = getDictionary(params.lang);
-
+export default function LangLayout({ children, params }: { children: React.ReactNode; params: { lang: string } }) {
+  if (!isPersoLang(params.lang)) notFound();
+  const dict = getPersoDictionary(params.lang);
   return (
-    <>
+    <div className="pp-root min-h-screen">
       <SetHtmlLang lang={params.lang} />
-      <Background />
       <MotionProvider />
-      <Navbar lang={params.lang} nav={dict.nav} home={dict.home} />
-      <main id="main" className="relative z-10">
-        {children}
-      </main>
-      <Footer lang={params.lang} nav={dict.nav} profile={dict.profile} tagline={dict.footer.tagline} rights={dict.footer.rights} />
-      <SoundToggle label={dict.home.hero.soundLabel} playingLabel={dict.home.hero.soundPlayingLabel} />
-    </>
+      <PersoHeader nav={dict.nav} lang={params.lang} />
+      <main id="main">{children}</main>
+    </div>
   );
 }
