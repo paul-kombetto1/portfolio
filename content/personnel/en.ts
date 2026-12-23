@@ -4,8 +4,9 @@ const en: PersoDictionary = {
   meta: {
     title: "Paul KOMBETTO · Engineer, communicator, community leader",
     description:
-      "The personal site of Paul KOMBETTO: his story, his technical side, his creative side, his community commitments, conferences, awards and his vision for agritech in Benin.",
+      "The personal site of Paul KOMBETTO: his story, his technical side, his creative side, his community commitments, conferences, awards and his vision: technology solutions by Africa, for Africa.",
   },
+  splash: { sides: ["AI & IoT engineer", "Creative & content strategist"], skip: "Skip intro" },
   nav: {
     brand: "Paul KOMBETTO",
     links: [
@@ -29,10 +30,10 @@ const en: PersoDictionary = {
     ctaStory: "Read my story",
     ctaContact: "Get in touch",
     stats: [
-      { value: "3+", label: "years of experience in AI" },
-      { value: "18+", label: "projects in AI, IoT, automation and software" },
-      { value: "Top 10", label: "AI Summer School (EEIA) 2024" },
-      { value: "3rd prize", label: "Benin Multimodal AI Hackathon 2024" },
+      { value: "5+", label: "years in tech" },
+      { value: "4+", label: "prizes and awards" },
+      { value: "3+", label: "countries" },
+      { value: "30+", label: "projects across many fields" },
     ],
     portrait: { src: "/media/personnel/portrait-nb.webp", alt: "Black and white portrait of Paul KOMBETTO" },
     tags: ["Benin", "IoT and AI", "Marketing", "Leadership", "Agritech"],
@@ -44,9 +45,9 @@ const en: PersoDictionary = {
       "I grew up in northern Benin, in a farming family. Every year my parents gave everything to their fields, and every year the harvest was smaller than their effort. Missing rain, crop diseases, problems discovered too late.",
       "I was able to study thanks to the support of a humanitarian foundation. I chose embedded systems and IoT at IFRI, University of Abomey-Calavi. For my thesis, I designed, alone, a connected greenhouse for smallholder farmers.",
       "Along the way, I understood that a good solution is not enough: people need to understand it and want to adopt it. That is why I also work on communication and marketing, and why I volunteer in organisations where you learn to bring people together.",
-      "Today, I share my time between technology, communication and teaching. And I keep the same direction: one day, to build a place in Benin where farmers, engineers and investors work together.",
+      "Today, I share my time between technology, communication and teaching. And I keep the same direction: building technology solutions by Africa, for Africa.",
     ],
-    quote: "Technology only has an impact if the people who need it can use it.",
+    quote: "Tech only has value if it changes human lives.",
     photo: { src: "/media/personnel/portrait-couleur.webp", alt: "Colour portrait of Paul KOMBETTO in a shirt" },
   },
   sides: {
@@ -67,9 +68,10 @@ const en: PersoDictionary = {
           "Websites and web tools, designed and built end to end",
         ],
         stats: [
-          { value: "1,153", label: "students introduced to AI" },
-          { value: "91", label: "teachers trained" },
-          { value: "3", label: "AI prizes and rankings" },
+          { value: "3+", label: "years of experience in AI" },
+          { value: "18+", label: "projects in AI, IoT, automation and software" },
+          { value: "Top 10", label: "AI Summer School (EEIA) 2024" },
+          { value: "3rd prize", label: "Benin Multimodal AI Hackathon 2024" },
         ],
         cta: "See the engineering portfolio",
         href: "/ingenieur/en/",
@@ -244,14 +246,8 @@ const en: PersoDictionary = {
   },
   vision: {
     eyebrow: "My vision",
-    title: "First the ground, then the code, then a hub.",
-    text: "My long-term goal: build an agricultural company, then an agritech hub in Benin, where young engineers, farmers and investors work under the same roof.",
-    steps: [
-      { label: "The ground", text: "Set up a greenhouse and produce, to understand the reality of a season." },
-      { label: "The code", text: "Give it a nervous system: the monitoring and automation I designed for my thesis." },
-      { label: "The company", text: "An agricultural company with a real harvest, real customers and a small team." },
-      { label: "The hub", text: "A place to train, test and fund the agricultural solutions of tomorrow." },
-    ],
+    title: "By *Africa*, for *Africa*.",
+    text: "I want to build technology solutions designed here, by us, to solve our own problems.",
   },
   contact: {
     eyebrow: "Contact",

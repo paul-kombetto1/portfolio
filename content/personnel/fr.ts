@@ -4,8 +4,9 @@ const fr: PersoDictionary = {
   meta: {
     title: "Paul KOMBETTO · Ingénieur, communicant, leader engagé",
     description:
-      "Le site personnel de Paul KOMBETTO : son histoire, son côté technique, son côté créatif, ses engagements associatifs, ses conférences, ses distinctions et sa vision pour l'agritech au Bénin.",
+      "Le site personnel de Paul KOMBETTO : son histoire, son côté technique, son côté créatif, ses engagements associatifs, ses conférences, ses distinctions et sa vision : des solutions technologiques par l'Afrique et pour l'Afrique.",
   },
+  splash: { sides: ["Ingénieur IA & IoT", "Créatif & stratège de contenu"], skip: "Passer l'introduction" },
   nav: {
     brand: "Paul KOMBETTO",
     links: [
@@ -29,10 +30,10 @@ const fr: PersoDictionary = {
     ctaStory: "Découvrir mon histoire",
     ctaContact: "Me contacter",
     stats: [
-      { value: "3+", label: "ans d'expérience en IA" },
-      { value: "18+", label: "projets en IA, IoT, automatisation et développement" },
-      { value: "Top 10", label: "École d'Été sur l'IA (EEIA) 2024" },
-      { value: "3e prix", label: "Benin Multimodal AI Hackathon 2024" },
+      { value: "5+", label: "années dans la tech" },
+      { value: "4+", label: "prix et distinctions" },
+      { value: "3+", label: "pays" },
+      { value: "30+", label: "projets dans divers domaines" },
     ],
     portrait: { src: "/media/personnel/portrait-nb.webp", alt: "Portrait en noir et blanc de Paul KOMBETTO" },
     tags: ["Bénin", "IoT et IA", "Marketing", "Leadership", "Agritech"],
@@ -44,9 +45,9 @@ const fr: PersoDictionary = {
       "J'ai grandi dans le nord du Bénin, dans une famille d'agriculteurs. Chaque année, mes parents donnaient tout à leurs champs, et chaque année la récolte était plus petite que leurs efforts. La pluie qui manque, les maladies des plantes, des problèmes découverts trop tard.",
       "J'ai pu faire des études grâce au soutien d'une fondation humanitaire. J'ai choisi les systèmes embarqués et l'IoT à l'IFRI, à l'Université d'Abomey-Calavi. Pour mon mémoire, j'ai conçu seul une serre connectée pour les petits producteurs.",
       "En chemin, j'ai compris qu'une bonne solution ne suffit pas : il faut qu'on la comprenne et qu'on ait envie de l'adopter. C'est pour ça que je travaille aussi la communication et le marketing, et que je m'engage dans des associations où l'on apprend à rassembler.",
-      "Aujourd'hui, je partage mon temps entre la technologie, la communication et la transmission. Et je garde le même cap : bâtir un jour au Bénin un lieu où agriculteurs, ingénieurs et investisseurs travaillent ensemble.",
+      "Aujourd'hui, je partage mon temps entre la technologie, la communication et la transmission. Et je garde le même cap : créer des solutions technologiques par l'Afrique et pour l'Afrique.",
     ],
-    quote: "Une technologie n'a d'impact que si ceux qui en ont besoin peuvent l'utiliser.",
+    quote: "La tech n'a de valeur que si elle change des vies humaines.",
     photo: { src: "/media/personnel/portrait-couleur.webp", alt: "Paul KOMBETTO en chemise, portrait en couleur" },
   },
   sides: {
@@ -67,9 +68,10 @@ const fr: PersoDictionary = {
           "Des sites et des outils web, conçus et développés de bout en bout",
         ],
         stats: [
-          { value: "1 153", label: "élèves initiés à l'IA" },
-          { value: "91", label: "enseignants sensibilisés" },
-          { value: "3", label: "prix et classements en IA" },
+          { value: "3+", label: "ans d'expérience en IA" },
+          { value: "18+", label: "projets en IA, IoT, automatisation et développement" },
+          { value: "Top 10", label: "École d'Été sur l'IA (EEIA) 2024" },
+          { value: "3e prix", label: "Benin Multimodal AI Hackathon 2024" },
         ],
         cta: "Voir le portfolio ingénieur",
         href: "/ingenieur/fr/",
@@ -244,14 +246,8 @@ const fr: PersoDictionary = {
   },
   vision: {
     eyebrow: "Ma vision",
-    title: "D'abord le terrain, ensuite le code, puis un hub.",
-    text: "Mon objectif à long terme : bâtir une entreprise agricole, puis un hub agritech au Bénin, où jeunes ingénieurs, agriculteurs et investisseurs travaillent sous le même toit.",
-    steps: [
-      { label: "Le terrain", text: "Installer une serre et produire, pour comprendre la réalité d'une saison." },
-      { label: "Le code", text: "Lui donner un système nerveux : la surveillance et l'automatisation que j'ai conçues pour mon mémoire." },
-      { label: "L'entreprise", text: "Une entreprise agricole avec une vraie récolte, de vrais clients et une petite équipe." },
-      { label: "Le hub", text: "Un lieu où l'on forme, où l'on teste et où l'on finance les solutions agricoles de demain." },
-    ],
+    title: "Par l'*Afrique*, pour l'*Afrique*.",
+    text: "Je veux créer des solutions technologiques pensées ici, par nous, pour répondre à nos propres problèmes.",
   },
   contact: {
     eyebrow: "Contact",

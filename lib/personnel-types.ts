@@ -48,6 +48,8 @@ export type PersoBelief = { title: string; text: string };
 
 export type PersoDictionary = {
   meta: { title: string; description: string };
+  /** Animation d'ouverture : les deux côtés, puis le nom. */
+  splash: { sides: [string, string]; skip: string };
   nav: { brand: string; links: { label: string; href: string }[]; langLabel: string; menuLabel: string; closeLabel: string };
   hero: {
     eyebrow: string;
@@ -68,7 +70,7 @@ export type PersoDictionary = {
   events: { eyebrow: string; title: string; intro: string; kinds: Record<PersoEvent["kind"], string>; items: PersoEvent[] };
   awards: { eyebrow: string; title: string; intro: string; items: PersoAward[] };
   beliefs: { eyebrow: string; title: string; items: PersoBelief[] };
-  vision: { eyebrow: string; title: string; text: string; steps: { label: string; text: string }[] };
+  vision: { eyebrow: string; title: string; text: string };
   contact: {
     eyebrow: string;
     title: string;

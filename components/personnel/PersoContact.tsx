@@ -8,7 +8,7 @@ export function PersoContact({ contact }: { contact: PersoDictionary["contact"] 
       <div className="pp-wrap">
         <div className="pp-contact-panel" data-reveal>
           <div className="relative max-w-3xl">
-            <p className="pp-eyebrow !text-white before:!bg-white">{contact.eyebrow}</p>
+            <p className="pp-eyebrow !text-white">{contact.eyebrow}</p>
             <h2 className="pp-h2 mt-4 !text-white">{contact.title}</h2>
             <p className="mt-5 max-w-xl text-[1.05rem] leading-relaxed text-white/85">{contact.text}</p>
             <a href={`mailto:${contact.email}`} className="pp-email mt-10 inline-block text-white">
@@ -33,7 +33,7 @@ export function PersoContact({ contact }: { contact: PersoDictionary["contact"] 
               <span className="text-[0.9rem] font-semibold text-white/80">{contact.interestsLabel}</span>
               <ul className="flex flex-wrap gap-2">
                 {contact.interests.map((it) => (
-                  <li key={it} className="rounded-full bg-white px-3 py-1 text-[0.82rem] font-semibold text-[#16307A]">
+                  <li key={it} className="rounded-full bg-white px-3 py-1 text-[0.82rem] font-semibold text-[var(--pp-deep)]">
                     {it}
                   </li>
                 ))}

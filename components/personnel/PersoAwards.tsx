@@ -11,21 +11,21 @@ export function PersoAwards({ awards }: { awards: PersoDictionary["awards"] }) {
           {awards.items.map((a, i) => (
             <li key={a.title} className="pp-card flex flex-col overflow-hidden" data-reveal data-reveal-delay={String((i % 3) * 0.08)}>
               {a.photo ? (
-                <div className="aspect-[4/3] overflow-hidden bg-[#DCE6FF]">
+                <div className="aspect-[4/3] overflow-hidden bg-[var(--pp-paper)]">
                   <img src={asset(a.photo.src)} alt={a.photo.alt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
                 </div>
               ) : (
-                <div className="flex aspect-[4/3] items-center justify-center bg-[#F4F7FF]" aria-hidden="true">
+                <div className="flex aspect-[4/3] items-center justify-center bg-[var(--pp-paper)]" aria-hidden="true">
                   <span className="pp-award-year">{a.year}</span>
                 </div>
               )}
               <div className="flex flex-1 flex-col p-6">
                 <div className="flex items-center gap-2">
                   <span className="h-2 w-2 rounded-full bg-[#E8B04B]" aria-hidden="true" />
-                  <span className="pp-mono text-[0.8rem] font-semibold text-[#16307A]">{a.year}</span>
+                  <span className="pp-mono text-[0.8rem] font-semibold text-[var(--pp-deep)]">{a.year}</span>
                 </div>
                 <h3 className="pp-h3 mt-3 !text-[1.2rem]">{a.title}</h3>
-                <p className="mt-2 text-[0.9rem] font-semibold text-[#2554E8]">{a.org}</p>
+                <p className="mt-2 text-[0.9rem] font-semibold text-[var(--pp-blue)]">{a.org}</p>
                 {a.note && <p className="mt-3 text-[0.92rem] leading-relaxed">{a.note}</p>}
               </div>
             </li>

@@ -4,7 +4,7 @@ import { SectionHead } from "./Accent";
 
 export function PersoStory({ story }: { story: PersoDictionary["story"] }) {
   return (
-    <section id="story" className="pp-section pp-paper">
+    <section id="story" className="pp-section">
       <div className="pp-wrap">
         <SectionHead eyebrow={story.eyebrow} title={story.title} />
         <div className="mt-14 grid items-start gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">

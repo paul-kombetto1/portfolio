@@ -5,7 +5,7 @@ import { TimelineLine } from "./TimelineLine";
 
 export function PersoLeadership({ leadership }: { leadership: PersoDictionary["leadership"] }) {
   return (
-    <section id="leadership" className="pp-section pp-paper">
+    <section id="leadership" className="pp-section">
       <div className="pp-wrap">
         <SectionHead eyebrow={leadership.eyebrow} title={leadership.title} intro={leadership.intro} />
         <TimelineLine className="mt-16">
@@ -13,13 +13,13 @@ export function PersoLeadership({ leadership }: { leadership: PersoDictionary["l
             {leadership.items.map((r, i) => (
               <li key={r.org} className="relative pl-8 md:grid md:grid-cols-[9rem_1fr] md:gap-10 md:pl-0">
                 <span className={`pp-tl-dot${i === 0 ? " is-now" : ""}`} aria-hidden="true" />
-                <p className="pp-mono pb-2 pt-1 text-[0.8rem] font-semibold tracking-wide text-[#16307A] md:pb-0 md:pt-[1.45rem] md:text-right md:pr-2">
+                <p className="pp-mono pb-2 pt-1 text-[0.8rem] font-semibold tracking-wide text-[var(--pp-deep)] md:pb-0 md:pt-[1.45rem] md:text-right md:pr-2">
                   {r.years}
                 </p>
                 <article className="pp-card p-6 md:ml-4 md:p-8" data-reveal>
                   <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
                     <div className="min-w-0 flex-1">
-                      <p className="text-[0.85rem] font-bold uppercase tracking-[0.06em] text-[#2554E8]">{r.org}</p>
+                      <p className="text-[0.85rem] font-bold uppercase tracking-[0.06em] text-[var(--pp-blue)]">{r.org}</p>
                       <h3 className="pp-h3 mt-2">{r.role}</h3>
                       <p className="mt-4 leading-relaxed">{r.story}</p>
                     </div>
@@ -32,7 +32,7 @@ export function PersoLeadership({ leadership }: { leadership: PersoDictionary["l
                         )}
                         {r.highlight && (
                           <div>
-                            <span className="pp-num block text-[2.4rem] text-[#2554E8]">{r.highlight.value}</span>
+                            <span className="pp-num block text-[2.4rem] text-[var(--pp-blue)]">{r.highlight.value}</span>
                             <span className="mt-2 block text-[0.85rem] leading-snug">{r.highlight.label}</span>
                           </div>
                         )}

@@ -4,6 +4,7 @@ import { PERSO_LANGS, getPersoDictionary, isPersoLang } from "@/lib/personnel-co
 import { SetHtmlLang } from "@/components/layout/SetHtmlLang";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { PersoHeader } from "@/components/personnel/PersoHeader";
+import { PersoIntro } from "@/components/personnel/PersoIntro";
 import "@/components/personnel/personnel.css";
 
 export function generateStaticParams() {
@@ -38,6 +39,7 @@ export default function LangLayout({ children, params }: { children: React.React
   return (
     <div className="pp-root min-h-screen">
       <SetHtmlLang lang={params.lang} />
+      <PersoIntro splash={dict.splash} name={dict.hero.name} />
       <MotionProvider />
       <PersoHeader nav={dict.nav} lang={params.lang} />
       <main id="main">{children}</main>

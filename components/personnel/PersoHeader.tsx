@@ -41,7 +41,7 @@ export function PersoHeader({ nav, lang }: { nav: PersoDictionary["nav"]; lang: 
   );
 
   return (
-    <header className="pp-header" data-scrolled={scrolled}>
+    <header className="pp-header pp-dark" data-scrolled={scrolled}>
       <div className="pp-wrap flex h-16 items-center justify-between gap-4">
         <a href="#top" className="pp-brand">
           {nav.brand}
@@ -71,7 +71,7 @@ export function PersoHeader({ nav, lang }: { nav: PersoDictionary["nav"]; lang: 
       </div>
 
       {open && (
-        <div className="pp-sheet lg:hidden" role="dialog" aria-modal="true" aria-label={nav.menuLabel}>
+        <div className="pp-sheet pp-dark lg:hidden" role="dialog" aria-modal="true" aria-label={nav.menuLabel}>
           <div className="pp-wrap flex h-16 items-center justify-between">
             <span className="pp-brand">
               {nav.brand}
@@ -92,7 +92,7 @@ export function PersoHeader({ nav, lang }: { nav: PersoDictionary["nav"]; lang: 
           <nav aria-label={nav.menuLabel} className="pp-wrap flex flex-1 flex-col justify-center gap-5 pb-16">
             {nav.links.map((l, i) => (
               <a key={l.href} href={l.href} className="pp-sheet-link" onClick={() => setOpen(false)}>
-                <span className="pp-mono mr-3 align-middle text-sm text-[#2554E8]">{String(i + 1).padStart(2, "0")}</span>
+                <span className="pp-mono mr-3 align-middle text-sm text-[var(--pp-blue)]">{String(i + 1).padStart(2, "0")}</span>
                 {l.label}
               </a>
             ))}

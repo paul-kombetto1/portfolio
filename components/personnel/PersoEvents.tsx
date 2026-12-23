@@ -21,7 +21,7 @@ export function PersoEvents({ events }: { events: PersoDictionary["events"] }) {
   const shown = filter === "all" ? events.items : events.items.filter((e) => e.kind === filter);
 
   return (
-    <section id="events" className="pp-section">
+    <section id="events" className="pp-section pp-dark pp-grid">
       <div className="pp-wrap">
         <SectionHead eyebrow={events.eyebrow} title={events.title} intro={events.intro} />
         <div className="mt-10 flex flex-wrap gap-2" data-reveal>
@@ -47,14 +47,14 @@ export function PersoEvents({ events }: { events: PersoDictionary["events"] }) {
                 style={{ animationDelay: `${Math.min(i, 8) * 0.04}s` }}
               >
                 <div className="flex items-center justify-between gap-3">
-                  <span className="pp-mono text-[0.8rem] font-semibold text-[#16307A]">{e.year}</span>
+                  <span className="pp-mono text-[0.8rem] font-semibold text-[var(--pp-deep)]">{e.year}</span>
                   <span className={`pp-pill !py-1 text-[0.72rem] ${travel ? "!border-[#2554E8] !bg-[#2554E8] !text-white" : ""}`}>
                     {travel && <PinIcon />}
                     <span className={travel ? "ml-1.5" : ""}>{events.kinds[e.kind]}</span>
                   </span>
                 </div>
                 <h3 className="pp-h3 mt-5 !text-[1.2rem]">{e.name}</h3>
-                <p className="mt-2 flex items-center gap-1.5 text-[0.9rem] font-medium text-[#16307A]">
+                <p className="mt-2 flex items-center gap-1.5 text-[0.9rem] font-medium text-[var(--pp-deep)]">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" />
                     <circle cx="12" cy="9.5" r="2.5" />

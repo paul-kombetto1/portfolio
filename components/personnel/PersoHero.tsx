@@ -2,11 +2,23 @@ import type { PersoDictionary } from "@/lib/personnel-types";
 import { asset } from "@/lib/asset";
 import { Accent } from "./Accent";
 
+function Corners() {
+  const c = "absolute h-7 w-7 border-[#5B8BFF]";
+  return (
+    <div className="pointer-events-none absolute -inset-3 sm:-inset-5" aria-hidden="true">
+      <span className={`${c} left-0 top-0 rounded-tl-lg border-l-2 border-t-2`} />
+      <span className={`${c} right-0 top-0 rounded-tr-lg border-r-2 border-t-2`} />
+      <span className={`${c} bottom-0 left-0 rounded-bl-lg border-b-2 border-l-2`} />
+      <span className={`${c} bottom-0 right-0 rounded-br-lg border-b-2 border-r-2`} />
+    </div>
+  );
+}
+
 export function PersoHero({ hero }: { hero: PersoDictionary["hero"] }) {
   return (
-    <section id="top" className="pp-hero" aria-labelledby="pp-hero-title">
-      <div className="pp-hero-bg" aria-hidden="true" />
-      <div className="pp-wrap relative grid items-center gap-10 lg:grid-cols-[1.12fr_0.88fr] lg:gap-12">
+    <section id="top" className="pp-hero pp-dark pp-grid" aria-labelledby="pp-hero-title">
+      <div className="pp-hero-glow" aria-hidden="true" />
+      <div className="pp-wrap relative grid items-center gap-12 lg:grid-cols-[1.12fr_0.88fr] lg:gap-12">
         <div className="order-2 lg:order-1">
           <p className="pp-eyebrow" data-reveal>
             {hero.eyebrow}
@@ -31,13 +43,13 @@ export function PersoHero({ hero }: { hero: PersoDictionary["hero"] }) {
               {hero.ctaContact}
             </a>
           </div>
-          <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-[#E3E9F5] pt-6 sm:grid-cols-4" data-reveal data-reveal-delay="0.4">
+          <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[var(--pp-line)] bg-[var(--pp-line)] sm:grid-cols-4" data-reveal data-reveal-delay="0.4">
             {hero.stats.map((s) => (
-              <div key={s.label}>
+              <div key={s.label} className="bg-[#081129] px-4 py-4">
                 <dt className="sr-only">{s.label}</dt>
                 <dd>
-                  <span className="pp-num block text-[1.9rem] text-[#2554E8] md:text-[2.2rem]">{s.value}</span>
-                  <span className="mt-2 block text-[0.82rem] leading-snug">{s.label}</span>
+                  <span className="pp-num block text-[1.9rem] md:text-[2.2rem]">{s.value}</span>
+                  <span className="pp-mono mt-2 block text-[0.72rem] uppercase leading-snug tracking-[0.06em] text-[var(--pp-deep)]">{s.label}</span>
                 </dd>
               </div>
             ))}
@@ -45,7 +57,8 @@ export function PersoHero({ hero }: { hero: PersoDictionary["hero"] }) {
         </div>
 
         <div className="order-1 lg:order-2" data-reveal>
-          <div className="pp-portrait-stage max-w-[22rem] sm:max-w-[26rem] lg:max-w-[30rem]" data-parallax="-0.06">
+          <div className="pp-portrait-stage max-w-[20rem] sm:max-w-[26rem] lg:max-w-[30rem]" data-parallax="-0.06">
+            <Corners />
             <div className="pp-portrait-ring" aria-hidden="true" />
             <div className="pp-portrait-circle" aria-hidden="true" />
             <img
@@ -55,14 +68,6 @@ export function PersoHero({ hero }: { hero: PersoDictionary["hero"] }) {
               fetchPriority="high"
               decoding="async"
             />
-            <span className="pp-hero-badge left-0 top-[18%] hidden sm:inline-flex" aria-hidden="true">
-              <span className="h-2 w-2 rounded-full bg-[#E8B04B]" />
-              {hero.tags[0]}
-            </span>
-            <span className="pp-hero-badge bottom-[14%] right-0 hidden sm:inline-flex" aria-hidden="true">
-              <span className="h-2 w-2 rounded-full bg-[#2554E8]" />
-              {hero.tags[1]}
-            </span>
           </div>
         </div>
       </div>

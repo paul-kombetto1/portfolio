@@ -22,7 +22,7 @@ function SideCard({ side, index }: { side: PersoSide; index: number }) {
             <img src={asset(side.photo.src)} alt={side.photo.alt} loading="lazy" decoding="async" />
           </div>
           {side.photo.caption && (
-            <figcaption className="pp-pill absolute bottom-3 left-3 bg-white">{side.photo.caption}</figcaption>
+            <figcaption className="pp-pill absolute bottom-3 left-3 !border-white/20 !bg-[#060d1f]/80 !text-white backdrop-blur">{side.photo.caption}</figcaption>
           )}
         </figure>
       ) : (
@@ -50,7 +50,7 @@ function SideCard({ side, index }: { side: PersoSide; index: number }) {
             </li>
           ))}
         </ul>
-        <dl className="mt-8 grid grid-cols-3 gap-3 border-t border-[#E3E9F5] pt-6">
+        <dl className={`mt-8 grid gap-x-3 gap-y-5 border-t border-[var(--pp-line)] pt-6 ${side.stats.length === 4 ? "grid-cols-2" : "grid-cols-3"}`}>
           {side.stats.map((s) => (
             <div key={s.label}>
               <dt className="sr-only">{s.label}</dt>
@@ -74,7 +74,7 @@ function SideCard({ side, index }: { side: PersoSide; index: number }) {
 
 export function PersoSides({ sides }: { sides: PersoDictionary["sides"] }) {
   return (
-    <section id="sides" className="pp-section">
+    <section id="sides" className="pp-section pp-dark pp-grid">
       <div className="pp-wrap">
         <SectionHead eyebrow={sides.eyebrow} title={sides.title} intro={sides.intro} />
         <div className="mt-14 grid gap-6 lg:grid-cols-2 lg:gap-8">
